@@ -59,7 +59,7 @@ export const programsPage = {
     {
       slug: "mobile-health-unit",
       navLabel: "Mobile Health Unit",
-      category: "Healthcare",
+      category: "Humanitarian Aid",
       title: "Mobile Health Unit",
       image: "/images/awfca/programs/mobile-health.jpg",
       donateLink: "https://app.irm.io/awfca.ca/mobilehealthoutreach",
@@ -168,7 +168,7 @@ export const programsPage = {
     {
       slug: "free-medical-dispensary",
       navLabel: "Medical Dispensary",
-      category: "Healthcare",
+      category: "Humanitarian Aid",
       title: "Free Medical Dispensary",
       image: "/images/awfca/programs/medical-dispensary.jpg",
       donateLink: "https://app.irm.io/awfca.ca/medicaldispensaryfund",
