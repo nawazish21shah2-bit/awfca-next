@@ -59,10 +59,10 @@ export function WhyChooseUs() {
           </div>
         </div>
 
-        <FadeInUp delay={400} className="section-contact-note why-contact">
+        {/* <FadeInUp delay={400} className="section-contact-note why-contact">
           You will be satisfy with our work. Contact us today{" "}
           <a href={site.phoneHref}>{site.phone}</a>
-        </FadeInUp>
+        </FadeInUp> */}
       </div>
     </section>
   );

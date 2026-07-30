@@ -4,9 +4,10 @@ import { headers } from "next/headers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Preloader } from "@/components/effects/Preloader";
-import { MagicCursor } from "@/components/effects/MagicCursor";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import "./globals.css";
+import "./styles/scroll-to-top.css";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -91,12 +92,12 @@ export default async function RootLayout({
                 Skip to content
               </a>
               <Preloader />
-              <MagicCursor />
               <Header />
               <main id="content" className="flex-1">
                 {children}
               </main>
               <Footer />
+              <ScrollToTop />
             </>
           )}
         </ThemeProvider>

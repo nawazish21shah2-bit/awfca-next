@@ -84,7 +84,7 @@ export function AboutIntro() {
 
           <FadeInUp delay={320} className="about-page-intro__footer">
             <Button href={intro.cta.href}>{intro.cta.label}</Button>
-            <div className="about-page-intro__founder">
+            {/* <div className="about-page-intro__founder">
               <Image
                 src={intro.founder.image}
                 alt={intro.founder.name}
@@ -95,7 +95,7 @@ export function AboutIntro() {
                 <strong>{intro.founder.name}</strong>
                 <span>{intro.founder.role}</span>
               </div>
-            </div>
+            </div> */}
           </FadeInUp>
         </div>
       </div>

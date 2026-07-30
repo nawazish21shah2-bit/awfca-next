@@ -103,14 +103,14 @@
 }
 
 .report-card__body {
-  padding: 24px 18px 17px;
+  padding: 24px 18px 24px;
 }
 
 .report-card__type {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   color: var(--giveon-accent);
   font-size: 13px;
   font-weight: 700;
@@ -125,7 +125,7 @@
 
 .report-card h3 {
   min-height: 58px;
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   color: var(--giveon-primary);
   font-family: var(--font-display);
   font-size: 1.3rem;
@@ -135,16 +135,18 @@
 }
 
 .report-card__link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 17px;
-  border-top: 1px solid var(--giveon-divider);
-  color: var(--giveon-primary);
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #d32f2f;
+  color: #fff;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
-  transition: color 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 
 .report-card__link svg {
@@ -154,7 +156,8 @@
 }
 
 .report-card__link:hover {
-  color: var(--giveon-accent);
+  background: #b71c1c;
+  transform: translateY(-2px);
 }
 
 .report-card__link:hover svg {
@@ -193,5 +196,9 @@
 
   .report-card h3 {
     min-height: 0;
+  }
+
+  .report-card__link {
+    width: 100%;
   }
 }

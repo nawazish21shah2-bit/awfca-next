@@ -15,11 +15,11 @@ export type ProgramCategory = {
   programSlugs: readonly string[];
 };
 
-/** Four AWFCA program groups — matches awfca.ca Programs submenu. */
+/** Four AWFCA project groups — matches awfca.ca Projects submenu. */
 export const programCategories: readonly ProgramCategory[] = [
   {
     id: "humanitarian-aid",
-    label: "Humanitarian Aid Programs",
+    label: "Humanitarian Aid",
     shortLabel: "Humanitarian Aid",
     serviceSlug: "humanitarian-aid-programs",
     href: "/programs?category=humanitarian-aid",
@@ -29,13 +29,12 @@ export const programCategories: readonly ProgramCategory[] = [
       "food-bank",
       "free-medical-dispensary",
       "mobile-health-unit",
-      "gaza-dignity-kits",
     ],
   },
   {
     id: "educational-skills",
-    label: "Educational & Skills Development Programs",
-    shortLabel: "Education & Skills",
+    label: "Educational & Skills Development",
+    shortLabel: "Education & Skills Development",
     serviceSlug: "educational-skills-development-programs",
     href: "/programs?category=educational-skills",
     programSlugs: [
@@ -45,8 +44,8 @@ export const programCategories: readonly ProgramCategory[] = [
   },
   {
     id: "social-welfare",
-    label: "Social Welfare and Community Support Programs",
-    shortLabel: "Social Welfare",
+    label: "Social Welfare and Community Support",
+    shortLabel: "Social Welfare & Community Support",
     serviceSlug: "social-welfare-and-community-support-programs",
     href: "/programs?category=social-welfare",
     programSlugs: [
@@ -57,7 +56,7 @@ export const programCategories: readonly ProgramCategory[] = [
   },
   {
     id: "religious-giving",
-    label: "Religious and Charitable Giving Programs",
+    label: "Religious and Charitable Giving",
     shortLabel: "Religious Giving",
     serviceSlug: "religious-and-charitable-giving-programs",
     href: "/programs?category=religious-giving",

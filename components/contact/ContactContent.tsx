@@ -29,41 +29,55 @@ export function ContactContent() {
                 </p>
               </FadeInUp>
             </div>
+            <div className="contact-page__info-body">
 
-            <FadeInUp delay={150} className="contact-page__info-card">
-              <div className="contact-page__info-list">
-                <a href={site.phoneHref} className="contact-page__info-item">
-                  <span className="contact-page__info-icon" aria-hidden="true">
-                    <PhoneCall />
-                  </span>
-                  <span>
-                    <small>Call Us</small>
-                    <strong>{site.phone}</strong>
-                  </span>
-                </a>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="contact-page__info-item"
-                >
-                  <span className="contact-page__info-icon" aria-hidden="true">
-                    <Mail />
-                  </span>
-                  <span>
-                    <small>E-mail Us</small>
-                    <strong>{site.email}</strong>
-                  </span>
-                </a>
-                <div className="contact-page__info-item">
-                  <span className="contact-page__info-icon" aria-hidden="true">
-                    <MapPin />
-                  </span>
-                  <span>
-                    <small>Visit Us</small>
-                    <strong>{site.address}</strong>
-                  </span>
+              <FadeInUp delay={150} className="contact-page__info-card">
+                <div className="contact-page__info-list">
+                  <a href={site.phoneHref} className="contact-page__info-item">
+                    <span className="contact-page__info-icon" aria-hidden="true">
+                      <PhoneCall />
+                    </span>
+                    <span>
+                      <small>Call Us</small>
+                      <strong>{site.phone}</strong>
+                    </span>
+                  </a>
+
                 </div>
-              </div>
-            </FadeInUp>
+              </FadeInUp>
+              <FadeInUp delay={150} className="contact-page__info-card">
+                <div className="contact-page__info-list">
+
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="contact-page__info-item"
+                  >
+                    <span className="contact-page__info-icon" aria-hidden="true">
+                      <Mail />
+                    </span>
+                    <span>
+                      <small>E-mail Us</small>
+                      <strong>{site.email}</strong>
+                    </span>
+                  </a>
+
+                </div>
+              </FadeInUp>
+              <FadeInUp delay={150} className="contact-page__info-card">
+                <div className="contact-page__info-list">
+
+                  <div className="contact-page__info-item">
+                    <span className="contact-page__info-icon" aria-hidden="true">
+                      <MapPin />
+                    </span>
+                    <span>
+                      <small>Visit Us</small>
+                      <strong>{site.address}</strong>
+                    </span>
+                  </div>
+                </div>
+              </FadeInUp>
+            </div>
           </div>
 
           <div className="contact-page__form-card">
@@ -91,24 +105,21 @@ export function ContactContent() {
       <section className="contact-locations">
         <div className="container-site">
           <div className="contact-locations__heading">
-            <FadeInUp>
-              <SectionEyebrow variant="muted" withDot={false}>
-                Our Location
-              </SectionEyebrow>
-            </FadeInUp>
+            <SectionEyebrow variant="muted" withDot={false}>
+              Find Us
+            </SectionEyebrow>
             <AnimatedHeading
-              text="Serving communities from Scarborough, Ontario"
+              text="Visit Our Location"
               className="contact-locations__title"
             />
           </div>
-          <FadeInUp className="contact-locations__map">
+          <div className="contact-locations__map">
             <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2876.7890123456!2d-79.2467890!3d43.7890123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2b2b2b2b2b2b%3A0x2b2b2b2b2b2b2b2b!2s1515-70+Mornelle+Court%2C+Scarborough%2C+ON+M1E+4S8!5e0!3m2!1sen!2sca!4v1234567890"
               loading="lazy"
-              src="https://maps.google.com/maps?q=1515-70%20Mornelle%20Court%2C%20Scarborough%2C%20ON%20M1E%204S8&t=m&z=14&output=embed&iwloc=near"
-              title={site.address}
-              aria-label={site.address}
+              referrerPolicy="no-referrer-when-downgrade"
             />
-          </FadeInUp>
+          </div>
         </div>
       </section>
     </>

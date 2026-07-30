@@ -88,6 +88,18 @@
   line-height: 1.6;
 }
 
+.faq-intro a {
+  color: var(--giveon-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+
+.faq-intro a:hover {
+  color: var(--giveon-primary);
+}
+
 .faq-accordion {
   display: flex;
   flex-direction: column;
@@ -135,6 +147,18 @@
   padding: 23px;
   font-size: 16px;
   line-height: 1.6;
+}
+
+.faq-accordion .accordion-answer a {
+  color: var(--giveon-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+
+.faq-accordion .accordion-answer a:hover {
+  color: var(--giveon-primary);
 }
 
 .faq-shape {

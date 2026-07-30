@@ -61,9 +61,7 @@ export function Accordion({ items, defaultOpen = 1, className }: Props) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="accordion-answer section-text px-5 pb-5">
-                  {item.answer}
-                </p>
+                <p className="accordion-answer section-text px-5 pb-5" dangerouslySetInnerHTML={{ __html: item.answer }} />
               </div>
             </div>
           </div>

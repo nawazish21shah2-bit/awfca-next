@@ -3,15 +3,15 @@ import { pageHeroImages } from "@/data/page-heroes";
 
 export const programsPage = {
   hero: {
-    title: "Programs that restore dignity and hope",
+    title: "Projects that restore dignity and hope",
     breadcrumbs: [
       { label: "Home", href: "/" },
-      { label: "Our Programs", href: "/programs" },
+      { label: "Our Projects", href: "/programs" },
     ],
     background: pageHeroImages.programs,
   },
   intro:
-    "From food relief and education to healthcare and religious giving — every AWFCA program is designed for measurable, Zakat-eligible impact.",
+    "From food relief and education to healthcare and religious giving — every AWFCA project is designed for measurable, Zakat-eligible impact.",
   contact: {
     title: "Contact Us",
     text: "Join our growing community of supporters and explore ways to help AWFCA.",
@@ -25,6 +25,7 @@ export const programsPage = {
       category: "Social Welfare",
       title: "Orphan Support Program",
       image: "/images/awfca/programs/orphan-support.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/orphansupport",
       summary: [
         "Every child deserves a safe environment and the chance to thrive. AWFCA’s Orphan Support Program provides meals, education, shelter, and mentorship for orphaned children, including support for around 120 orphans in Chitral’s Kalash Valley.",
         "Beyond basic needs, the program nurtures character, confidence, and long-term opportunity so children can grow with dignity and care.",
@@ -36,6 +37,7 @@ export const programsPage = {
       category: "Education",
       title: "Student Scholarship: Breaking Barriers, Building Futures",
       image: "/images/awfca/programs/student-scholarship.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/studentscholarship",
       summary: [
         "At AWFCA, we believe that every child deserves access to quality education, regardless of financial background. Our Student Scholarship program provides deserving students with essential support, covering tuition fees, books, school uniforms, and academic supplies, ensuring they can pursue their education without financial stress.",
         "This initiative not only helps children stay in school but also encourages them to achieve their full potential without worrying about basic necessities. In addition to academics, we also support extracurricular sports activities, promoting physical and mental well-being for a well-rounded learning experience.",
@@ -48,6 +50,7 @@ export const programsPage = {
       category: "Education",
       title: "Computer Training Institute",
       image: "/images/awfca/programs/computer-training.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/computertraininginstitute",
       summary: [
         "AWFCA’s Computer Training Institute provides free IT training to help youth build practical digital skills for education and employment.",
         "Courses include computer basics, MS Office, and graphic design so learners can gain confidence and opportunity in a digital world.",
@@ -59,6 +62,7 @@ export const programsPage = {
       category: "Healthcare",
       title: "Mobile Health Unit",
       image: "/images/awfca/programs/mobile-health.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/mobilehealthoutreach",
       summary: [
         "Through our Mobile Health Unit, we bring hope and healing to the underserved communities of South Punjab, ensuring that no one is deprived of essential healthcare due to financial or geographical barriers.",
         "Our mission goes beyond just providing free medical check-ups, consultations, and treatments—we strive to educate individuals about preventive care, empowering them to take charge of their health. Our dedicated team of doctors and healthcare professionals works tirelessly to diagnose illnesses, distribute medicines, and offer compassionate care, treating each patient with dignity and respect.",
@@ -71,6 +75,7 @@ export const programsPage = {
       category: "Social Welfare",
       title: "New Beginnings Program",
       image: "/images/awfca/programs/new-beginnings.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/newbeginningsprogram",
       summary: [
         "The New Beginnings Program helps financially challenged newlyweds start married life with dignity by providing essential household support.",
         "Through events across Pakistan, AWFCA works with local teams to help deserving couples begin a stronger chapter together.",
@@ -82,6 +87,7 @@ export const programsPage = {
       category: "Religious Giving",
       title: "Collective Qurbani Project",
       image: "/images/awfca/programs/qurbani.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/collective_qurbani",
       summary: [
         "AWFCA’s Collective Qurbani Project helps supporters fulfill Qurbani while distributing meat and seasonal support to families in need.",
         "Where funds allow, related Eid support can also include festive food and essential gifts that help struggling households celebrate with dignity.",
@@ -93,6 +99,7 @@ export const programsPage = {
       category: "Humanitarian Aid",
       title: "Emergency Relief Fund",
       image: "/images/awfca/programs/emergency-relief.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/emergencyrelieffund",
       summary: [
         "In times of disaster, conflict, or humanitarian crisis, AWFCA’s Emergency Relief Fund delivers rapid, compassionate aid to people who need it most.",
         "From past Palestine response efforts to current flood relief in Pakistan, this fund helps families access life-saving support when every second counts.",
@@ -104,6 +111,7 @@ export const programsPage = {
       category: "Religious Giving",
       title: "Zakaat Fund",
       image: "/images/awfca/programs/zakaat.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/zakaatfund",
       summary: [
         "AWFCA’s Zakaat Fund helps supporters fulfill the obligation of Zakat by channeling 2.5% wealth purification toward verified community needs.",
         "Donations are stewarded carefully so Zakat reaches eligible recipients through trusted poverty-relief programs.",
@@ -115,6 +123,7 @@ export const programsPage = {
       category: "Religious Giving",
       title: "Sadaqah tul Fitr",
       image: "/images/awfca/programs/sadaqah-fitr.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/sadaqah-tul-fitr",
       summary: [
         "Sadaqah-tul-Fitr is a mandatory charity given before Eid al-Fitr to help those in need and purify the fast of those who observed Ramadan.",
         "AWFCA helps supporters fulfill this obligation by delivering food charity to families facing hardship.",
@@ -126,6 +135,7 @@ export const programsPage = {
       category: "Religious Giving",
       title: "Fidyaa",
       image: "/images/awfca/programs/fidyaa.webp",
+      donateLink: "https://app.irm.io/awfca.ca/fidyaa",
       summary: [
         "Fidyaa provides compensation for those unable to fast during Ramadan, turning that obligation into practical support for people in need.",
         "Through AWFCA, Fidyaa contributions help deliver food and essential aid with care and accountability.",
@@ -137,6 +147,7 @@ export const programsPage = {
       category: "Humanitarian Aid",
       title: "Clean Water Project",
       image: "/images/awfca/programs/clean-water.webp",
+      donateLink: "https://app.irm.io/awfca.ca/cleanwaterproject",
       summary: [
         "Access to clean water is a basic human right, yet many communities still struggle to find it. AWFCA’s Clean Water Project helps families secure safe drinking water.",
         "Through water treatment plants, hand pumps, and related infrastructure, we support healthier communities and long-term dignity.",
@@ -148,6 +159,7 @@ export const programsPage = {
       category: "Humanitarian Aid",
       title: "Food Bank",
       image: "/images/awfca/programs/food-bank.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/_foodbank_",
       summary: [
         "AWFCA’s Food Bank strengthens food security for households struggling to afford nutritious meals.",
         "Regular food support helps families meet immediate needs while restoring stability and hope.",
@@ -159,6 +171,7 @@ export const programsPage = {
       category: "Healthcare",
       title: "Free Medical Dispensary",
       image: "/images/awfca/programs/medical-dispensary.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/medicaldispensaryfund",
       summary: [
         "Our Free Medical Dispensary brings accessible care to underserved communities, including support in Tehsil Sadiqabad, Rahim Yar Khan.",
         "The dispensary helps patients receive essential treatment and medicines with compassion and dignity.",
@@ -170,6 +183,7 @@ export const programsPage = {
       category: "Religious Giving",
       title: "Ramadan Hamper",
       image: "/images/awfca/programs/ramadan-hamper.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/ramadan_hamper",
       summary: [
         "Each year, AWFCA’s Ramadan Hamper program delivers food support to families so they can observe the blessed month with greater ease and dignity.",
         "These packages help households meet essential nutritional needs during a time of reflection, generosity, and community care.",
@@ -181,6 +195,7 @@ export const programsPage = {
       category: "Religious Giving",
       title: "Eid Gift Hampers",
       image: "/images/awfca/programs/eid-gifts.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/eidgifthampers",
       summary: [
         "Eid Gift Hampers help struggling families share in the joy of Eid with groceries, festive food, and essential support.",
         "Where resources allow, additional gifts such as clothes or shoes help children and families celebrate with dignity.",
@@ -192,20 +207,10 @@ export const programsPage = {
       category: "Social Welfare",
       title: "Helping Hands Campaign",
       image: "/images/awfca/programs/helping-hands.jpg",
+      donateLink: "https://app.irm.io/awfca.ca/helpinghandscampaign",
       summary: [
         "The Helping Hands Campaign is AWFCA’s general donations initiative for supporters who want to fund urgent community needs.",
         "Flexible giving through this campaign helps us respond quickly where families need food, relief, education, or welfare support most.",
-      ],
-    },
-    {
-      slug: "gaza-dignity-kits",
-      navLabel: "Gaza Dignity Kits",
-      category: "Humanitarian Aid",
-      title: "Gaza Dignity Kits",
-      image: "/images/awfca/programs/gaza-dignity-kits.jpg",
-      summary: [
-        "In partnership with Penny Appeal Canada, AWFCA helped deliver more than 5,000 dignity kits to sisters in Gaza.",
-        "This emergency solidarity effort reflects our commitment to standing with communities facing crisis and profound hardship.",
       ],
     },
   ],

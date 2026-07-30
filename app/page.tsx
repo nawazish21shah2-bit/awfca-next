@@ -1,4 +1,4 @@
-import { HeroSection } from "@/components/home/HeroSection";
+import { HeroSlider } from "@/components/home/HeroSlider";
 import { About } from "@/components/home/About";
 import { Services } from "@/components/home/Services";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
@@ -13,7 +13,7 @@ import { BlogPreview } from "@/components/home/BlogPreview";
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
+      <HeroSlider />
       <About />
       <Services />
       <WhyChooseUs />

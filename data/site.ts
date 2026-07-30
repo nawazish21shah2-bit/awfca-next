@@ -9,7 +9,7 @@ export const site = {
   address: "1515-70 Mornelle Court, Scarborough, ON M1E 4S8",
   donateUrl: "https://app.irm.io/awfca.ca",
   description:
-    "AWFCA is a Canadian charity helping the needy by providing essential support to fight poverty. Together, we build hope.",
+    "A CRA-registered Canadian charity advancing poverty relief through food assistance, education, healthcare, emergency relief, and community development initiatives. Charity # 766459077RR0001.",
   copyright: `© ${new Date().getFullYear()} Arrahman Welfare Foundation Canada — All rights reserved.`,
 };
 
@@ -31,9 +31,9 @@ export const mainNav: NavItem[] = [
       { label: "Reports", href: "/reports" },
     ],
   },
-  { label: "Services", href: "/services" },
+  // { label: "Projects", href: "/services" },
   {
-    label: "Programs",
+    label: "Projects",
     href: "/programs",
     children: [
       {
@@ -41,11 +41,11 @@ export const mainNav: NavItem[] = [
         href: "/programs?category=humanitarian-aid",
       },
       {
-        label: "Education & Skills",
+        label: "Education & Skills Development",
         href: "/programs?category=educational-skills",
       },
       {
-        label: "Social Welfare",
+        label: "Social Welfare & Community Support",
         href: "/programs?category=social-welfare",
       },
       {
@@ -60,34 +60,34 @@ export const mainNav: NavItem[] = [
 export const footerQuickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Programs & Services", href: "/programs" },
+  { label: "Projects", href: "/programs" },
   { label: "Blog & Updates", href: "/blog" },
   { label: "Donate", href: "/donate" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Reports", href: "/reports" },
 ];
 
 export const footerServices = [
   {
     label: "Humanitarian Aid",
-    href: "/services/humanitarian-aid-programs",
+    href: "/programs?category=humanitarian-aid",
   },
   {
-    label: "Educational & Skills Development",
-    href: "/services/educational-skills-development-programs",
+    label: "Education & Skills Development",
+    href: "/programs?category=educational-skills",
   },
   {
     label: "Social Welfare & Community Support",
-    href: "/services/social-welfare-and-community-support-programs",
+    href: "/programs?category=social-welfare",
   },
   {
-    label: "Religious & Charitable Giving",
-    href: "/services/religious-and-charitable-giving-programs",
+    label: "Religious Giving",
+    href: "/programs?category=religious-giving",
   },
 ];
 
 export const footerSupport = [
-  { label: "Help Center", href: "/faqs" },
-  { label: "Reports", href: "/reports" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Contact Us", href: "/contact" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Donation Policy", href: "/donation-policy" },

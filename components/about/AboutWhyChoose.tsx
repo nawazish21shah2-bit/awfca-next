@@ -31,17 +31,6 @@ export function AboutWhyChoose() {
                 sizes="(max-width: 991px) 40vw, 23vw"
               />
             </div>
-            <div className="about-page-why__stat">
-              <p>
-                <strong>{whyChoose.volunteersStat.value}</strong>{" "}
-                <span>{whyChoose.volunteersStat.label}</span>
-              </p>
-              <div className="about-page-why__avatars">
-                {whyChoose.avatars.map((src) => (
-                  <Image key={src} src={src} alt="" width={40} height={40} />
-                ))}
-              </div>
-            </div>
           </FadeInUp>
         </div>
 
@@ -59,28 +48,17 @@ export function AboutWhyChoose() {
             <p className="about-page-why__text">{whyChoose.text}</p>
           </FadeInUp>
 
-          <FadeInUp delay={180} className="about-page-why__panel">
-            <div className="about-page-why__panel-copy">
-              <h3>{whyChoose.tracking.title}</h3>
-              <ul>
-                {whyChoose.tracking.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="glass-image about-page-why__panel-image">
-              <Image
-                src={whyChoose.tracking.image}
-                alt=""
-                width={357}
-                height={300}
-                sizes="(max-width: 991px) 100vw, 28vw"
-              />
-            </div>
+          <FadeInUp delay={180} className="about-page-why__features">
+            {whyChoose.features.map((feature, index) => (
+              <div key={feature.title} className="about-page-why__feature">
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
+            ))}
           </FadeInUp>
           <FadeInUp delay={260} className="about-page-why__footer">
-            <Button href={whyChoose.tracking.cta.href}>
-              {whyChoose.tracking.cta.label}
+            <Button href={whyChoose.cta.href}>
+              {whyChoose.cta.label}
             </Button>
           </FadeInUp>
         </div>

@@ -3,18 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  AtSign,
-  ChevronDown,
-  Globe,
-  Mail,
-  Menu,
-  Phone,
-  Share2,
-  Users,
-  Video,
-  X,
-} from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { FacebookIcon, InstagramIcon, YoutubeIcon, TikTokIcon, PinterestIcon } from "@/components/ui/SocialIcons";
 import { useEffect, useState } from "react";
 import { mainNav, site, socialLinks, type NavItem } from "@/data/site";
 import {
@@ -25,14 +15,14 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
 const socialIcons = {
-  pinterest: Share2,
-  facebook: Users,
-  instagram: Globe,
-  youtube: Video,
-  tiktok: AtSign,
+  pinterest: PinterestIcon,
+  facebook: FacebookIcon,
+  instagram: InstagramIcon,
+  youtube: YoutubeIcon,
+  tiktok: TikTokIcon,
 };
 
-const programsMegaNav = programCategories.map((category) => ({
+const projectsMegaNav = programCategories.map((category) => ({
   label: category.shortLabel,
   href: category.href,
   children: getProgramsForCategory(category).map((program) => ({
@@ -42,7 +32,7 @@ const programsMegaNav = programCategories.map((category) => ({
 }));
 
 function isProgramsItem(item: NavItem) {
-  return item.label === "Programs";
+  return item.label === "Projects";
 }
 
 function pathMatches(pathname: string, href: string) {
@@ -57,6 +47,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
+  const [desktopOpen, setDesktopOpen] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -68,12 +59,16 @@ export function Header() {
   useEffect(() => {
     setOpen(false);
     setMobileOpen(null);
+    setDesktopOpen(null);
   }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        setDesktopOpen(null);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -145,10 +140,13 @@ export function Header() {
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {mainNav.map((item) => {
               const mega = isProgramsItem(item);
+              const expanded = desktopOpen === item.label;
               return (
                 <div
                   key={item.label}
-                  className={cn("group relative", mega && "site-header__mega-wrap")}
+                  className={cn("relative", mega && "site-header__mega-wrap")}
+                  onMouseEnter={() => (item.children || mega) ? setDesktopOpen(item.label) : null}
+                  onMouseLeave={() => setDesktopOpen(null)}
                 >
                   <Link
                     href={item.href}
@@ -164,9 +162,9 @@ export function Header() {
                   </Link>
 
                   {mega ? (
-                    <div className="site-header__mega invisible absolute left-1/2 top-full z-20 w-[min(920px,90vw)] -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-accent p-5 opacity-0 shadow-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <div className={cn("site-header__mega absolute left-1/2 top-full z-20 w-[min(920px,90vw)] -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-accent p-5 shadow-xl transition", expanded ? "visible translate-y-0 opacity-100" : "invisible opacity-0")}>
                       <div className="site-header__mega-grid">
-                        {programsMegaNav.map((category) => (
+                        {projectsMegaNav.map((category) => (
                           <div key={category.href + category.label} className="site-header__mega-col">
                             <Link
                               href={category.href}
@@ -185,11 +183,11 @@ export function Header() {
                         ))}
                       </div>
                       <div className="site-header__mega-footer">
-                        <Link href="/programs">View all programs</Link>
+                        <Link href="/programs">View all projects</Link>
                       </div>
                     </div>
                   ) : item.children ? (
-                    <div className="invisible absolute left-0 top-full min-w-56 translate-y-2 rounded-2xl border border-white/10 bg-accent py-2 opacity-0 shadow-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <div className={cn("absolute left-0 top-full min-w-56 translate-y-2 rounded-2xl border border-white/10 bg-accent py-2 shadow-xl transition", expanded ? "visible translate-y-0 opacity-100" : "invisible opacity-0")}>
                       {item.children.map((child) => (
                         <Link
                           key={child.href + child.label}
@@ -280,7 +278,7 @@ export function Header() {
                 {expanded ? (
                   mega ? (
                     <div className="mt-1 space-y-3 pl-1">
-                      {programsMegaNav.map((category) => (
+                      {projectsMegaNav.map((category) => (
                         <div key={category.href + category.label}>
                           <Link
                             href={category.href}

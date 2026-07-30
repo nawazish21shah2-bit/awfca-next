@@ -20,13 +20,13 @@ export function AboutApproach() {
         height={242}
         className="about-page-approach__shape about-page-approach__shape--right"
       />
-      <Image
+      {/* <Image
         src="/images/section-bg-shape-2.png"
         alt=""
         width={222}
         height={368}
         className="about-page-approach__shape about-page-approach__shape--left"
-      />
+      /> */}
 
       <div className="container-site about-page-approach__inner">
         <div className="about-page-approach__heading">
@@ -72,7 +72,7 @@ export function AboutApproach() {
           })}
         </div>
 
-        <FadeInUp delay={280} className="about-page-trust">
+        {/* <FadeInUp delay={280} className="about-page-trust">
           <div className="about-page-trust__quote">
             <Image
               src={trust.authorImage}
@@ -107,7 +107,7 @@ export function AboutApproach() {
             <strong>{trust.rating}</strong>
           </div>
           </div>
-        </FadeInUp>
+        </FadeInUp> */}
       </div>
     </section>
   );

@@ -18,14 +18,14 @@ export const blogArticles: Record<string, BlogArticle> = {
     "body": [
       "Many families around the world face hunger, lack clean water, and struggle to meet their daily needs. Our support can bring them comfort, dignity, and hope. Feeding the fasting, helping those in need, and giving generously in the way of Allah not only improves the lives of others but also purifies our own hearts.",
       "The last ten days of Ramadan remind us that faith is not only measured by worship, but also by how we show mercy, justice, and generosity to others. Every act of giving and every sincere intention for the sake of Allah multiplies in reward during this blessed time.",
-      "Now is the Time to Act Join us in supporting those in need this Ramadan. Your donation can help provide food, clean water, and essential support to families who need it most. Donate now: https://app. irm. io/awfca. ca A Powerful Prayer for the Final Nights O Allah, accept our fasting, prayers, and acts of charity."
+      "Now is the Time to Act Join us in supporting those in need this Ramadan. Your donation can help provide food, clean water, and essential support to families who need it most. Donate now through our donation portal. A Powerful Prayer for the Final Nights O Allah, accept our fasting, prayers, and acts of charity."
     ],
     "heading": "Why this work matters",
     "headingText": "Many families around the world face hunger, lack clean water, and struggle to meet their daily needs. Our support can bring them comfort, dignity, and hope. Feeding the fasting, helping those in need, and giving generously in the way of Allah not only improves the lives of others but also purifies our own hearts.",
     "bullets": [
       "Orphans, families, and vulnerable communities are counting on our compassion. Even small acts of kindness, such as providing a meal for someone to break their fast, carry immense rewards during these sacred nights.",
       "The last ten days of Ramadan remind us that faith is not only measured by worship, but also by how we show mercy, justice, and generosity to others. Every act of giving and every sincere intention for the sake of Allah multiplies in reward during this blessed time.",
-      "Now is the Time to Act Join us in supporting those in need this Ramadan. Your donation can help provide food, clean water, and essential support to families who need it most. Donate now: https://app. irm. io/awfca. ca A Powerful Prayer for the Final Nights O Allah, accept our fasting, prayers, and acts of charity.",
+      "Now is the Time to Act Join us in supporting those in need this Ramadan. Your donation can help provide food, clean water, and essential support to families who need it most. Donate now through our donation portal. A Powerful Prayer for the Final Nights O Allah, accept our fasting, prayers, and acts of charity.",
       "Shower Your mercy upon every soul in need, grant relief to the hungry, bring water to the thirsty, and protect the vulnerable with Your care. Strengthen our hearts to give sincerely, to act with compassion, and to uphold the dignity of those You have entrusted to us.",
       "Bless every effort we make in Your way, multiply our rewards beyond measure, and make us among those who are raised in Jannah for our deeds and intentions. Guide us to leave Ramadan purified in heart, steadfast in faith, and filled with kindness that continues long after this blessed month. Ameen."
     ],
@@ -79,7 +79,7 @@ export const blogArticles: Record<string, BlogArticle> = {
       "The ration packages provided by Arrahman Welfare Foundation Canada bring comfort and hope, ensuring families have the essentials to carry them through these difficult days. This is just one glimpse into the reality faced by thousands. Families are desperate for food, water, shelter, and medical aid.",
       "At Arrahman Welfare Foundation Canada, our Emergency Relief Fund is helping us deliver immediate support to those who need it most. With $50, you can provide a ration package that feeds a family of five. But the need is overwhelming, and we cannot do it alone.",
       "Your donation to our Emergency Relief Fund is urgently needed. Thanks to our generous donors, many families have already received assistance through this fund, but countless others are still waiting. Every contribution, big or small, strengthens our Emergency Relief Fund and allows us to reach more families in need.",
-      "Please donate now to our Emergency Relief Fund and help us deliver life-saving aid to families in Pakistan. Together, we can turn despair into hope and stand united with those who need us most. Donate to the Emergency Relief Fund irm. io - Arrahman Welfare Foundation Canada > Emergency Relief Fund"
+      "Please donate now to our Emergency Relief Fund and help us deliver life-saving aid to families in Pakistan. Together, we can turn despair into hope and stand united with those who need us most. Donate to the Emergency Relief Fund through our donation portal - Arrahman Welfare Foundation Canada > Emergency Relief Fund"
     ],
     "tags": [
       "AWFCA",

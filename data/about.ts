@@ -12,7 +12,7 @@ export const aboutPage = {
   intro: {
     eyebrow: "About AWFCA",
     title: "Growing together to create lasting impact",
-    text: "Arrahman Welfare Foundation Canada is a CRA-registered non-profit committed to ending poverty and supporting deserving families through education, healthcare, food relief, and community programs.",
+    text: "Arrahman Welfare Foundation Canada is a CRA-registered non-profit committed to ending poverty and supporting deserving families through education, healthcare, food relief, and community projects.",
     images: [
       "/images/awfca/home/about-2.jpg",
       "/images/awfca/about/intro-2.webp",
@@ -38,7 +38,7 @@ export const aboutPage = {
   approach: {
     eyebrow: "Our Approach",
     title: "Compassionate solutions for real community needs",
-    text: "We combine volunteer-led delivery with carefully designed programs so every contribution creates meaningful and lasting change.",
+    text: "We combine volunteer-led delivery with carefully designed projects so every contribution creates meaningful and lasting change.",
     items: [
       {
         title: "Our Mission",
@@ -52,7 +52,7 @@ export const aboutPage = {
       },
       {
         title: "Our Values",
-        text: "Compassion, accountability, and community partnership guide every program we deliver in Canada and abroad.",
+      text: "Compassion, accountability, and community partnership guide every project.",
         image: "/images/awfca/about/cause-community.jpg",
       },
     ],
@@ -69,31 +69,30 @@ export const aboutPage = {
   whyChoose: {
     eyebrow: "Why Choose Us",
     title: "Transforming generosity into meaningful change",
-    text: "AWFCA designs and delivers programs in food relief, education, healthcare, orphan support, and emergency response to uplift underserved communities.",
+    text: "At AWFCA, we are committed to delivering impactful humanitarian projects with transparency, accountability, and care. As a CRA-registered Canadian charity, we ensure your donations support meaningful initiatives that provide relief and assistance to those in need.",
     images: [
       "/images/awfca/home/why-choose.jpg",
       "/images/awfca/about/intro-1.jpg",
     ],
-    volunteersStat: {
-      value: "340+",
-      label: "Active Volunteers",
-    },
-    avatars: [
-      "/images/awfca/team/abdul-hafeez-khan.png",
-      "/images/awfca/team/awais-riaz.png",
-      "/images/awfca/team/imam-humza-khan.png",
-      "/images/awfca/team/abdul-majid-sukhaira.png",
+    features: [
+      {
+        title: "Zakat-Eligible Projects",
+        text: "All our projects are zakat eligible, helping donors fulfil their charitable obligations while supporting those in need.",
+      },
+      {
+        title: "Transparent Impact",
+        text: "We provide clear updates and reporting to show how your support creates meaningful change.",
+      },
+      {
+        title: "Focused on Real Impact",
+        text: "Our projects address urgent needs and provide sustainable support to vulnerable individuals and communities.",
+      },
+      {
+        title: "Trusted Stewardship",
+        text: "We are committed to using donations responsibly and building lasting trust with our supporters.",
+      },
     ],
-    tracking: {
-      title: "Transparent Impact Reporting",
-      bullets: [
-        "Annual reports and project updates",
-        "Clear donation and tax-receipt guidance",
-        "Programs designed to be Zakat-eligible",
-      ],
-      image: "/images/awfca/home/clean-water.jpg",
-      cta: { label: "Contact Us", href: "/contact" },
-    },
+    cta: { label: "Contact Us", href: "/contact" },
   },
   coreFeatures: {
     eyebrow: "Our Core Features",
@@ -102,7 +101,7 @@ export const aboutPage = {
     features: [
       {
         title: "Secure Online Donations",
-        text: "Give securely online through our trusted donation portal and receive confirmation for your gift.",
+        text: "Give securely online through our trusted donation portal and receive confirmation for your donation.",
       },
       {
         title: "Clear Impact Updates",
@@ -110,7 +109,7 @@ export const aboutPage = {
       },
       {
         title: "Multi-Cause Support",
-        text: "Choose from humanitarian aid, education, social welfare, and religious giving programs.",
+        text: "Choose from humanitarian aid, education, social welfare, and religious giving projects.",
       },
     ],
     stats: [
@@ -127,7 +126,7 @@ export const aboutPage = {
         suffix: "+",
         prefix: "",
         label: "Families Fed",
-        text: "Supported through monthly and seasonal food distribution programs.",
+        text: "Supported through monthly and seasonal food distribution projects.",
         decimals: 0,
       },
       {
@@ -143,7 +142,7 @@ export const aboutPage = {
   causes: {
     eyebrow: "Our Causes",
     title: "Dedicated to meaningful and lasting change",
-    text: "We focus on sustainable programs that address urgent needs while helping families move toward greater stability and dignity.",
+    text: "We focus on sustainable projects that address urgent needs while helping families move toward greater stability and dignity.",
     cta: { label: "Contact Us Now", href: "/contact" },
     items: [
       {
@@ -180,7 +179,7 @@ export const aboutPage = {
   volunteers: {
     eyebrow: "Meet Our Team",
     title: "Working together to build a better future",
-    text: "From directors to program coordinators and volunteers, our team collaborates to design and deliver initiatives that uplift lives.",
+    text: "From directors to project coordinators and volunteers, our team collaborates to design and deliver initiatives that uplift lives.",
     cta: { label: "View All Team Members", href: "/volunteers" },
     contactNote: "Want to volunteer with AWFCA?",
     contactCta: { label: "Contact Us", href: "/contact" },
@@ -199,9 +198,9 @@ export const aboutPage = {
         image: "/images/awfca/team/awais-riaz.png",
       },
       {
-        slug: "imam-humza-khan",
-        name: "Imam Humza Khan",
-        role: "Program Coordinator",
+        slug: "humza-khan",
+        name: "Humza Khan",
+        role: "Project Coordinator",
         image: "/images/awfca/team/imam-humza-khan.png",
       },
       {
@@ -238,7 +237,7 @@ export const aboutPage = {
       },
       {
         quote:
-          "From food packages to education support, AWFCA’s programs show compassion in action. It’s meaningful to partner with a charity that stays focused on community needs.",
+          "From food packages to education support, AWFCA’s projects show compassion in action. It’s meaningful to partner with a charity that stays focused on community needs.",
         name: "Community Partner",
         role: "Volunteer",
         avatar: "/images/awfca/team/imam-humza-khan.png",
@@ -281,7 +280,7 @@ export const aboutPage = {
       {
         question: "Are donations tax-deductible?",
         answer:
-          "Eligible donations receive tax receipts. Online gifts generate instant confirmation, and official tax receipts are typically issued by mid-February.",
+          "All donations are tax-deductible. Online donations generate instant confirmation, and official tax receipts are typically issued by mid-February.",
       },
     ],
   },

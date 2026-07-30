@@ -135,16 +135,16 @@ export const legalPages: LegalPage[] = [
         ],
       },
       {
-        heading: "Restricted and unrestricted gifts",
+        heading: "Restricted and unrestricted donations",
         paragraphs: [
-          "Where a campaign or designation is selected, we make every reasonable effort to apply the gift as intended. If a designated program is fully funded, closed, or no longer feasible, we may redirect the contribution to a closely related need that advances the same mission.",
+          "Where a campaign or designation is selected, we make every reasonable effort to apply the donation as intended. If a designated program is fully funded, closed, or no longer feasible, we may redirect the contribution to a closely related need that advances the same mission.",
           "Unrestricted donations provide flexibility to respond quickly to urgent community needs and sustain long-term program delivery.",
         ],
       },
       {
         heading: "Acknowledgments and receipts",
         paragraphs: [
-          "Donors typically receive an acknowledgment for completed online gifts. Eligible donations receive tax receipts. Online gifts generate instant confirmation, and official tax receipts are typically issued by mid-February.",
+          "Donors typically receive an acknowledgment for completed online donations. All donations are tax-deductible. Online donations generate instant confirmation, and official tax receipts are typically issued by mid-February.",
         ],
       },
       {
@@ -156,7 +156,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: "Recurring donations",
         paragraphs: [
-          "Monthly or recurring gifts can be updated or cancelled at any time by contacting our team or through the relevant donation portal. Changes may take effect on the next scheduled billing cycle depending on processing timelines.",
+          "Monthly or recurring donations can be updated or cancelled at any time by contacting our team or through the relevant donation portal. Changes may take effect on the next scheduled billing cycle depending on processing timelines.",
         ],
       },
       {

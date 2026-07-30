@@ -1,14 +1,14 @@
 /** Page-title / hero backgrounds by section. */
 export const pageHeroImages = {
   default: "/images/awfca/page-title.jpg",
-  about: "/images/awfca/about/intro-1.jpg",
+  about: "/images/awfca/about-us.jpg",
   programs: "/images/awfca/home/projects-clean-water.webp",
   services: "/images/awfca/services/community.jpg",
-  blog: "/images/awfca/home/testimonials.jpg",
+  blog: "/images/service-contribute-image.jpg",
   contact: "/images/awfca/contact.jpg",
   faqs: "/images/awfca/about/faq-updated.jpg",
   volunteers: "/images/awfca/home/why-choose.jpg",
-  reports: "/images/awfca/donation-banner.jpg",
+  reports: "/images/service-single-image.jpg",
   testimonials: "/images/awfca/about/testimonials-bg.jpg",
   donate: "/images/awfca/donation-banner.jpg",
   legal: "/images/awfca/about/story-updated.jpg",

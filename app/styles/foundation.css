@@ -113,7 +113,8 @@ body {
 .testimonials-title,
 .faq-title,
 .blog-section__title,
-.contact-error__title {
+.contact-error__title,
+.hero-slider__title {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.03em;

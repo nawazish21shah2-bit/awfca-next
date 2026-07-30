@@ -127,6 +127,7 @@
   margin: 0;
   color: var(--giveon-primary);
   background: #fff;
+  margin-bottom: 15px;
 }
 
 .about-page-causes__header,

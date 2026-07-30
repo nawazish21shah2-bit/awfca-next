@@ -128,7 +128,7 @@
 
 .fact-card__bottom {
   display: grid;
-  grid-template-columns: calc(50% - 10px) calc(50% + 45px);
+  grid-template-columns: calc(70% - 10px) calc(30% + 45px);
   align-items: end;
   gap: 20px;
 }

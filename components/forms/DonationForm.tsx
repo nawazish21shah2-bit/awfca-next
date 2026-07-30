@@ -63,7 +63,7 @@ export function DonationForm({ compact }: Props) {
     >
       <h3 className="text-2xl font-bold">Donate now</h3>
       <p className="mt-2 text-sm text-muted">
-        Choose an amount. Monthly gifts of $36 help kids access life-changing
+        Choose an amount. Monthly donations of $36 help kids access life-changing
         benefits.
       </p>
 

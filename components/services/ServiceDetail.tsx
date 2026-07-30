@@ -23,7 +23,7 @@ export function ServiceDetail({ slug }: Props) {
     <section className="service-detail">
       <div className="container-site service-detail__grid">
         <DetailSidebar
-          navTitle="Explore Our Services"
+          navTitle="Explore Our Projects"
           items={serviceItems.map((item) => ({
             href: `/services/${item.slug}`,
             label: item.title,

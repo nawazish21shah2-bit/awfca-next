@@ -199,6 +199,18 @@
   line-height: 1.6;
 }
 
+.accordion-answer a {
+  color: var(--giveon-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+
+.accordion-answer a:hover {
+  color: var(--giveon-primary);
+}
+
 @media (max-width: 1024px) {
   .about-page-faq {
     padding: 60px 0;

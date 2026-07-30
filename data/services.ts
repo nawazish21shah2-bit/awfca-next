@@ -37,7 +37,7 @@ export const servicesPage = {
     title: "Care that meets real community needs",
     breadcrumbs: [
       { label: "Home", href: "/" },
-      { label: "Services", href: "/services" },
+      { label: "Projects & Campaigns", href: "/programs" },
     ],
     background: pageHeroImages.services,
   },
@@ -65,7 +65,7 @@ const sharedFaq = {
     {
       question: "Will I receive a tax receipt?",
       answer:
-        "Eligible donations receive tax receipts. Online gifts generate instant confirmation, and official tax receipts are typically issued by mid-February.",
+        "All donations are tax-deductible. Online donations generate instant confirmation and temporary receipt. Official tax receipts are typically issued by mid February.",
     },
   ],
 } as const;
@@ -130,7 +130,7 @@ export const serviceItems: ServiceItem[] = [
     contribute: {
       title: "How You Can Contribute",
       paragraphs: [
-        "Your gift can cover tuition, books, uniforms, supplies, or computer training for students who need support.",
+        "Your donation can cover tuition, books, uniforms, supplies, or computer training for students who need support.",
         "Sponsor a student, donate to skills training, or help raise awareness so more young people can pursue education with dignity.",
       ],
       cards: [

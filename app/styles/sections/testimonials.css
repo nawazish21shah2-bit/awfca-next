@@ -76,6 +76,21 @@
   object-fit: cover;
 }
 
+.testimonial-card__icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: var(--giveon-primary);
+  background: var(--giveon-surface);
+}
+
+.testimonial-card__icon svg {
+  width: 30px;
+  height: 30px;
+}
+
 .testimonial-card__author-body h3 {
   margin: 0;
   color: var(--giveon-primary);
@@ -142,9 +157,8 @@
 
 .testimonials-visual {
   display: grid;
-  grid-template-columns: calc(83% - 15px) calc(17% - 15px);
+  grid-template-columns: 1fr;
   align-items: stretch;
-  gap: 30px;
 }
 
 .glass-image.testimonials-image {
@@ -290,33 +304,6 @@
   }
 
   .testimonials-visual {
-    grid-template-columns: calc(83% - 5px) calc(17% - 5px);
-    gap: 10px;
-  }
-
-  .testimonials-rating {
-    gap: 15px;
-  }
-
-  .testimonials-rating__score {
-    padding-right: 15px;
-  }
-
-  .testimonials-rating__value {
-    font-size: 26px;
-  }
-
-  .testimonials-rating__stars {
-    gap: 5px;
-  }
-
-  .testimonials-rating__stars svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  .testimonials-rating > p {
-    max-height: 220px;
-    font-size: 14px;
+    grid-template-columns: 1fr;
   }
 }

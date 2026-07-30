@@ -24,13 +24,13 @@ export async function Faq() {
         height={242}
         className="faq-shape faq-shape--top"
       />
-      <Image
+      {/* <Image
         src="/images/section-bg-shape-2.png"
         alt=""
         width={222}
         height={368}
         className="faq-shape faq-shape--bottom"
-      />
+      /> */}
 
       <div className="container-site faq-section__grid">
         <FadeInUp className="faq-media">
@@ -68,10 +68,15 @@ export async function Faq() {
           </FadeInUp>
           <AnimatedHeading text={faqSection.title} className="faq-title" />
           <FadeInUp delay={100}>
-            <p className="faq-intro">{faqSection.text}</p>
+            <p className="faq-intro" dangerouslySetInnerHTML={{ __html: faqSection.text }} />
           </FadeInUp>
           <FadeInUp delay={200}>
             <Accordion items={faqs} defaultOpen={1} className="faq-accordion" />
+          </FadeInUp>
+          <FadeInUp delay={300}>
+            <Button href={faqSection.viewAllBtn.btn.href} className="mt-4">
+              {faqSection.viewAllBtn.btn.label}
+            </Button>
           </FadeInUp>
         </div>
       </div>

@@ -113,15 +113,23 @@
 }
 
 .service-card__link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-top: 30px;
-  border-top: 1px solid var(--giveon-divider);
-  color: var(--giveon-primary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--giveon-accent);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
+  transition: background-color 0.35s ease;
+  justify-content: center;
+}
+
+.service-card__link:hover {
+  background: var(--giveon-primary);
 }
 
 .service-card__link svg {
@@ -133,6 +141,7 @@
 .service-card__link:hover svg {
   transform: rotate(45deg);
 }
+
 
 .services-shape {
   position: absolute;
@@ -227,7 +236,7 @@
   }
 
   .service-card__link {
-    padding-top: 20px;
+    /* padding-top: 20px; */
   }
 
   .services-contact {

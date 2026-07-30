@@ -12,26 +12,14 @@ export function About() {
     <section className="about-section">
       <div className="container-site about-section__grid">
         <div className="about-visual">
-          <div className="glass-image about-visual__small">
-            <Image
-              src={about.images[0]}
-              alt=""
-              width={300}
-              height={320}
-              sizes="(max-width: 767px) 48vw, (max-width: 991px) 300px, 24vw"
-              className="about-visual__image"
-            />
-          </div>
-          <div className="glass-image about-visual__large">
-            <Image
-              src={about.images[1]}
-              alt=""
-              width={490}
-              height={648}
-              sizes="(max-width: 767px) 75vw, (max-width: 991px) 490px, 38vw"
-              className="about-visual__image"
-            />
-          </div>
+          <Image
+            src={about.images[0]}
+            alt=""
+            width={490}
+            height={648}
+            sizes="(max-width: 767px) 75vw, (max-width: 991px) 490px, 38vw"
+            className="w-full h-full object-cover rounded-xl"
+          />
         </div>
 
         <div className="about-content">

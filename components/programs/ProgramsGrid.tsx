@@ -11,6 +11,7 @@ import {
 } from "@/data/program-categories";
 import { programsPage } from "@/data/programs";
 import { FadeInUp } from "@/components/effects/FadeInUp";
+import { Button } from "@/components/ui/Button";
 
 type Props = {
   categoryId?: string | null;
@@ -58,12 +59,20 @@ function ProgramCard({
           </div>
 
           <div className="program-item__btn">
-            <Link href={`/programs/${item.slug}`}>
-              Read More
-              <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden>
-                <path d="M13.4442 1.43172C13.4442 0.948461 13.0523 0.556709 12.5692 0.556705L4.69414 0.556641C4.21089 0.556636 3.81914 0.948382 3.81914 1.43164C3.81913 1.91488 4.21088 2.30664 4.69413 2.30664L11.6941 2.3067V9.30669C11.6941 9.78995 12.0858 10.1817 12.5691 10.1817C13.0523 10.1817 13.4441 9.78995 13.4441 9.30669L13.4442 1.43172ZM2.0509 13.1872L13.1879 2.05043L11.9505 0.812981L0.813477 11.9497L2.0509 13.1872Z" />
-              </svg>
-            </Link>
+            <Button
+              href={`/programs/${item.slug}`}
+              variant="secondary"
+              showIcon={false}
+            >
+              Learn More
+            </Button>
+            <Button
+              href={item.donateLink || "https://app.irm.io/awfca.ca"}
+              variant="primary"
+              showIcon={false}
+            >
+              Donate Now
+            </Button>
           </div>
         </div>
       </article>
@@ -105,17 +114,17 @@ export async function ProgramsGrid({ categoryId = null }: Props) {
           </p>
         </FadeInUp>
 
-        <div className="programs-category-nav" aria-label="Program categories">
+        <div className="programs-category-nav" aria-label="Project categories">
           <Link
             href="/programs"
             className={!activeCategory ? "is-active" : undefined}
           >
-            All Programs
+            All Projects
           </Link>
           {programCategories.map((category) => (
             <Link
               key={category.id}
-              href={category.href}
+              href={`/programs?category=${category.id}`}
               className={activeCategory?.id === category.id ? "is-active" : undefined}
             >
               {category.shortLabel}
@@ -128,7 +137,7 @@ export async function ProgramsGrid({ categoryId = null }: Props) {
             {!activeCategory ? (
               <div className="programs-category-block__head">
                 <h2>{category.label}</h2>
-                <Link href={category.href}>View category</Link>
+                {/* <Link href={category.href}>View category</Link> */}
               </div>
             ) : null}
             <div className="programs-grid">

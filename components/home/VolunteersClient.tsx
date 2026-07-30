@@ -63,19 +63,21 @@ export function VolunteersClient({ members }: { members: Member[] }) {
 
                 <div className="volunteer-card__body">
                   <div className="volunteer-card__info">
-                    <Link href={`/volunteers/${v.slug}`}>{v.name}</Link>
+                    <Link href={`/volunteers/${v.slug}`}>
+                    {v.name}
+                    </Link>
                     <p>{v.role}</p>
                   </div>
 
                   <div className="volunteer-card__share">
-                    <button
+                    {/* <button
                       type="button"
                       aria-label={`Share ${v.name}`}
                       onClick={() => shareVolunteer(v.name, v.slug)}
                     >
                       <Share2 />
-                    </button>
-                    <div className="volunteer-socials">
+                    </button> */}
+                    {/* <div className="volunteer-socials">
                       {socialLinks.map((link, idx) => {
                         const Icon = socialIcons[idx] ?? LinkIcon;
                         return (
@@ -94,7 +96,7 @@ export function VolunteersClient({ members }: { members: Member[] }) {
                           </a>
                         );
                       })}
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </article>

@@ -1,4 +1,5 @@
 import type { Post as CmsPost, Program as CmsProgram } from "@/lib/cms/types";
+import { programsPage } from "@/data/programs";
 
 /** Shape expected by existing blog UI cards/detail. */
 export type BlogCardModel = {
@@ -62,12 +63,17 @@ export type ProgramCardModel = {
   image: string;
   summary: string[];
   gallery: string[];
+  donateLink?: string;
 };
 
 export function toProgramCard(program: CmsProgram): ProgramCardModel {
   const gallery = (program.gallery ?? [])
     .map((item) => item.image_url)
     .filter(Boolean);
+
+  // Fallback to static data donateLink if CMS doesn't have one
+  const staticProgram = programsPage.items.find(p => p.slug === program.slug);
+  const donateLink = program.donate_link || (staticProgram as any)?.donateLink || "https://app.irm.io/awfca.ca";
 
   return {
     slug: program.slug,
@@ -77,5 +83,6 @@ export function toProgramCard(program: CmsProgram): ProgramCardModel {
     image: program.image_url || gallery[0] || "/images/awfca/page-title.jpg",
     summary: program.summary ?? [],
     gallery,
+    donateLink,
   };
 }

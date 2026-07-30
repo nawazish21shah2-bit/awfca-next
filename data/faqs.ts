@@ -32,7 +32,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Are donations tax-deductible?",
     answer:
-      "Eligible donations receive tax receipts. Online gifts generate instant confirmation, and official tax receipts are typically issued by mid-February.",
+      "All donations are tax-deductible. Online donations generate instant confirmation, and official tax receipts are typically issued by mid-February.",
   },
 ];
 
@@ -73,7 +73,7 @@ export const faqPage = {
         {
           question: "How can I make a donation?",
           answer:
-            `You can donate online at our IRM portal, send an e-transfer to ${site.donateEmail}, or contact us for cash and cheque options.`,
+            `You can donate online at our donation portal, send an e-transfer to ${site.donateEmail}, or contact us for cash and cheque options.`,
         },
         {
           question: "How do I get updates about the causes I support?",
@@ -99,7 +99,7 @@ export const faqPage = {
         {
           question: "Will I receive a tax receipt?",
           answer:
-            "Eligible donations receive tax receipts. Online gifts generate instant confirmation, and official tax receipts are typically issued by mid-February.",
+            "All donations are tax-deductible. Online donations generate instant confirmation, and official tax receipts are typically issued by mid-February.",
         },
         {
           question: "Can corporations or organizations donate?",

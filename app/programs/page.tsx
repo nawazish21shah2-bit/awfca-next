@@ -6,9 +6,9 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ProgramsGrid } from "@/components/programs/ProgramsGrid";
 
 export const metadata: Metadata = {
-  title: "Our Programs",
+  title: "Our Projects",
   description:
-    "Explore AWFCA programs supporting education, healthcare, hunger relief, and community welfare.",
+    "Explore AWFCA projects supporting education, healthcare, hunger relief, and community welfare.",
 };
 
 type Props = {

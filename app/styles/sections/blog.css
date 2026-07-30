@@ -176,36 +176,18 @@
 }
 
 .blog-card__excerpt {
-  margin: 0.75rem 0 0;
+  margin: 0.75rem 0 0.75rem 0;
   color: var(--giveon-text);
   font-size: 0.95rem;
   line-height: 1.65;
+
 }
 
-.blog-card__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+.blog-card .giveon-button {
   margin-top: auto;
-  padding-top: 1.25rem;
-  color: var(--giveon-primary);
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.blog-card__link svg {
-  width: 12px;
-  height: 12px;
-  transition: transform 0.35s ease;
-}
-
-.blog-card__link:hover {
-  color: var(--giveon-accent);
-}
-
-.blog-card__link:hover svg {
-  transform: rotate(45deg);
+  width: 100%;
+  font-size: 14px;
+  min-height: 44px;
 }
 
 @media (max-width: 1023px) {

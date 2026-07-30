@@ -8,7 +8,7 @@ export default function DonateSuccessPage() {
     <PageShell
       eyebrow="Thank you"
       title="Your generosity makes a difference"
-      text="Thank you for supporting Arrahman Welfare Foundation Canada. Your gift helps deliver food, education, healthcare, and emergency relief."
+      text="Thank you for supporting Arrahman Welfare Foundation Canada. Your donation helps deliver food, education, healthcare, and emergency relief."
     >
       <Button href="/">Back to Home</Button>
       <p className="mt-4 text-sm text-muted">

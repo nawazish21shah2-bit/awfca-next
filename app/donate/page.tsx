@@ -20,7 +20,7 @@ export default function DonatePage() {
             Give hope that reaches families who need it most
           </h1>
           <p className="donate-hero__text">
-            Your gift helps AWFCA deliver food packages, scholarships, healthcare,
+            Your donation helps AWFCA deliver food packages, scholarships, healthcare,
             and emergency relief — with transparent, Zakat-eligible impact.
           </p>
           <div className="donate-hero__actions">
@@ -39,8 +39,7 @@ export default function DonatePage() {
             <h2>Support verified AWFCA programs</h2>
             <p>
               Donate through AWFCA&apos;s trusted online giving portal. You can make
-              a one-time or monthly contribution, and all projects are designed to
-              be Zakat-eligible.
+              a one-time or monthly contribution, and all projects are Zakat-eligible.
             </p>
             <Button href={site.donateUrl} className="donate-panel__cta">
               Continue to donation portal
@@ -51,7 +50,7 @@ export default function DonatePage() {
               <li>
                 <ShieldCheck aria-hidden />
                 <span>
-                  Eligible donations receive tax receipts. Online gifts generate
+                  All donations are tax-deductible. Online donations generate
                   instant confirmation, and official receipts are typically issued
                   by mid-February.
                 </span>
@@ -66,7 +65,7 @@ export default function DonatePage() {
               <li>
                 <Mail aria-hidden />
                 <span>
-                  Prefer e-transfer? Send your gift to{" "}
+                  Prefer e-transfer? Send your donation to{' '}
                   <a href={`mailto:${site.donateEmail}`}>{site.donateEmail}</a>.
                 </span>
               </li>

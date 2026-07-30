@@ -48,24 +48,55 @@
   line-height: 1.7;
 }
 
+.contact-page__info-body{
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Make the third card (address) span full width on desktop */
+.contact-page__info-body .contact-page__info-card:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+/* Responsive layout for contact info cards */
+@media (max-width: 767px) {
+  .contact-page__info-body {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reset span on mobile */
+  .contact-page__info-body .contact-page__info-card:nth-child(3) {
+    grid-column: auto;
+  }
+}
+
 .contact-page__info-card {
   position: relative;
   display: flex;
-  min-height: 415px;
+  /* min-height: 415px; */
   align-items: flex-end;
   overflow: hidden;
-  padding: 40px;
+  padding: 40px 20px;
   border-radius: 22px;
-  background:
-    linear-gradient(180deg, transparent 42%, rgba(20, 28, 44, 0.92) 92%),
-    url("/images/awfca/contact.jpg") center / cover no-repeat;
+  /* background:
+    radial-gradient(420px 240px at 100% 0%, rgba(224, 69, 58, 0.28), transparent 60%),
+    var(--giveon-primary); */
+      background:
+    radial-gradient(420px 240px at 100% 0%,transparent 60%),
+    var(--giveon-primary);
   box-shadow: 0 18px 50px rgba(27, 36, 54, 0.12);
 }
+  /* background:
+    linear-gradient(180deg, transparent 42%, rgba(20, 28, 44, 0.92) 92%),
+    url("/images/awfca/contact.jpg")
+     center / cover no-repeat; */
 
 .contact-page__info-list {
   display: grid;
   width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* grid-template-columns: repeat(2, minmax(0, 1fr)); */
 }
 
 .contact-page__info-item {
@@ -76,7 +107,7 @@
   color: #fff;
   text-decoration: none;
 }
-
+/* 
 .contact-page__info-item:first-child {
   padding-right: 20px;
   border-right: 1px solid rgba(255, 255, 255, 0.2);
@@ -84,7 +115,7 @@
 
 .contact-page__info-item:last-child {
   padding-left: 20px;
-}
+} */
 
 .contact-page__info-icon {
   display: grid;

@@ -18,7 +18,7 @@ export const volunteersPage = {
     background: pageHeroImages.volunteers,
   },
   intro:
-    "Meet the AWFCA directors, coordinators, and volunteers who turn compassion into food, education, healthcare, and emergency relief.",
+    "Meet the AWFCA directors, coordinators, and volunteers who turn compassion into meaningful action through diverse humanitarian and community projects.",
 } as const;
 
 export const volunteers: Volunteer[] = [
@@ -37,8 +37,8 @@ export const volunteers: Volunteer[] = [
     bio: "Supports organizational governance and helps guide AWFCA’s poverty-relief and outreach work.",
   },
   {
-    slug: "imam-humza-khan",
-    name: "Imam Humza Khan",
+    slug: "humza-khan",
+    name: "Humza Khan",
     role: "Program Coordinator",
     image: "/images/awfca/team/imam-humza-khan.png",
     bio: "Coordinates program delivery and community engagement across AWFCA initiatives.",

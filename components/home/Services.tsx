@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, GraduationCap, HeartPulse, Utensils, HandHeart } from "lucide-react";
+import { ArrowUpRight, GraduationCap, HeartPulse, Baby, HandHeart } from "lucide-react";
 import { services } from "@/data/home";
 import { site } from "@/data/site";
 import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { FadeInUp } from "@/components/effects/FadeInUp";
+import { Button } from "@/components/ui/Button";
 
-const icons = [HeartPulse, GraduationCap, Utensils, HandHeart];
+const icons = [HeartPulse, GraduationCap, Baby, HandHeart];
 
 export function Services() {
   return (
@@ -67,11 +68,16 @@ export function Services() {
             );
           })}
         </div>
+        <div className="services-contact-wrapper">
+          
 
         <FadeInUp delay={300} className="section-contact-note services-contact">
-          {services.contactNote}{" "}
-          <a href={site.phoneHref}>{site.phone}</a>
+          {services.contactNote}
         </FadeInUp>
+        <FadeInUp delay={350}>
+          <Button href="/contact">Contact Us</Button>
+        </FadeInUp>
+        </div>
       </div>
     </section>
   );

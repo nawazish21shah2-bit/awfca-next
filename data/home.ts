@@ -5,7 +5,7 @@ export const hero = {
   text: "A CRA-registered Canadian charity delivering food, education, healthcare, and emergency relief with compassion and poverty relief.",
   cta: { label: "Donate Now", href: "/donate" },
   secondaryCta: { label: "Explore Programs", href: "/programs" },
-  counter: { label: "Funds Reach Direct Aid" },
+  counter: { label: "Funds Reach Direct Aid", value: 0, suffix: "" },
   benefits: [
     {
       title: "Transparent Giving",
@@ -29,8 +29,9 @@ export const about = {
   title: "Fighting poverty with compassion and sustainable support",
   text: "We are a non-profit charity committed to ending poverty and helping deserving people. Our volunteers work tirelessly to provide essential resources to families and individuals struggling to make ends meet.",
   images: [
-    "/images/awfca/home/about-front.webp",
-    "/images/awfca/home/about-back.jpg",
+    "/images/awfca/home/IMG-20241224-WA0019-2048x1727.jpg",
+    // "/images/awfca/home/about-front.webp",
+    // "/images/awfca/home/about-back.jpg",
   ],
   mission: {
     title: "Our Mission",
@@ -44,33 +45,33 @@ export const about = {
 };
 
 export const services = {
-  eyebrow: "Our Services",
+  eyebrow: "Our Projects",
   title: "Dedicated programs that uplift families and communities",
-  contactNote: "Have questions about our programs? Contact us today.",
+  contactNote: "Have questions about our projects?",
   items: [
     {
       slug: "humanitarian-aid-programs",
       title: "Humanitarian Aid",
       text: "Clean water, emergency relief, food support, and healthcare for communities facing hardship.",
-      href: "/services/humanitarian-aid-programs",
+      href: "/programs?category=humanitarian-aid",
     },
     {
       slug: "educational-skills-development-programs",
       title: "Education & Skills",
       text: "Scholarships and computer training that open doors to opportunity for students and youth.",
-      href: "/services/educational-skills-development-programs",
+      href: "/programs?category=educational-skills",
     },
     {
       slug: "social-welfare-and-community-support-programs",
       title: "Social Welfare",
-      text: "Orphan support, New Beginnings, and community campaigns that restore dignity and hope.",
-      href: "/services/social-welfare-and-community-support-programs",
+      text: "Orphan support, New Beginnings project, and community campaigns that restore dignity and hope.",
+      href: "/programs?category=social-welfare",
     },
     {
       slug: "religious-and-charitable-giving-programs",
       title: "Religious & Charitable Giving",
       text: "Zakat, Sadaqah, Fidyaa, Qurbani, and seasonal giving opportunities for spiritual fulfillment.",
-      href: "/services/religious-and-charitable-giving-programs",
+      href: "/programs?category=religious-giving",
     },
   ],
 };
@@ -83,15 +84,15 @@ export const whyChooseUs = {
   items: [
     {
       title: "Direct Aid Focus",
-      text: "Donations fund direct aid that lifts families from poverty each year.",
+      text: "We focus on delivering high-impact projects that improve lives and strengthen communities.",
     },
     {
       title: "CRA-Registered Charity",
       text: "We provide tax receipts and operate with open reporting and clear accountability.",
     },
     {
-      title: "Volunteer-Led Delivery",
-      text: "Locally led programs and dedicated volunteers help ensure every dollar counts.",
+      title: "Volunteer-Led Approach",
+      text: "Dedicated volunteers and local partners help deliver projects effectively and maximize the impact of your donations.",
     },
     {
       title: "Transparent Reporting",
@@ -101,17 +102,17 @@ export const whyChooseUs = {
 };
 
 export const projects = {
-  eyebrow: "Our Projects",
-  title: "Initiatives bringing hope and positive change",
-  text: "From orphan support and scholarships to clean water, healthcare, and Ramadan relief, our projects address urgent needs with dignity and care.",
-  image: "/images/awfca/home/projects-clean-water.webp",
+  eyebrow: "Featured Project",
+  title: "Collective Wedding Project",
+  text: "Part of our New Beginnings project, the Collective Wedding initiative helps families celebrate special moments with dignity and community support, easing the financial burden of wedding expenses.",
+  image: "/images/awfca/home/collective-wedding-program.jpg",
   initiatives: [
-    "Orphan Support Program",
-    "Student Scholarships",
-    "Mobile Health Unit",
-    "Clean Water Project",
+    "Wedding Expense Support",
+    "Community Celebration",
+    "Family Dignity",
+    "New Beginnings",
   ],
-  cta: { label: "Contact Us", href: "/contact" },
+  cta: { label: "Learn More", href: "/programs?category=social-welfare" },
   profile: {
     name: "AWFCA Team",
     role: "Community Support",
@@ -125,37 +126,37 @@ export const volunteersSection = {
 };
 
 export const keyFacts = {
-  eyebrow: "Key Facts",
+  eyebrow: "Our Impact",
   title: "Impact figures behind our charity work",
   giftNote: {
     prefix: "Your monthly",
-    linkLabel: "gift",
+    linkLabel: "donation",
     linkHref: "/donate",
     suffix:
-      " helps AWFCA deliver food packages, scholarships, and emergency relief to families in need.",
+      " helps AWFCA deliver food packages, scholarships, emergency relief, healthcare and much more to families in need.",
   },
-  itemBullets: ["Transparent reporting", "Community-led delivery"],
+  itemBullets: [],
   items: [
     {
       label: "People Helped",
       value: 250,
       suffix: "K+",
-      image: "/images/key-fact-item-image-1-silver.png",
+      image: "/images/awfca/home/New_Beginnings_Impact.png",
       text: "Communities supported through food, healthcare, education, and emergency relief.",
     },
     {
-      label: "Families Fed",
+      label: "New Beginnings Impact",
       value: 1750,
       suffix: "+",
-      image: "/images/key-fact-item-image-2-silver.png",
-      text: "Food packages and nutrition support delivered to households facing hardship.",
+      image: "/images/awfca/home/New Beginnings Impact.jpg",
+      text: "Families supported through our New Beginnings program with essential resources and community assistance.",
     },
     {
       label: "Active Volunteers",
-      value: 340,
+      value: 100,
       suffix: "+",
-      image: "/images/key-fact-item-image-3-silver.png",
-      text: "Volunteers helping deliver programs with care, integrity, and compassion.",
+      image: "/images/awfca/programs/helping-hands.jpg",
+      text: "Volunteers helping deliver projects with care, integrity, and compassion.",
     },
   ],
 };
@@ -188,23 +189,39 @@ export const coreFeatures = {
 export const testimonials = {
   eyebrow: "Testimonials",
   title: "Stories of trust, impact, and hope",
-  image: "/images/awfca/home/testimonials.jpg",
-  rating: 4.9,
-  ratingNote: "Trusted by donors for transparent community impact",
+  image: "/images/why-choose-image-silver.jpg",
   items: [
     {
-      name: "Community Supporter",
-      role: "Monthly Donor",
-      avatar: "/images/awfca/team/abdul-majid-sukhaira.png",
+      name: "Anonymous Donor",
+      role: "Monthly Supporter",
+      avatar: "/images/awfca/home/avatar.png",
+      gender: "male",
       quote:
-        "Supporting AWFCA gives me confidence that my donation reaches real families through food packages, education support, and emergency relief.",
+        "Supporting AWFCA gives me confidence that my donation reaches real families through food packages, education support, and emergency relief. I've seen firsthand how their transparent approach ensures every contribution makes a meaningful difference in the lives of those struggling to make ends meet.",
     },
     {
-      name: "Program Volunteer",
-      role: "Volunteer",
-      avatar: "/images/awfca/team/imam-humza-khan.png",
+      name: "Anonymous Beneficiary",
+      role: "Program Recipient",
+      avatar: "/images/awfca/home/avatar.png",
+      gender: "female",
       quote:
-        "Seeing students receive scholarships and families receive Ramadan support reminds me why this work matters every single day.",
+        "The New Beginnings program helped my family get back on our feet with essential resources and community assistance when we needed it most. The support we received went beyond just material help—it gave us hope and a pathway to rebuild our lives with dignity.",
+    },
+    {
+      name: "Anonymous Volunteer",
+      role: "Community Volunteer",
+      avatar: "/images/awfca/home/avatar.png",
+      gender: "male",
+      quote:
+        "Seeing students receive scholarships and families receive Ramadan support reminds me why this work matters every single day. The impact is visible and immediate—children getting access to education, families having food on their table during holy months, and communities coming together to support one another.",
+    },
+    {
+      name: "Anonymous Donor",
+      role: "Zakat Giver",
+      avatar: "/images/awfca/home/avatar.png",
+      gender: "female",
+      quote:
+        "I trust AWFCA to deliver my Zakat to those who truly need it. Their transparency and community-focused approach give me peace of mind. Knowing that my religious obligation is fulfilled through a well-organized, accountable system that directly benefits the most vulnerable members of our community means everything to me.",
     },
   ],
 };
@@ -212,20 +229,66 @@ export const testimonials = {
 export const faqSection = {
   eyebrow: "FAQ'S",
   title: "Quick answers to common questions",
-  text: "Learn how AWFCA accepts donations, supports Zakat-eligible projects, and keeps supporters informed about impact.",
-  image: "/images/awfca/about/cause-community.jpg",
+  text: "Learn how AWFCA accepts <a href=\"/donate\">donations</a>, supports <a href=\"/programs\">Zakat-eligible projects</a>, and keeps supporters informed about <a href=\"/about\">impact</a>.",
+  image: "/images/awfca/home/food-bank.jpg",
   ctaBox: {
     title: "Let’s connect and make a difference",
-    text: "Have questions about donations, volunteering, or our programs? Our team is here to help.",
-    cta: { label: "View all FAQ's", href: "/faqs" },
+    text: "Have questions about donations, volunteering, or our projects? Our team is here to help.",
+    cta: { label: "Contact Us Now", href: "/contact" },
   },
+  viewAllBtn: {
+    btn: { label: "View All FAQ's", href: "/faqs" },
+  }
 };
 
 export const blogSection = {
   eyebrow: "Latest Updates",
   title: "Stories, updates, and impact that inspire change",
   text: "Stay informed with the latest AWFCA campaigns, field stories, emergency responses, and transparent impact updates.",
-  cta: { label: "View All Posts", href: "/blog" },
+  cta: { label: "View All Updates", href: "/blog" },
 };
 
 export const donationPresets = [25, 50, 100, 250, 500, 1000];
+
+export const heroSlides = [
+  {
+    title: "Hope that reaches families who need it most",
+    description:
+      "A CRA-registered Canadian charity delivering food, education, healthcare, and emergency relief with compassion and poverty relief.",
+    image: "/images/awfca/home/hero-bg-image-silver.jpg",
+    donateUrl: "https://app.irm.io/awfca.ca",
+    learnMoreHref: "/programs",
+  },
+  {
+    title: "Empowering newlyweds for a brighter future",
+    description:
+      "Join us in supporting financially challenged newlywed couples in Pakistan. Help provide essential household items to start their new life with dignity and hope.",
+    image: "/images/awfca/programs/new-beginnings.jpg",
+    donateUrl: "https://app.irm.io/awfca.ca/newbeginningsprogram",
+    learnMoreHref: "/programs/new-beginnings-program",
+  },
+  {
+    title: "Caring for orphans, building brighter tomorrows",
+    description:
+      "Help provide love, shelter, and education to orphaned children in Chitral. Together, we can give them the support they need to grow and thrive.",
+    image: "/images/awfca/programs/orphan-support.jpg",
+    donateUrl: "https://app.irm.io/awfca.ca/orphansupport",
+    learnMoreHref: "/programs/orphan-support-program",
+  },
+  {
+    title: "Clean water, healthier communities",
+    description:
+      "Access to clean water is a basic human right. AWFCA's Clean Water Project helps families secure safe drinking water through treatment plants and hand pumps.",
+    image: "/images/awfca/programs/clean-water.webp",
+    donateUrl: "https://app.irm.io/awfca.ca",
+    learnMoreHref: "/programs/clean-water-project",
+  },
+  {
+    title: "Breaking barriers, building futures through education",
+    description:
+      "Our Student Scholarship program provides deserving students with tuition, books, uniforms, and academic supplies — empowering them to achieve their full potential.",
+    image: "/images/awfca/home/student-scholarship-slide.jpg",
+    donateUrl: "https://app.irm.io/awfca.ca",
+    learnMoreHref: "/programs/student-scholarship-breaking-barriers-building-futures",
+  },
+];

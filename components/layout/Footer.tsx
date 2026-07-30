@@ -8,14 +8,14 @@ import {
   socialLinks,
 } from "@/data/site";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
-import { AtSign, Globe, Share2, Users, Video } from "lucide-react";
+import { FacebookIcon, InstagramIcon, YoutubeIcon, TikTokIcon, PinterestIcon } from "@/components/ui/SocialIcons";
 
 const icons = {
-  pinterest: Share2,
-  facebook: Users,
-  instagram: Globe,
-  youtube: Video,
-  tiktok: AtSign,
+  facebook: FacebookIcon,
+  instagram: InstagramIcon,
+  youtube: YoutubeIcon,
+  tiktok: TikTokIcon,
+  pinterest: PinterestIcon,
 };
 
 export function Footer() {
@@ -43,7 +43,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="site-footer__social-link"
                   >
-                    <Icon />
+                    <Icon className="w-5 h-5" />
                   </a>
                 </li>
               );
@@ -61,7 +61,7 @@ export function Footer() {
             <NewsletterForm />
           </div>
           <FooterCol title="Quick Links" links={footerQuickLinks} />
-          <FooterCol title="Our Services" links={footerServices} />
+          <FooterCol title="Our Projects" links={footerServices} />
           <FooterCol title="Support" links={footerSupport} />
         </div>
       </div>

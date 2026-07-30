@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Quote, Star } from "lucide-react";
+import { Quote, User, UserCircle } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { testimonials } from "@/data/home";
@@ -78,13 +78,19 @@ export function Testimonials() {
                     <Quote className="testimonial-card__quote" />
                     <p className="testimonial-card__text">{t.quote}</p>
                     <div className="testimonial-card__author">
-                      <Image
-                        src={t.avatar}
-                        alt={t.name}
-                        width={50}
-                        height={50}
-                        className="testimonial-card__avatar"
-                      />
+                      {t.avatar ? (
+                        <Image
+                          src={t.avatar}
+                          alt={t.name}
+                          width={50}
+                          height={50}
+                          className="testimonial-card__avatar"
+                        />
+                      ) : (
+                        <div className="testimonial-card__icon">
+                          {t.gender === "female" ? <UserCircle /> : <User />}
+                        </div>
+                      )}
                       <div className="testimonial-card__author-body">
                         <h3>{t.name}</h3>
                         <p>{t.role}</p>
@@ -107,23 +113,6 @@ export function Testimonials() {
               sizes="(max-width: 1023px) 83vw, 41vw"
               className="testimonials-image__media"
             />
-          </div>
-
-          <div className="testimonials-rating">
-            <div className="testimonials-rating__score">
-              <Counter
-                value={testimonials.rating}
-                suffix="/5"
-                decimals={1}
-                valueClassName="testimonials-rating__value"
-              />
-              <div className="testimonials-rating__stars">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} />
-                ))}
-              </div>
-            </div>
-            <p>{testimonials.ratingNote}</p>
           </div>
         </FadeInUp>
       </div>

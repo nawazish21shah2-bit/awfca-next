@@ -1,5 +1,13 @@
 /* Shared contact / gift-note typography used by Services, Why Choose Us, Key Facts. */
 
+.services-contact-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
 .section-contact-note,
 .services-contact,
 .why-contact,

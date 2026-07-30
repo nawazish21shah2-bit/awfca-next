@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { Cross, GraduationCap, Soup, Waves } from "lucide-react";
+import { Heart, Gift, Users, Sparkles } from "lucide-react";
 import { projects } from "@/data/home";
 import { Button } from "@/components/ui/Button";
 import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { FadeInUp } from "@/components/effects/FadeInUp";
 
-const initiativeIcons = [GraduationCap, Cross, Soup, Waves];
+const initiativeIcons = [Gift, Heart, Users, Sparkles];
 
 export function Projects() {
   return (
@@ -38,7 +38,7 @@ export function Projects() {
 
           <FadeInUp delay={200} className="projects-initiatives">
             {projects.initiatives.map((item, index) => {
-              const Icon = initiativeIcons[index] ?? GraduationCap;
+              const Icon = initiativeIcons[index] ?? Heart;
               return (
                 <div className="projects-initiative" key={item}>
                   <span className="projects-initiative__icon">
@@ -52,19 +52,7 @@ export function Projects() {
 
           <FadeInUp delay={300} className="projects-footer">
             <Button href={projects.cta.href}>{projects.cta.label}</Button>
-            <div className="projects-profile">
-              <Image
-                src={projects.profile.image}
-                alt={projects.profile.name}
-                width={50}
-                height={50}
-                className="projects-profile__image"
-              />
-              <div className="projects-profile__body">
-                <h3>{projects.profile.name}</h3>
-                <p>{projects.profile.role}</p>
-              </div>
-            </div>
+          
           </FadeInUp>
         </div>
       </div>

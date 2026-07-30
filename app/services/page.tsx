@@ -16,14 +16,19 @@ export default function ServicesPage() {
 
   return (
     <>
-      <PageHero
+      {/* Services page commented out - duplicate of projects page */}
+      {/* <PageHero
         title={hero.title}
         breadcrumbs={hero.breadcrumbs}
         background={hero.background}
       />
       <Services />
       <Testimonials />
-      <Faq />
+      <Faq /> */}
+      <div className="container-site" style={{ padding: "120px 0", textAlign: "center" }}>
+        <h1>Page Under Construction</h1>
+        <p>This page is currently being updated. Please visit our <a href="/programs">Projects & Campaigns</a> page instead.</p>
+      </div>
     </>
   );
 }

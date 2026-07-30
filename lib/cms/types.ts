@@ -155,6 +155,7 @@ export type Program = {
   updated_at: string;
   deleted_at: string | null;
   gallery?: ProgramImage[];
+  donate_link?: string;
 };
 
 export type FaqCategory = {

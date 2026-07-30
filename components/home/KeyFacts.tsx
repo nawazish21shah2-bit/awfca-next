@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Cross, Layers3, Users } from "lucide-react";
+import { HelpingHand, Layers3, Users } from "lucide-react";
 import { keyFacts } from "@/data/home";
 import { getRequestSite } from "@/lib/cms/site";
 import { getPublishedCounters } from "@/lib/cms/content";
@@ -9,7 +9,7 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Counter } from "@/components/ui/Counter";
 import { FadeInUp } from "@/components/effects/FadeInUp";
 
-const factIcons = [Users, Layers3, Cross];
+const factIcons = [Users, Layers3, HelpingHand];
 
 export async function KeyFacts() {
   const site = await getRequestSite();
@@ -76,11 +76,13 @@ export async function KeyFacts() {
                   </div>
 
                   <div className="fact-card__bottom">
-                    <ul>
-                      {keyFacts.itemBullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
+                    {keyFacts.itemBullets.length > 0 && (
+                      <ul>
+                        {keyFacts.itemBullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
                     <div className="fact-card__illustration">
                       <Image
                         src={item.image}
