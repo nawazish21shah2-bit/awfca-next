@@ -10,6 +10,9 @@ import {
   uploadProgramImages,
 } from "@/lib/cms/actions";
 import type { Program, ProgramImage, ProgramBody } from "@/lib/cms/types";
+import { AdminAlert } from "./AdminAlert";
+import { RichTextEditor } from "./RichTextEditor";
+import toast from "react-hot-toast";
 
 type GalleryDraft = {
   key: string;
@@ -31,6 +34,14 @@ function parseBody(body: ProgramBody | undefined): ProgramBody {
   return body ?? {};
 }
 
+function clientSlugify(input: string) {
+  return input
+    .toLowerCase()
+    .replace(/['']/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export function ProgramEditor({
   siteId,
   program,
@@ -40,36 +51,44 @@ export function ProgramEditor({
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [error, setError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
   const [coverUrl, setCoverUrl] = useState(program?.image_url ?? "");
   const [coverAssetId, setCoverAssetId] = useState<string | null>(
     program?.image_asset_id ?? null,
   );
+  const [featuredUrl, setFeaturedUrl] = useState(program?.featured_image_url ?? "");
+  const [featuredAssetId, setFeaturedAssetId] = useState<string | null>(
+    program?.featured_image_asset_id ?? null,
+  );
   const [gallery, setGallery] = useState<GalleryDraft[]>(() =>
     toDrafts(program?.gallery),
   );
-  const [uploading, setUploading] = useState(false);
-  
-  // Dynamic content state
+
+  // Dynamic content state — simplified to just full content description paragraphs
   const [body, setBody] = useState<ProgramBody>(() => parseBody(program?.body as ProgramBody));
-  const [expectTitle, setExpectTitle] = useState(body.expect?.title ?? "What to expect");
-  const [expectText, setExpectText] = useState(body.expect?.text ?? "");
-  const [expectItems, setExpectItems] = useState(body.expect?.items ?? []);
-  const [howTitle, setHowTitle] = useState(body.how?.title ?? "How we work");
-  const [howText, setHowText] = useState(body.how?.text ?? "");
-  const [howItems, setHowItems] = useState(body.how?.items ?? []);
-  const [fullContent, setFullContent] = useState(body.content ?? []);
-  const [faqTitle, setFaqTitle] = useState(body.faq?.title ?? "Frequently asked questions");
-  const [faqText, setFaqText] = useState(body.faq?.text ?? "");
-  const [faqItems, setFaqItems] = useState(body.faq?.items ?? []);
+  const [fullContent, setFullContent] = useState<string[]>(body.content ?? []);
+  const [fullContentHtml, setFullContentHtml] = useState(
+    body.contentHtml ?? (body.content ?? []).join("\n")
+  );
+  const [tags, setTags] = useState<string[]>(body.tags ?? []);
+  const [statusBadge, setStatusBadge] = useState<string>(body.status_badge ?? "Active Initiative");
+  const [donateLink, setDonateLink] = useState<string>(program?.donate_link ?? "");
+
+  const [title, setTitle] = useState(program?.title ?? "");
+  const [slug, setSlug] = useState(program?.slug ?? "");
+  const [isSlugEdited, setIsSlugEdited] = useState(false);
+  const [category, setCategory] = useState(() => {
+    const existingCategory = program?.category ?? "";
+    const predefinedCategories = ["Social Welfare", "Education", "Humanitarian Aid", "Religious Giving"];
+    return predefinedCategories.includes(existingCategory) ? existingCategory : existingCategory || "";
+  });
 
   const canSave = useMemo(() => !pending && !uploading, [pending, uploading]);
 
-  async function uploadFiles(files: FileList | File[], asCover = false) {
+  async function uploadFiles(files: FileList | File[], uploadType: "cover" | "featured" | "gallery" = "gallery") {
     const list = Array.from(files).filter((file) => file.type.startsWith("image/"));
     if (!list.length) return;
 
-    setError(null);
     setUploading(true);
     try {
       const formData = new FormData();
@@ -77,9 +96,12 @@ export function ProgramEditor({
       for (const file of list) formData.append("files", file);
 
       const uploaded = await uploadProgramImages(formData);
-      if (asCover && uploaded[0]) {
+      if (uploadType === "cover" && uploaded[0]) {
         setCoverUrl(uploaded[0].image_url);
         setCoverAssetId(uploaded[0].media_asset_id);
+      } else if (uploadType === "featured" && uploaded[0]) {
+        setFeaturedUrl(uploaded[0].image_url);
+        setFeaturedAssetId(uploaded[0].media_asset_id);
       }
 
       setGallery((current) => [
@@ -92,7 +114,7 @@ export function ProgramEditor({
         })),
       ]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed");
+      toast.error("Upload failed");
     } finally {
       setUploading(false);
     }
@@ -119,43 +141,52 @@ export function ProgramEditor({
     setCoverAssetId(item.media_asset_id ?? null);
   }
 
-  function onSubmit(formData: FormData) {
-    setError(null);
+  function useAsFeatured(index: number) {
+    const item = gallery[index];
+    if (!item) return;
+    setFeaturedUrl(item.image_url);
+    setFeaturedAssetId(item.media_asset_id ?? null);
+  }
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     startTransition(async () => {
       try {
+        // Handle rich text content (HTML) from the editor
+        const contentHtml = fullContentHtml;
+
+        // For backward compatibility, also provide plain text versions
+        const content = contentHtml
+          .replace(/<[^>]*>/g, '')
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean);
+
         const programBody: ProgramBody = {
-          expect: {
-            title: expectTitle,
-            text: expectText,
-            items: expectItems.filter(item => item.title && item.text),
-          },
-          how: {
-            title: howTitle,
-            text: howText,
-            items: howItems.filter(item => item.question && item.answer),
-          },
-          content: fullContent.filter(text => text.trim()),
-          faq: {
-            title: faqTitle,
-            text: faqText,
-            items: faqItems.filter(item => item.question && item.answer),
-          },
+          content,
+          contentHtml,
+          tags: tags.filter(tag => tag.trim()),
+          status_badge: statusBadge.trim(),
         };
 
         await saveProgram({
           id: program?.id,
           site_id: formData.get("scope") === "shared" ? null : siteId,
-          title: String(formData.get("title") ?? ""),
+          title,
           nav_label: String(formData.get("nav_label") ?? ""),
-          category: String(formData.get("category") ?? ""),
-          slug: String(formData.get("slug") ?? ""),
+          category: category,
+          slug,
           image_url: coverUrl || null,
           image_asset_id: coverAssetId,
+          featured_image_url: featuredUrl || null,
+          featured_image_asset_id: featuredAssetId,
           summary: String(formData.get("summary") ?? "")
             .split("\n")
             .map((s) => s.trim())
             .filter(Boolean),
           body: programBody,
+          donate_link: donateLink.trim() || null,
           status: formData.get("status") === "published" ? "published" : "draft",
           gallery: gallery.map((item, index) => ({
             image_url: item.image_url,
@@ -164,34 +195,53 @@ export function ProgramEditor({
             sort_order: index,
           })),
         });
-        router.push(`/admin/programs?site=${siteId}`);
-        router.refresh();
+        toast.success(program ? "Project updated successfully" : "Project created successfully");
+        setTimeout(() => {
+          router.push(`/admin/programs?site=${siteId}`);
+          router.refresh();
+        }, 500);
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Save failed");
+        toast.error(e instanceof Error ? e.message : "Save failed");
       }
     });
   }
 
   function onDelete() {
-    if (!program || !confirm("Delete this program?")) return;
-    startTransition(async () => {
-      await softDeleteProgram(program.id, program.site_id);
-      router.push(`/admin/programs?site=${siteId}`);
-      router.refresh();
-    });
+    if (!program) return;
+    if (window.confirm("Delete this project?")) {
+      startTransition(async () => {
+        await softDeleteProgram(program.id, program.site_id);
+        router.push(`/admin/programs?site=${siteId}`);
+        router.refresh();
+      });
+    }
   }
 
   const listHref = `/admin/programs?site=${siteId}`;
 
   return (
-    <form className="admin-form admin-form--wide" action={onSubmit}>
-      {error ? <div className="admin-error">{error}</div> : null}
-
+    <form className="admin-form admin-form--wide" onSubmit={onSubmit}>
       <fieldset className="admin-fieldset">
         <legend>Basics</legend>
         <label>
           Title
-          <input name="title" required defaultValue={program?.title ?? ""} />
+          <input
+            name="title"
+            required
+            value={title}
+            onChange={(e) => {
+              const val = e.target.value;
+              setTitle(val);
+              if (!isSlugEdited) {
+                setSlug(val.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+              }
+            }}
+            onBlur={() => {
+              if (!isSlugEdited) {
+                setSlug(clientSlugify(title));
+              }
+            }}
+          />
         </label>
         <div className="admin-form__row">
           <label>
@@ -204,28 +254,47 @@ export function ProgramEditor({
           </label>
           <label>
             Category
-            <input
-              name="category"
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
               required
-              defaultValue={program?.category ?? ""}
-            />
+            >
+              <option value="">Select category</option>
+              <option value="Social Welfare">Social Welfare & Community Support</option>
+              <option value="Education">Education & Skills Training</option>
+              <option value="Humanitarian Aid">Humanitarian Aid & Relief</option>
+              <option value="Religious Giving">Religious Giving & Zakat</option>
+            </select>
           </label>
         </div>
         <label>
           Slug
           <input
             name="slug"
-            defaultValue={program?.slug ?? ""}
+            value={slug}
+            onChange={(e) => {
+              setIsSlugEdited(true);
+              setSlug(e.target.value);
+            }}
+            onBlur={() => {
+              const formatted = clientSlugify(slug);
+              if (formatted) {
+                setSlug(formatted);
+              } else {
+                setIsSlugEdited(false);
+                setSlug(clientSlugify(title));
+              }
+            }}
             placeholder="auto from title"
           />
         </label>
       </fieldset>
 
       <fieldset className="admin-fieldset">
-        <legend>Cover image</legend>
+        <legend>Cover image (Page title background)</legend>
         <p className="admin-hint">
-          Used on program cards and as the main detail image. Upload below or pick
-          one from the gallery.
+          Shown as the hero banner background at the top of the project page and on cards.
+          Upload below or pick one from the gallery.
         </p>
         {coverUrl ? (
           <div className="admin-cover-preview">
@@ -250,7 +319,7 @@ export function ProgramEditor({
             disabled={uploading}
             onChange={(event) => {
               const files = event.target.files;
-              if (files?.length) void uploadFiles(files, true);
+              if (files?.length) void uploadFiles(files, "cover");
               event.target.value = "";
             }}
           />
@@ -269,10 +338,57 @@ export function ProgramEditor({
       </fieldset>
 
       <fieldset className="admin-fieldset">
+        <legend>Featured image (Detail page content)</legend>
+        <p className="admin-hint">
+          The main image shown in the project detail content area (left column).
+          If not set, falls back to the first gallery image or the cover image.
+        </p>
+        {featuredUrl ? (
+          <div className="admin-cover-preview">
+            <Image src={featuredUrl} alt="" width={320} height={200} />
+            <button
+              type="button"
+              className="admin-btn admin-btn--ghost admin-btn--sm"
+              onClick={() => {
+                setFeaturedUrl("");
+                setFeaturedAssetId(null);
+              }}
+            >
+              Clear featured image
+            </button>
+          </div>
+        ) : null}
+        <label className="admin-file-label">
+          Upload featured image
+          <input
+            type="file"
+            accept="image/*"
+            disabled={uploading}
+            onChange={(event) => {
+              const files = event.target.files;
+              if (files?.length) void uploadFiles(files, "featured");
+              event.target.value = "";
+            }}
+          />
+        </label>
+        <label>
+          Or featured image URL
+          <input
+            value={featuredUrl}
+            onChange={(event) => {
+              setFeaturedUrl(event.target.value);
+              setFeaturedAssetId(null);
+            }}
+            placeholder="/images/... or https://..."
+          />
+        </label>
+      </fieldset>
+
+      <fieldset className="admin-fieldset">
         <legend>Gallery</legend>
         <p className="admin-hint">
-          Extra photos for the program detail page. Upload many at once, reorder,
-          then save the program once.
+          Extra photos for the project detail page. Upload many at once, reorder,
+          then save the project once.
         </p>
         <label className="admin-file-label">
           {uploading ? "Uploading…" : "Add gallery images"}
@@ -320,6 +436,13 @@ export function ProgramEditor({
                   </button>
                   <button
                     type="button"
+                    className="admin-btn admin-btn--ghost admin-btn--sm"
+                    onClick={() => useAsFeatured(index)}
+                  >
+                    Use as featured
+                  </button>
+                  <button
+                    type="button"
                     className="admin-btn admin-btn--danger admin-btn--sm"
                     onClick={() => removeImage(index)}
                   >
@@ -335,214 +458,49 @@ export function ProgramEditor({
       </fieldset>
 
       <fieldset className="admin-fieldset">
-        <legend>What to Expect</legend>
+        <legend>Full Project Content</legend>
         <p className="admin-hint">
-          Dynamic section that appears on the program detail page. Customize per program.
-        </p>
-        <label>
-          Section title
-          <input
-            value={expectTitle}
-            onChange={(e) => setExpectTitle(e.target.value)}
-            placeholder="What to expect"
-          />
-        </label>
-        <label>
-          Section text
-          <textarea
-            value={expectText}
-            onChange={(e) => setExpectText(e.target.value)}
-            placeholder="Supporters can expect..."
-            rows={2}
-          />
-        </label>
-        <div>
-          <label>Items</label>
-          {expectItems.map((item, index) => (
-            <div key={index} className="admin-form__row" style={{ marginBottom: '8px' }}>
-              <input
-                value={item.title}
-                onChange={(e) => {
-                  const next = [...expectItems];
-                  next[index].title = e.target.value;
-                  setExpectItems(next);
-                }}
-                placeholder="Title"
-                style={{ flex: 1 }}
-              />
-              <input
-                value={item.text}
-                onChange={(e) => {
-                  const next = [...expectItems];
-                  next[index].text = e.target.value;
-                  setExpectItems(next);
-                }}
-                placeholder="Description"
-                style={{ flex: 2 }}
-              />
-              <button
-                type="button"
-                className="admin-btn admin-btn--danger admin-btn--sm"
-                onClick={() => setExpectItems(expectItems.filter((_, i) => i !== index))}
-              >
-                Remove
-              </button>
-            </div>
-          ))}
-          <button
-            type="button"
-            className="admin-btn admin-btn--ghost admin-btn--sm"
-            onClick={() => setExpectItems([...expectItems, { title: '', text: '' }])}
-          >
-            Add item
-          </button>
-        </div>
-      </fieldset>
-
-      <fieldset className="admin-fieldset">
-        <legend>How We Work</legend>
-        <p className="admin-hint">
-          Process explanation section with accordion items.
-        </p>
-        <label>
-          Section title
-          <input
-            value={howTitle}
-            onChange={(e) => setHowTitle(e.target.value)}
-            placeholder="How we work"
-          />
-        </label>
-        <label>
-          Section text
-          <textarea
-            value={howText}
-            onChange={(e) => setHowText(e.target.value)}
-            placeholder="We follow a structured approach..."
-            rows={2}
-          />
-        </label>
-        <div>
-          <label>Process steps (question/answer pairs for accordion)</label>
-          {howItems.map((item, index) => (
-            <div key={index} className="admin-form__row" style={{ marginBottom: '8px' }}>
-              <input
-                value={item.question}
-                onChange={(e) => {
-                  const next = [...howItems];
-                  next[index].question = e.target.value;
-                  setHowItems(next);
-                }}
-                placeholder="Step title (e.g., 01. Identify Needs)"
-                style={{ flex: 1 }}
-              />
-              <input
-                value={item.answer}
-                onChange={(e) => {
-                  const next = [...howItems];
-                  next[index].answer = e.target.value;
-                  setHowItems(next);
-                }}
-                placeholder="Step description"
-                style={{ flex: 2 }}
-              />
-              <button
-                type="button"
-                className="admin-btn admin-btn--danger admin-btn--sm"
-                onClick={() => setHowItems(howItems.filter((_, i) => i !== index))}
-              >
-                Remove
-              </button>
-            </div>
-          ))}
-          <button
-            type="button"
-            className="admin-btn admin-btn--ghost admin-btn--sm"
-            onClick={() => setHowItems([...howItems, { question: '', answer: '' }])}
-          >
-            Add step
-          </button>
-        </div>
-      </fieldset>
-
-      <fieldset className="admin-fieldset">
-        <legend>Full Program Content</legend>
-        <p className="admin-hint">
-          Detailed program description (one paragraph per line). This appears in the main content area.
+          Use the rich text editor for formatted content. For existing content, it will be converted from plain text.
         </p>
         <label>
           Content paragraphs
-          <textarea
-            value={fullContent.join('\n')}
-            onChange={(e) => setFullContent(e.target.value.split('\n').filter(Boolean))}
-            placeholder="Enter full program description, one paragraph per line..."
-            rows={6}
+          <RichTextEditor
+            content={fullContentHtml}
+            onChange={setFullContentHtml}
+            placeholder="Write your project content..."
+            height="400px"
           />
+          <input type="hidden" name="contentHtml" value={fullContentHtml} />
         </label>
       </fieldset>
 
       <fieldset className="admin-fieldset">
-        <legend>Program FAQs</legend>
-        <p className="admin-hint">
-          Program-specific frequently asked questions.
-        </p>
+        <legend>Project Display Settings</legend>
         <label>
-          Section title
+          Status Badge
           <input
-            value={faqTitle}
-            onChange={(e) => setFaqTitle(e.target.value)}
-            placeholder="Frequently asked questions"
+            value={statusBadge}
+            onChange={(e) => setStatusBadge(e.target.value)}
+            placeholder="e.g., Active Initiative, Completed, Ongoing"
           />
         </label>
         <label>
-          Section text
+          Tags (one per line)
           <textarea
-            value={faqText}
-            onChange={(e) => setFaqText(e.target.value)}
-            placeholder="Learn how AWFCA programs work..."
-            rows={2}
+            defaultValue={tags.join('\n')}
+            onChange={(e) => setTags(e.target.value.split('\n').filter(Boolean))}
+            placeholder="e.g., Zakat Eligible, Direct Impact Relief, 100% Transparent"
+            rows={3}
           />
         </label>
-        <div>
-          <label>FAQ items</label>
-          {faqItems.map((item, index) => (
-            <div key={index} className="admin-form__row" style={{ marginBottom: '8px' }}>
-              <input
-                value={item.question}
-                onChange={(e) => {
-                  const next = [...faqItems];
-                  next[index].question = e.target.value;
-                  setFaqItems(next);
-                }}
-                placeholder="Question"
-                style={{ flex: 1 }}
-              />
-              <input
-                value={item.answer}
-                onChange={(e) => {
-                  const next = [...faqItems];
-                  next[index].answer = e.target.value;
-                  setFaqItems(next);
-                }}
-                placeholder="Answer"
-                style={{ flex: 2 }}
-              />
-              <button
-                type="button"
-                className="admin-btn admin-btn--danger admin-btn--sm"
-                onClick={() => setFaqItems(faqItems.filter((_, i) => i !== index))}
-              >
-                Remove
-              </button>
-            </div>
-          ))}
-          <button
-            type="button"
-            className="admin-btn admin-btn--ghost admin-btn--sm"
-            onClick={() => setFaqItems([...faqItems, { question: '', answer: '' }])}
-          >
-            Add FAQ
-          </button>
-        </div>
+        <label>
+          Donate Link
+          <input
+            value={donateLink}
+            onChange={(e) => setDonateLink(e.target.value)}
+            placeholder="https://app.irm.io/awfca.ca/..."
+          />
+        </label>
       </fieldset>
 
       <fieldset className="admin-fieldset">
@@ -552,6 +510,8 @@ export function ProgramEditor({
           <textarea
             name="summary"
             defaultValue={(program?.summary ?? []).join("\n")}
+            placeholder="A short summary of the project..."
+            rows={3}
           />
         </label>
         <div className="admin-form__row">
@@ -577,21 +537,32 @@ export function ProgramEditor({
 
       <div className="admin-form-actions">
         <button className="admin-btn admin-btn--primary" disabled={!canSave}>
-          {pending ? "Saving…" : uploading ? "Uploading…" : "Save program"}
+          {pending ? "Saving…" : uploading ? "Uploading…" : "Save project"}
         </button>
         <Link href={listHref} className="admin-btn admin-btn--ghost">
           Cancel
         </Link>
         <span className="admin-form-actions__spacer" />
         {program ? (
-          <button
-            type="button"
-            className="admin-btn admin-btn--danger"
-            onClick={onDelete}
-            disabled={!canSave}
-          >
-            Delete
-          </button>
+          <>
+            <a
+              href={`/programs/${slug}`}
+              target="_blank"
+              rel="noreferrer"
+              className="admin-btn admin-btn--ghost"
+              style={{ marginRight: "1rem" }}
+            >
+              View on website ↗
+            </a>
+            <button
+              type="button"
+              className="admin-btn admin-btn--danger"
+              onClick={onDelete}
+              disabled={!canSave}
+            >
+              Delete
+            </button>
+          </>
         ) : null}
       </div>
     </form>

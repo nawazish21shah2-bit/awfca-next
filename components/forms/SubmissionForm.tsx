@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { Alert } from "@/components/ui/Alert";
 
 type Props = {
   endpoint: "/api/contact" | "/api/volunteer";
@@ -144,19 +146,19 @@ export function SubmissionForm({
         <input type="checkbox" name="consent" required />
         <span>
           I agree to AWFCA contacting me about this inquiry and processing my
-          details as described in the privacy policy.
+          details as described in the <Link href="/privacy-policy">privacy policy</Link>.
         </span>
       </label>
 
       {status === "success" ? (
-        <p className="contact-page__form-success" role="status">
+        <Alert variant="success" onClose={() => setStatus("idle")} autoClose>
           {message}
-        </p>
+        </Alert>
       ) : null}
       {status === "error" ? (
-        <p className="contact-page__form-error" role="alert">
+        <Alert variant="error" onClose={() => setStatus("idle")} autoClose={false}>
           {message}
-        </p>
+        </Alert>
       ) : null}
 
       <Button

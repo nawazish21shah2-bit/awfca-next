@@ -18,11 +18,11 @@ export default async function NewProgramPage({
   return (
     <>
       <AdminPageHeader
-        title="New program"
+        title="New project"
         description="Create a draft or publish immediately."
         eyebrow="Editor"
         backHref={`/admin/programs?site=${siteId}`}
-        backLabel="Programs"
+        backLabel="Projects"
       />
       <ProgramEditor siteId={siteId} />
     </>

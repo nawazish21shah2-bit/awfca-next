@@ -40,6 +40,86 @@ function revalidatePublic() {
   revalidatePath("/about");
 }
 
+async function makeUniqueSlug(
+  table: "posts" | "programs" | "team_members",
+  siteId: string | null,
+  proposedSlug: string,
+  excludeId?: string
+): Promise<string> {
+  const baseSlug = slugify(proposedSlug.trim()) || "untitled";
+  let slug = baseSlug;
+  let counter = 1;
+  const supabase = await createClient();
+
+  while (true) {
+    let query = supabase
+      .from(table)
+      .select("id")
+      .is("deleted_at", null);
+
+    if (siteId === null) {
+      query = query.is("site_id", null);
+    } else {
+      query = query.eq("site_id", siteId);
+    }
+
+    query = query.eq("slug", slug);
+
+    if (excludeId) {
+      query = query.neq("id", excludeId);
+    }
+
+    const { data, error } = await query.maybeSingle();
+
+    if (error || !data) {
+      return slug;
+    }
+
+    slug = `${baseSlug}-${counter}`;
+    counter++;
+  }
+}
+
+async function makeUniqueCounterKey(
+  siteId: string | null,
+  proposedKey: string,
+  placement: string,
+  excludeId?: string
+): Promise<string> {
+  const baseKey = slugify(proposedKey).replace(/-/g, "_") || "counter";
+  let key = baseKey;
+  let counter = 1;
+  const supabase = await createClient();
+
+  while (true) {
+    let query = supabase
+      .from("achievement_counters")
+      .select("id")
+      .is("deleted_at", null);
+
+    if (siteId === null) {
+      query = query.is("site_id", null);
+    } else {
+      query = query.eq("site_id", siteId);
+    }
+
+    query = query.eq("key", key).eq("placement", placement);
+
+    if (excludeId) {
+      query = query.neq("id", excludeId);
+    }
+
+    const { data, error } = await query.maybeSingle();
+
+    if (error || !data) {
+      return key;
+    }
+
+    key = `${baseKey}_${counter}`;
+    counter++;
+  }
+}
+
 export async function savePost(input: {
   id?: string;
   site_id: string | null;
@@ -60,7 +140,8 @@ export async function savePost(input: {
   if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
 
   const supabase = await createClient();
-  const slug = input.slug?.trim() || slugify(input.title);
+  const rawSlug = input.slug?.trim() || slugify(input.title);
+  const slug = await makeUniqueSlug("posts", input.site_id, rawSlug, input.id);
   const payload = {
     ...input,
     slug,
@@ -120,8 +201,11 @@ export async function saveProgram(input: {
   title: string;
   image_url?: string | null;
   image_asset_id?: string | null;
+  featured_image_url?: string | null;
+  featured_image_asset_id?: string | null;
   summary: string[];
   body?: Record<string, unknown>;
+  donate_link?: string | null;
   status: "draft" | "published";
   sort_order?: number;
   gallery?: ProgramGalleryInput[];
@@ -129,7 +213,8 @@ export async function saveProgram(input: {
   const session = await requireSession();
   if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
   const supabase = await createClient();
-  const slug = input.slug?.trim() || slugify(input.title);
+  const rawSlug = input.slug?.trim() || slugify(input.title);
+  const slug = await makeUniqueSlug("programs", input.site_id, rawSlug, input.id);
   const { gallery, body: inputBody, ...rest } = input;
 
   let existingBody: Record<string, unknown> = {};
@@ -233,6 +318,7 @@ export async function saveFaqItem(input: {
   category_id?: string | null;
   question: string;
   answer: string;
+  answerHtml?: string;
   placement?: string;
   status: "draft" | "published";
   sort_order?: number;
@@ -285,6 +371,7 @@ export async function saveTeamMember(input: {
   name: string;
   role: string;
   bio: string;
+  bioHtml?: string;
   image_url?: string | null;
   status: "draft" | "published";
   sort_order?: number;
@@ -292,7 +379,8 @@ export async function saveTeamMember(input: {
   const session = await requireSession();
   if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
   const supabase = await createClient();
-  const slug = input.slug?.trim() || slugify(input.name);
+  const rawSlug = input.slug?.trim() || slugify(input.name);
+  const slug = await makeUniqueSlug("team_members", input.site_id, rawSlug, input.id);
   const payload = {
     ...input,
     slug,
@@ -342,6 +430,7 @@ export async function saveReport(input: {
   pdf_url?: string | null;
   external_url?: string | null;
   description?: string | null;
+  descriptionHtml?: string;
   status: "draft" | "published";
   sort_order?: number;
 }) {
@@ -389,7 +478,7 @@ export async function softDeleteReport(id: string, siteId: string | null) {
 export async function saveCounter(input: {
   id?: string;
   site_id: string | null;
-  key: string;
+  key?: string;
   label: string;
   value: number;
   prefix?: string;
@@ -398,15 +487,23 @@ export async function saveCounter(input: {
   placement: string;
   image_url?: string | null;
   description?: string | null;
+  descriptionHtml?: string;
   status: "draft" | "published";
   sort_order?: number;
 }) {
   const session = await requireSession();
   if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
   const supabase = await createClient();
+  const resolvedKey = await makeUniqueCounterKey(
+    input.site_id,
+    input.key?.trim() || input.label,
+    input.placement,
+    input.id
+  );
   const payload = {
     ...input,
-    key: slugify(input.key).replace(/-/g, "_"),
+    key: resolvedKey,
+    decimals: input.decimals ?? 0,
     updated_by: session.user.id,
     created_by: session.user.id,
   };
@@ -470,6 +567,20 @@ export async function updateSubmission(input: {
     .eq("site_id", site_id);
   if (error) throw new Error(error.message);
   await audit(session.user.id, "update", "form_submissions", id, site_id, rest);
+  revalidatePath("/admin/submissions");
+}
+
+export async function softDeleteSubmission(id: string, siteId: string | null) {
+  const session = await requireSession();
+  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  const { createServiceClient } = await import("@/lib/supabase/admin");
+  const supabase = createServiceClient();
+  const { error } = await supabase
+    .from("form_submissions")
+    .update({ deleted_at: new Date().toISOString() })
+    .eq("id", id);
+  if (error) throw new Error(error.message);
+  await audit(session.user.id, "delete", "form_submissions", id, siteId);
   revalidatePath("/admin/submissions");
 }
 

@@ -189,6 +189,8 @@ export async function getPublishedPrograms(siteId: string): Promise<Program[]> {
       title: p.title,
       image_url: p.image,
       image_asset_id: null,
+      featured_image_url: null,
+      featured_image_asset_id: null,
       summary: [...p.summary],
       body: {},
       seo_title: null,

@@ -4,6 +4,7 @@ import { FadeInUp } from "@/components/effects/FadeInUp";
 import { reportsPage } from "@/data/reports";
 import { getRequestSite } from "@/lib/cms/site";
 import { getPublishedReports } from "@/lib/cms/content";
+import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
 
 export async function ReportsContent() {
   const { intro } = reportsPage;
@@ -53,6 +54,11 @@ export async function ReportsContent() {
                       {report.report_type}
                     </div>
                     <h3>{report.title}</h3>
+                    <RichTextRenderer 
+                      html={report.descriptionHtml || undefined} 
+                      plainText={report.description || undefined} 
+                      className="report-card__description section-text rich-text-content" 
+                    />
                     <a
                       className="report-card__link"
                       href={href}

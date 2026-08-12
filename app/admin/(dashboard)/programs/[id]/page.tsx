@@ -66,11 +66,11 @@ export default async function EditProgramPage({
   return (
     <>
       <AdminPageHeader
-        title="Edit program"
+        title="Edit project"
         description={data.title}
         eyebrow="Editor"
         backHref={`/admin/programs?site=${siteId}`}
-        backLabel="Programs"
+        backLabel="Projects"
       />
       <ProgramEditor siteId={siteId} program={program} />
     </>

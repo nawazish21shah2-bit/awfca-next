@@ -87,6 +87,14 @@ export default async function AdminPostsPage({
                 >
                   Edit
                 </Link>
+                <a
+                  className="admin-btn admin-btn--ghost admin-btn--sm"
+                  href={`/blog/${row.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View
+                </a>
               </td>
             </tr>
           ))}

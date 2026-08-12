@@ -12,13 +12,10 @@ export type BlogCardModel = {
 
 export type BlogDetailModel = BlogCardModel & {
   body: {
-    opening: string[];
-    quote: string;
     body: string[];
-    heading: string;
-    headingText: string;
-    bullets: string[];
     tags: string[];
+    // Rich text HTML version (optional, for future use)
+    bodyHtml?: string;
   };
 };
 
@@ -44,13 +41,10 @@ export function toBlogDetail(post: CmsPost): BlogDetailModel {
   return {
     ...toBlogCard(post),
     body: {
-      opening: body.opening ?? [post.excerpt].filter(Boolean),
-      quote: body.quote ?? "",
-      body: body.body ?? [],
-      heading: body.heading ?? "Why this work matters",
-      headingText: body.headingText ?? "",
-      bullets: body.bullets ?? [],
+      body: body.body ?? [post.excerpt].filter(Boolean),
       tags: body.tags ?? post.tags ?? [],
+      // Include rich text HTML version if available
+      bodyHtml: body.bodyHtml,
     },
   };
 }
@@ -61,6 +55,7 @@ export type ProgramCardModel = {
   category: string;
   title: string;
   image: string;
+  featuredImage: string;
   summary: string[];
   gallery: string[];
   donateLink?: string;
@@ -75,12 +70,17 @@ export function toProgramCard(program: CmsProgram): ProgramCardModel {
   const staticProgram = programsPage.items.find(p => p.slug === program.slug);
   const donateLink = program.donate_link || (staticProgram as any)?.donateLink || "https://app.irm.io/awfca.ca";
 
+  const coverImage = program.image_url || gallery[0] || "/images/awfca/page-title.jpg";
+  // Featured image fallback chain: explicit featured → first gallery → cover
+  const featuredImage = program.featured_image_url || gallery[0] || coverImage;
+
   return {
     slug: program.slug,
     navLabel: program.nav_label,
     category: program.category,
     title: program.title,
-    image: program.image_url || gallery[0] || "/images/awfca/page-title.jpg",
+    image: coverImage,
+    featuredImage,
     summary: program.summary ?? [],
     gallery,
     donateLink,

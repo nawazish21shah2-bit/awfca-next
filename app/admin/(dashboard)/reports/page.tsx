@@ -24,7 +24,7 @@ export default async function ReportsPage({
   const { data } = siteId
     ? await supabase
         .from("reports")
-        .select("id,title,year,report_type,status,site_id")
+        .select("id,title,year,report_type,status,site_id,pdf_url,external_url")
         .or(`site_id.is.null,site_id.eq.${siteId}`)
         .is("deleted_at", null)
         .order("sort_order")
@@ -73,6 +73,14 @@ export default async function ReportsPage({
                 >
                   Edit
                 </Link>
+                <a
+                  className="admin-btn admin-btn--ghost admin-btn--sm"
+                  href={row.pdf_url || row.external_url || "/reports"}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View
+                </a>
               </td>
             </tr>
           ))}

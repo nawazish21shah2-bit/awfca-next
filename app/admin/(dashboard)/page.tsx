@@ -112,10 +112,10 @@ export default async function AdminOverviewPage({
       hint: "Manage stories",
     },
     {
-      label: "Programs",
+      label: "Projects",
       value: programs,
       href: `/admin/programs?site=${siteId}`,
-      hint: "Edit programs",
+      hint: "Edit projects",
     },
     {
       label: "Submissions",
@@ -141,8 +141,8 @@ export default async function AdminOverviewPage({
     },
     {
       href: `/admin/programs/new?site=${siteId}`,
-      title: "New program",
-      description: "Add a program with gallery photos",
+      title: "New project",
+      description: "Add a project with gallery photos",
     },
     {
       href: `/admin/counters?site=${siteId}`,

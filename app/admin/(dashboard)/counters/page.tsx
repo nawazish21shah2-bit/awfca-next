@@ -47,7 +47,7 @@ export default async function CountersPage({
       {!rows.length ? (
         <EmptyState
           title="No counters yet"
-          message="Add impact numbers that appear on the homepage and program pages."
+          message="Add impact numbers that appear on the homepage and project pages."
           actionHref={createHref}
           actionLabel="New counter"
         />
@@ -78,6 +78,14 @@ export default async function CountersPage({
                 >
                   Edit
                 </Link>
+                <a
+                  className="admin-btn admin-btn--ghost admin-btn--sm"
+                  href={row.placement === "page" ? "/about" : "/"}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View
+                </a>
               </td>
             </tr>
           ))}

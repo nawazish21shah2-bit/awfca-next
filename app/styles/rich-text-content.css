@@ -1,0 +1,216 @@
+/* Rich Text Content Styles - Frontend Display */
+.rich-text-content {
+  line-height: 1.75;
+  color: var(--giveon-text, #5a6270);
+  font-family: var(--font-body, var(--font-manrope), "Manrope", system-ui, sans-serif);
+}
+
+.rich-text-content h1,
+.rich-text-content h2,
+.rich-text-content h3,
+.rich-text-content h4,
+.rich-text-content h5,
+.rich-text-content h6 {
+  font-weight: 600;
+  color: var(--giveon-primary, #1b2436);
+  font-family: var(--font-display, var(--font-fraunces), "Fraunces", Georgia, serif);
+  margin: 0;
+}
+
+.rich-text-content h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.rich-text-content h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 1.25rem 0 0.625rem;
+}
+
+.rich-text-content h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin: 1rem 0 0.5rem;
+}
+
+.rich-text-content h4 {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0.875rem 0 0.4375rem;
+}
+
+.rich-text-content h5 {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0.75rem 0 0.375rem;
+}
+
+.rich-text-content h6 {
+  font-size: clamp(0.875rem, 1.25vw, 1rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 0.625rem 0 0.3125rem;
+}
+
+.rich-text-content p {
+  margin: 0.75rem 0;
+  line-height: 1.75;
+}
+
+.rich-text-content strong {
+  font-weight: 700 !important;
+}
+
+.rich-text-content em {
+  font-style: italic;
+}
+
+.rich-text-content u {
+  text-decoration: underline;
+}
+
+.rich-text-content a {
+  color: var(--giveon-accent, #B10D13);
+  text-decoration: underline;
+  transition: color 0.25s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.rich-text-content a:hover {
+  color: var(--giveon-accent-deep, #940a0e);
+}
+
+.rich-text-content ul,
+.rich-text-content ol {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+.rich-text-content li {
+  margin: 0.5rem 0;
+}
+
+.rich-text-content ul {
+  list-style-type: disc;
+}
+
+.rich-text-content ul li::marker {
+  color: var(--giveon-accent, #B10D13);
+}
+
+.rich-text-content ol {
+  list-style-type: decimal;
+}
+
+.rich-text-content ol li::marker {
+  color: var(--giveon-accent, #B10D13);
+}
+
+.rich-text-content blockquote {
+  border-left: 4px solid var(--giveon-accent, #B10D13);
+  padding-left: 1.25rem;
+  margin: 1.5rem 0;
+  color: var(--giveon-text, #5a6270);
+  font-style: italic;
+  background: var(--giveon-surface, #f2f4f7);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm, 8px);
+}
+
+.rich-text-content code {
+  background: var(--giveon-surface, #f2f4f7);
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.875em;
+  color: var(--giveon-accent, #B10D13);
+}
+
+.rich-text-content pre {
+  background: var(--giveon-primary, #1b2436);
+  color: var(--giveon-white, #ffffff);
+  padding: 1rem;
+  border-radius: var(--radius-sm, 8px);
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.rich-text-content pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.rich-text-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm, 8px);
+  margin: 1rem 0;
+}
+
+.rich-text-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.rich-text-content th,
+.rich-text-content td {
+  border: 1px solid var(--giveon-divider, color-mix(in srgb, var(--giveon-primary) 10%, transparent));
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.rich-text-content th {
+  background: var(--giveon-surface, #f2f4f7);
+  font-weight: 600;
+  color: var(--giveon-primary, #1b2436);
+}
+
+.rich-text-content hr {
+  border: none;
+  border-top: 2px solid var(--giveon-divider, color-mix(in srgb, var(--giveon-primary) 10%, transparent));
+  margin: 2rem 0;
+}
+
+/* Text alignment */
+.rich-text-content .text-left {
+  text-align: left;
+}
+
+.rich-text-content .text-center {
+  text-align: center;
+}
+
+.rich-text-content .text-right {
+  text-align: right;
+}
+
+.rich-text-content .text-justify {
+  text-align: justify;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .rich-text-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .rich-text-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .rich-text-content h3 {
+    font-size: 1.25rem;
+  }
+
+  .rich-text-content blockquote {
+    padding: 0.75rem 1rem;
+  }
+}

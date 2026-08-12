@@ -38,18 +38,18 @@ export default async function ProgramsPage({
   return (
     <>
       <AdminPageHeader
-        title="Programs"
-        description="Manage site and shared programs."
+        title="Projects"
+        description="Manage site and shared projects."
         actionHref={createHref}
-        actionLabel="New program"
+        actionLabel="New project"
         count={rows.length}
       />
       {!rows.length ? (
         <EmptyState
-          title="No programs yet"
-          message="Add a program to showcase AWFCA’s work on the public site."
+          title="No projects yet"
+          message="Add a project to showcase AWFCA’s work on the public site."
           actionHref={createHref}
-          actionLabel="New program"
+          actionLabel="New project"
         />
       ) : (
         <AdminTable
@@ -75,6 +75,14 @@ export default async function ProgramsPage({
                 >
                   Edit
                 </Link>
+                <a
+                  className="admin-btn admin-btn--ghost admin-btn--sm"
+                  href={`/programs/${row.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View
+                </a>
               </td>
             </tr>
           ))}

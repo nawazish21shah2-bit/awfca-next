@@ -83,6 +83,7 @@ async function main() {
   }
 
   for (const [i, program] of programsPage.items.entries()) {
+    const gallery = programGalleries[program.slug] ?? [];
     const { data: saved, error } = await supabase
       .from("programs")
       .upsert(
@@ -94,6 +95,11 @@ async function main() {
           title: program.title,
           image_url: program.image,
           summary: program.summary,
+          body: { 
+            content: program.summary,
+            contentHtml: program.summary.map(p => `<p>${p}</p>`).join(''),
+            gallery 
+          },
           status: "published",
           sort_order: i,
         },
@@ -105,15 +111,6 @@ async function main() {
     if (error || !saved) {
       console.error("program", program.slug, error?.message);
       continue;
-    }
-
-    const gallery = programGalleries[program.slug] ?? [];
-    const { error: updateBodyError } = await supabase
-      .from("programs")
-      .update({ body: { gallery } })
-      .eq("id", saved.id);
-    if (updateBodyError) {
-      console.error("gallery body", program.slug, updateBodyError.message);
     }
 
     const del = await supabase.from("program_images").delete().eq("program_id", saved.id);

@@ -24,7 +24,7 @@ export async function FaqsContent() {
       )
       .map((item) => ({
         question: item.question,
-        answer: item.answer,
+        answer: item.answerHtml || item.answer,
       })),
   }));
 

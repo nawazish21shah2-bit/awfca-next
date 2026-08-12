@@ -7,6 +7,7 @@ import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Accordion } from "@/components/ui/Accordion";
 import { FadeInUp } from "@/components/effects/FadeInUp";
+import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
 
 export async function Faq() {
   const site = await getRequestSite();
@@ -68,7 +69,7 @@ export async function Faq() {
           </FadeInUp>
           <AnimatedHeading text={faqSection.title} className="faq-title" />
           <FadeInUp delay={100}>
-            <p className="faq-intro" dangerouslySetInnerHTML={{ __html: faqSection.text }} />
+            <RichTextRenderer html={faqSection.text} className="faq-intro rich-text-content" />
           </FadeInUp>
           <FadeInUp delay={200}>
             <Accordion items={faqs} defaultOpen={1} className="faq-accordion" />

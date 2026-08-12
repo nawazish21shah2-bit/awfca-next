@@ -1,0 +1,140 @@
+/* Dashboard Alert Component - Admin Panel Styling */
+
+.admin-alert {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  border: 1px solid;
+  background: #fff;
+  margin: 12px 0;
+  z-index: 10;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-alert__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-alert__title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.admin-alert__message {
+  color: #64748b;
+}
+
+.admin-alert__close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-alert__close:hover {
+  background: #f1f5f9;
+}
+
+/* Success Alert */
+.admin-alert--success {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.admin-alert--success .admin-alert__title {
+  color: #166534;
+}
+
+.admin-alert--success .admin-alert__message {
+  color: #15803d;
+}
+
+.admin-alert--success .admin-alert__close {
+  color: #166534;
+}
+
+.admin-alert--success .admin-alert__close:hover {
+  background: #dcfce7;
+}
+
+/* Error Alert */
+.admin-alert--error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.admin-alert--error .admin-alert__title {
+  color: #991b1b;
+}
+
+.admin-alert--error .admin-alert__message {
+  color: #b91c1c;
+}
+
+.admin-alert--error .admin-alert__close {
+  color: #991b1b;
+}
+
+.admin-alert--error .admin-alert__close:hover {
+  background: #fee2e2;
+}
+
+/* Warning Alert */
+.admin-alert--warning {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.admin-alert--warning .admin-alert__title {
+  color: #92400e;
+}
+
+.admin-alert--warning .admin-alert__message {
+  color: #a16207;
+}
+
+.admin-alert--warning .admin-alert__close {
+  color: #92400e;
+}
+
+.admin-alert--warning .admin-alert__close:hover {
+  background: #fef3c7;
+}
+
+/* Info Alert */
+.admin-alert--info {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.admin-alert--info .admin-alert__title {
+  color: #1e40af;
+}
+
+.admin-alert--info .admin-alert__message {
+  color: #1d4ed8;
+}
+
+.admin-alert--info .admin-alert__close {
+  color: #1e40af;
+}
+
+.admin-alert--info .admin-alert__close:hover {
+  background: #dbeafe;
+}

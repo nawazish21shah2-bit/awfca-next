@@ -2,11 +2,8 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getStaffSession } from "@/lib/cms/auth";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import {
-  AdminTable,
-  EmptyState,
-  StatusBadge,
-} from "@/components/admin/AdminTable";
+import { EmptyState } from "@/components/admin/AdminTable";
+import { SubmissionsList } from "@/components/admin/SubmissionsList";
 
 export default async function SubmissionsPage({
   searchParams,
@@ -100,29 +97,7 @@ export default async function SubmissionsPage({
           message="No submissions match the current filters for this site."
         />
       ) : (
-        <AdminTable headers={["When", "Type", "Name", "Email", "Status", ""]}>
-          {list.map((row) => (
-            <tr key={row.id}>
-              <td>{new Date(row.created_at).toLocaleString()}</td>
-              <td className="admin-table__title">{row.type}</td>
-              <td>
-                {row.first_name} {row.last_name}
-              </td>
-              <td>{row.email}</td>
-              <td>
-                <StatusBadge status={row.status} />
-              </td>
-              <td className="admin-table__actions">
-                <Link
-                  href={`/admin/submissions/${row.id}?site=${siteId}`}
-                  className="admin-btn admin-btn--ghost admin-btn--sm"
-                >
-                  Open
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </AdminTable>
+        <SubmissionsList submissions={list} siteId={siteId} />
       )}
     </>
   );

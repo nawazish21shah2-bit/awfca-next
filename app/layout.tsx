@@ -54,32 +54,6 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${manrope.variable} h-full`}>
       <body className="min-h-full flex flex-col font-sans antialiased">
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  const saved = localStorage.getItem('awfca-theme');
-                  if (saved) {
-                    const theme = JSON.parse(saved);
-                    if (theme.id === 'emerald-hope') {
-                      // Migrate old default theme to Crimson Compassion
-                      document.documentElement.style.setProperty('--giveon-primary', '#1b2436');
-                      document.documentElement.style.setProperty('--giveon-primary-soft', '#2a354c');
-                      document.documentElement.style.setProperty('--giveon-accent', '#B10D13');
-                      document.documentElement.style.setProperty('--giveon-accent-deep', '#940a0e');
-                    } else {
-                      if (theme.primary) document.documentElement.style.setProperty('--giveon-primary', theme.primary);
-                      if (theme.primarySoft) document.documentElement.style.setProperty('--giveon-primary-soft', theme.primarySoft);
-                      if (theme.accent) document.documentElement.style.setProperty('--giveon-accent', theme.accent);
-                      if (theme.accentDeep) document.documentElement.style.setProperty('--giveon-accent-deep', theme.accentDeep);
-                    }
-                  }
-                } catch (e) {}
-              })();
-            `
-          }}
-        />
         <ThemeProvider>
           {isAdmin ? (
             children

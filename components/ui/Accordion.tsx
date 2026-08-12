@@ -4,6 +4,7 @@ import { Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { FaqItem } from "@/data/faqs";
+import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
 
 type Props = {
   items: FaqItem[];
@@ -61,7 +62,7 @@ export function Accordion({ items, defaultOpen = 1, className }: Props) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="accordion-answer section-text px-5 pb-5" dangerouslySetInnerHTML={{ __html: item.answer }} />
+                <RichTextRenderer html={item.answer || undefined} plainText={item.answer || undefined} className="accordion-answer section-text px-5 pb-5 rich-text-content" />
               </div>
             </div>
           </div>

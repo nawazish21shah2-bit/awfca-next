@@ -28,7 +28,7 @@ export function AboutCTA() {
             </p>
             <div className="about-cta__actions">
               <Button href={site.donateUrl}>Donate Now</Button>
-              <Button href="/volunteers/apply" variant="secondary">
+              <Button href="/contact" variant="secondary">
                 Become a Volunteer
               </Button>
             </div>

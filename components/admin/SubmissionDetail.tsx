@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateSubmission } from "@/lib/cms/actions";
 import type { FormSubmission } from "@/lib/cms/types";
+import { AdminAlert } from "./AdminAlert";
 
 export function SubmissionDetail({
   submission,
@@ -13,6 +14,7 @@ export function SubmissionDetail({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
   function onSubmit(formData: FormData) {
     setError(null);
@@ -27,7 +29,10 @@ export function SubmissionDetail({
           status,
           internal_notes: String(formData.get("internal_notes") ?? ""),
         });
-        router.refresh();
+        setSuccess("Submission updated successfully");
+        setTimeout(() => {
+          router.refresh();
+        }, 1500);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Update failed");
       }
@@ -36,7 +41,16 @@ export function SubmissionDetail({
 
   return (
     <form className="admin-form" action={onSubmit}>
-      {error ? <div className="admin-error">{error}</div> : null}
+      {error ? (
+        <AdminAlert variant="error" onClose={() => setError(null)}>
+          {error}
+        </AdminAlert>
+      ) : null}
+      {success ? (
+        <AdminAlert variant="success" onClose={() => setSuccess(null)} autoClose>
+          {success}
+        </AdminAlert>
+      ) : null}
 
       <fieldset className="admin-fieldset">
         <legend>Follow-up</legend>

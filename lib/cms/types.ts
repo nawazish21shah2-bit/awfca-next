@@ -58,13 +58,10 @@ export type MediaAsset = {
 };
 
 export type BlogBody = {
-  opening?: string[];
-  quote?: string;
   body?: string[];
-  heading?: string;
-  headingText?: string;
-  bullets?: string[];
   tags?: string[];
+  // Rich text HTML version (optional, for future use)
+  bodyHtml?: string;
 };
 
 export type Post = {
@@ -127,12 +124,15 @@ export type ProgramBody = {
     items?: ProgramHowItem[];
   };
   content?: string[];
+  contentHtml?: string;
   faq?: {
     title?: string;
     text?: string;
     items?: ProgramFaqItem[];
   };
   gallery?: string[];
+  tags?: string[];
+  status_badge?: string;
 };
 
 export type Program = {
@@ -145,6 +145,8 @@ export type Program = {
   title: string;
   image_url: string | null;
   image_asset_id: string | null;
+  featured_image_url: string | null;
+  featured_image_asset_id: string | null;
   summary: string[];
   body: ProgramBody;
   seo_title: string | null;
@@ -178,6 +180,7 @@ export type FaqItem = {
   category_id: string | null;
   question: string;
   answer: string;
+  answerHtml?: string;
   placement: string;
   status: PublishStatus;
   sort_order: number;
@@ -194,6 +197,7 @@ export type TeamMember = {
   name: string;
   role: string;
   bio: string;
+  bioHtml?: string;
   image_url: string | null;
   image_asset_id: string | null;
   status: PublishStatus;
@@ -216,6 +220,7 @@ export type Report = {
   pdf_asset_id: string | null;
   external_url: string | null;
   description: string | null;
+  descriptionHtml?: string;
   status: PublishStatus;
   sort_order: number;
   created_at: string;
@@ -236,6 +241,7 @@ export type AchievementCounter = {
   placement: string;
   image_url: string | null;
   description: string | null;
+  descriptionHtml?: string;
   status: PublishStatus;
   sort_order: number;
   as_of_date: string | null;

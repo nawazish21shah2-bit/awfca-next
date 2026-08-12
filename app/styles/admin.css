@@ -358,11 +358,12 @@
 
 .admin-btn--primary {
   background: var(--admin-accent, #d53f34);
-  color: #fff;
+  color: #fff !important;
 }
 
 .admin-btn--primary:hover {
   background: var(--admin-accent-hover, #b8342b);
+  color: #fff !important;
 }
 
 .admin-btn--ghost {
@@ -374,11 +375,12 @@
 .admin-btn--ghost:hover {
   border-color: var(--admin-navy, #21293b);
   background: rgba(33, 41, 59, 0.04);
+  color: #0f172a;
 }
 
 .admin-btn--danger {
   background: var(--admin-danger, #be123c);
-  color: #fff;
+  color: #fff !important;
 }
 
 .admin-btn--sm {
@@ -805,6 +807,10 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.admin-form select {
+  padding-right: 2.5rem;
+}
+
 .admin-form input::placeholder,
 .admin-form textarea::placeholder {
   color: #94a3b8;
@@ -1010,13 +1016,27 @@
 .admin-file-label input[type="file"] {
   font-weight: 400;
   font-size: 0.85rem;
-  padding: 0.5rem 0;
-  border: none;
-  box-shadow: none;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--admin-border-strong, #cbd5e1);
+  border-radius: 0.5rem;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-file-label input[type="file"]:hover {
+  border-color: #94a3b8;
 }
 
 .admin-file-label input[type="file"]:focus {
-  box-shadow: none;
+  outline: none;
+  border-color: var(--admin-accent, #d53f34);
+  box-shadow: 0 0 0 3px rgba(213, 63, 52, 0.15);
+}
+
+.admin-file-label input[type="file"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .admin-cover-preview {

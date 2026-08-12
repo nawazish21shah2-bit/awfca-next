@@ -121,7 +121,7 @@ npm run seed:galleries
 ## Public forms
 
 - Contact: `/contact` → `POST /api/contact`
-- Volunteer apply: `/volunteers/apply` → `POST /api/volunteer`
+- Volunteer applications: Redirected to `/contact` page
 - Protected with Zod validation, honeypot field, rate limiting, consent versioning, and hashed IP storage.
 
 ## Publishing & cache

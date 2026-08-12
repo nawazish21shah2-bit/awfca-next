@@ -61,7 +61,7 @@ export default async function MediaPage({
       {!rows.length ? (
         <EmptyState
           title="No media yet"
-          message="Upload images or PDFs to reuse across posts, programs, and reports."
+          message="Upload images or PDFs to reuse across posts, projects, and reports."
         />
       ) : (
         <AdminTable headers={["File", "Type", "Alt text", "Size", ""]}>

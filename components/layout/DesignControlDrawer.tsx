@@ -81,7 +81,7 @@ export function DesignControlDrawer() {
   return (
     <>
       {/* Floating Toggle Button */}
-      <button
+      {/* <button
         onClick={() => setIsOpen(true)}
         aria-label="Open branding design controls"
         className="fixed right-0 top-1/2 -translate-y-1/2 z-[90] flex items-center gap-2 pl-4 pr-3 py-3.5 bg-primary text-white rounded-l-2xl shadow-[0_4px_20px_rgba(0,0,0,0.15)] border border-white/10 hover:pr-4 hover:pl-5 transition-all duration-300 group cursor-pointer"
@@ -94,7 +94,7 @@ export function DesignControlDrawer() {
         <span className="hidden sm:inline text-xs font-bold uppercase tracking-wider select-none">
           Theme Customizer
         </span>
-      </button>
+      </button> */}
 
       {/* Slide-over Drawer Panel */}
       {isOpen && (

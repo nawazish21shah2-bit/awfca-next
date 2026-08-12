@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, MessageCircle, Quote, Tag } from "lucide-react";
+import { CalendarDays, MessageCircle, Tag } from "lucide-react";
 import type { BlogDetailModel } from "@/lib/cms/view-models";
 import { site } from "@/data/site";
 import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { FadeInUp } from "@/components/effects/FadeInUp";
+import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
 
 type Props = {
   post: BlogDetailModel;
@@ -75,31 +76,7 @@ export function BlogDetail({ post }: Props) {
 
           <div className="blog-detail__content">
             <div className="blog-detail__entry">
-              {article.opening.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-              ))}
-
-              {article.quote ? (
-                <blockquote>
-                  <Quote aria-hidden="true" />
-                  <p>{article.quote}</p>
-                </blockquote>
-              ) : null}
-
-              {article.body.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-              ))}
-
-              {article.heading ? <h2>{article.heading}</h2> : null}
-              {article.headingText ? <p>{article.headingText}</p> : null}
-
-              {article.bullets.length ? (
-                <ul>
-                  {article.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              ) : null}
+              <RichTextRenderer html={article.bodyHtml} plainText={article.body} className="rich-text-content" />
             </div>
 
             <div className="blog-detail__footer">
@@ -136,7 +113,7 @@ export function BlogDetail({ post }: Props) {
             <p>
               Reach our team through the{" "}
               <Link href="/contact">contact form</Link>. Comments are moderated
-              through staff — email {site.email}.
+              through staff — email <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
           </section>
         </div>

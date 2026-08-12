@@ -24,7 +24,7 @@ export default async function TeamPage({
   const { data } = siteId
     ? await supabase
         .from("team_members")
-        .select("id,name,role,status,site_id")
+        .select("id,name,role,slug,status,site_id")
         .or(`site_id.is.null,site_id.eq.${siteId}`)
         .is("deleted_at", null)
         .order("sort_order")
@@ -68,6 +68,14 @@ export default async function TeamPage({
                 >
                   Edit
                 </Link>
+                <a
+                  className="admin-btn admin-btn--ghost admin-btn--sm"
+                  href={`/volunteers/${row.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View
+                </a>
               </td>
             </tr>
           ))}

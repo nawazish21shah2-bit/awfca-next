@@ -14,7 +14,7 @@ export async function VolunteersGrid() {
       <div className="container-site volunteers-page__inner">
         <FadeInUp className="volunteers-page__intro">
           <p>{volunteersPage.intro}</p>
-          <Button href="/volunteers/apply">Apply to volunteer</Button>
+          <Button href="/contact">Contact us to volunteer</Button>
         </FadeInUp>
         <div className="volunteers-page__grid">
           {volunteers.map((volunteer, index) => (

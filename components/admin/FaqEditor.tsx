@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { saveFaqItem, softDeleteFaqItem } from "@/lib/cms/actions";
 import type { FaqCategory, FaqItem } from "@/lib/cms/types";
+import { AdminAlert } from "./AdminAlert";
+import { RichTextEditor } from "./RichTextEditor";
+import toast from "react-hot-toast";
 
 export function FaqEditor({
   siteId,
@@ -17,44 +20,62 @@ export function FaqEditor({
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [error, setError] = useState<string | null>(null);
+  const [answerHtml, setAnswerHtml] = useState(
+    item?.answerHtml ?? (item?.answer ?? "")
+  );
+  const [placement, setPlacement] = useState(() => {
+    const existingPlacement = item?.placement ?? "page";
+    const predefinedPlacements = ["page", "home"];
+    return predefinedPlacements.includes(existingPlacement) ? existingPlacement : "page";
+  });
   const listHref = `/admin/faqs?site=${siteId}`;
 
   function onSubmit(formData: FormData) {
-    setError(null);
     startTransition(async () => {
       try {
+        // Handle rich text content (HTML) from the editor
+        const answerHtmlContent = answerHtml;
+
+        // For backward compatibility, also provide plain text version
+        const answer = answerHtmlContent
+          .replace(/<[^>]*>/g, '')
+          .trim();
+
         await saveFaqItem({
           id: item?.id,
           site_id: formData.get("scope") === "shared" ? null : siteId,
           category_id: String(formData.get("category_id") ?? "") || null,
           question: String(formData.get("question") ?? ""),
-          answer: String(formData.get("answer") ?? ""),
+          answer,
+          answerHtml: answerHtmlContent,
           placement: String(formData.get("placement") ?? "page"),
           status:
             formData.get("status") === "published" ? "published" : "draft",
         });
-        router.push(listHref);
-        router.refresh();
+        toast.success(item ? "FAQ updated successfully" : "FAQ created successfully");
+        setTimeout(() => {
+          router.push(listHref);
+          router.refresh();
+        }, 500);
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Save failed");
+        toast.error(e instanceof Error ? e.message : "Save failed");
       }
     });
   }
 
   function onDelete() {
-    if (!item || !confirm("Delete this FAQ?")) return;
-    startTransition(async () => {
-      await softDeleteFaqItem(item.id, item.site_id);
-      router.push(listHref);
-      router.refresh();
-    });
+    if (!item) return;
+    if (window.confirm("Delete this FAQ?")) {
+      startTransition(async () => {
+        await softDeleteFaqItem(item.id, item.site_id);
+        router.push(listHref);
+        router.refresh();
+      });
+    }
   }
 
   return (
     <form className="admin-form" action={onSubmit}>
-      {error ? <div className="admin-error">{error}</div> : null}
-
       <fieldset className="admin-fieldset">
         <legend>Question</legend>
         <label>
@@ -67,7 +88,13 @@ export function FaqEditor({
         </label>
         <label>
           Answer
-          <textarea name="answer" required defaultValue={item?.answer ?? ""} />
+          <RichTextEditor
+            content={answerHtml}
+            onChange={setAnswerHtml}
+            placeholder="Write your answer..."
+            height="200px"
+          />
+          <input type="hidden" name="answerHtml" value={answerHtml} />
         </label>
         <div className="admin-form__row">
           <label>
@@ -86,11 +113,15 @@ export function FaqEditor({
           </label>
           <label>
             Placement
-            <input
+            <select
               name="placement"
+              value={placement}
+              onChange={(e) => setPlacement(e.target.value)}
               required
-              defaultValue={item?.placement ?? "page"}
-            />
+            >
+              <option value="page">Page</option>
+              <option value="home">Home</option>
+            </select>
           </label>
         </div>
       </fieldset>

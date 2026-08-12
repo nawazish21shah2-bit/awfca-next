@@ -72,8 +72,8 @@ export function Testimonials() {
               }}
               className="testimonials-swiper"
             >
-              {testimonials.items.map((t) => (
-                <SwiperSlide key={t.name}>
+              {testimonials.items.map((t, index) => (
+                <SwiperSlide key={`${t.name}-${t.role}-${index}`}>
                   <article className="testimonial-card">
                     <Quote className="testimonial-card__quote" />
                     <p className="testimonial-card__text">{t.quote}</p>

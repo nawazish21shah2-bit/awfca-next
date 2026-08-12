@@ -114,9 +114,9 @@
 .site-header__link::after {
   content: "";
   position: absolute;
-  right: 12px;
+  right: 0;
   bottom: -22px;
-  left: 12px;
+  left: 0;
   height: 2px;
   background: var(--giveon-accent);
   transform: scaleX(0);
