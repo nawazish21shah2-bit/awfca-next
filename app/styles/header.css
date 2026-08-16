@@ -101,6 +101,17 @@
   min-height: var(--site-header-nav);
 }
 
+.site-header__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  transition: opacity 0.2s ease;
+}
+
+.site-header__logo-text:hover {
+  opacity: 0.9;
+}
+
 .site-header__mobile {
   top: var(--site-header-offset);
   height: calc(100dvh - var(--site-header-offset));
@@ -125,7 +136,8 @@
 }
 
 .site-header__link:hover {
-  color: var(--giveon-accent);
+  color: #fff;
+  font-weight: 700;
 }
 
 .site-header__link.is-active {
@@ -235,5 +247,9 @@
 
   .site-header__top-contacts {
     gap: 0.75rem;
+  }
+
+  .site-header__logo-text {
+    display: none;
   }
 }

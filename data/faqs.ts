@@ -17,7 +17,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What is the mission of AWFCA?",
     answer:
-      "Arrahman Welfare Foundation Canada fights poverty by providing food support, education, healthcare, emergency relief, and community programs for people in need.",
+      "Arrahman Welfare Foundation Canada fights poverty by providing food support, education, healthcare, emergency relief, and community projects for people in need.",
   },
   {
     question: "How do I make a donation?",
@@ -27,7 +27,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Can I volunteer with AWFCA?",
     answer:
-      "Yes. Contact us to learn about volunteer opportunities supporting campaigns, events, outreach, and community programs.",
+      "Yes. Contact us to learn about volunteer opportunities supporting campaigns, events, outreach, and community projects.",
   },
   {
     question: "Are donations tax-deductible?",
@@ -109,7 +109,7 @@ export const faqPage = {
         {
           question: "Are in-kind donations accepted?",
           answer:
-            "In some cases, yes. Please contact our team to confirm current needs and how in-kind contributions can best support our programs.",
+            "In some cases, yes. Please contact our team to confirm current needs and how in-kind contributions can best support our projects.",
         },
       ],
     },
@@ -130,7 +130,7 @@ export const faqPage = {
         {
           question: "Can I volunteer for a single event or on a regular basis?",
           answer:
-            "Yes. You can support one-time campaigns or join ongoing volunteer efforts, depending on availability and program needs.",
+            "Yes. You can support one-time campaigns or join ongoing volunteer efforts, depending on availability and project needs.",
         },
         {
           question: "Are there age restrictions for volunteering?",
@@ -149,9 +149,9 @@ export const faqPage = {
       label: "Support & Communication",
       items: [
         {
-          question: "How can I get updates on your programs?",
+          question: "How can I get updates on your projects?",
           answer:
-            "Subscribe to our newsletter, follow us on social media, and visit our blog, programs, and reports pages regularly.",
+            "Subscribe to our newsletter, follow us on social media, and visit our blog, projects, and reports pages regularly.",
         },
         {
           question: "How quickly will I receive a response to my inquiry?",
@@ -159,7 +159,7 @@ export const faqPage = {
             "We aim to respond as promptly as possible during regular business hours. Urgent donation questions can also be directed by phone.",
         },
         {
-          question: "Can I provide feedback or suggestions about your programs?",
+          question: "Can I provide feedback or suggestions about your project?",
           answer:
             "Yes. We welcome feedback. Share your thoughts through our contact form or email and our team will review them carefully.",
         },

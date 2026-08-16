@@ -1,4 +1,4 @@
-import { ArrowUpRight, Headphones } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { faqPage } from "@/data/faqs";
 import { getRequestSite } from "@/lib/cms/site";
 import {
@@ -22,9 +22,10 @@ export async function FaqsContent() {
           item.category_id === category.id &&
           (item.placement === "page" || item.placement === "both"),
       )
+      .sort((a, b) => a.sort_order - b.sort_order)
       .map((item) => ({
         question: item.question,
-        answer: item.answerHtml || item.answer,
+        answer: item.answer, // Now contains HTML with links
       })),
   }));
 
@@ -50,9 +51,6 @@ export async function FaqsContent() {
           <FadeInUp delay={100}>
             <div className="faqs-page__contact">
               <div className="faqs-page__contact-copy">
-                <span className="faqs-page__contact-icon" aria-hidden="true">
-                  <Headphones />
-                </span>
                 <h3>{faqPage.contact.title}</h3>
                 <p>{faqPage.contact.text}</p>
               </div>
@@ -76,7 +74,10 @@ export async function FaqsContent() {
               <h2 className="faqs-page__heading">{category.label}</h2>
               <FadeInUp>
                 <Accordion
-                  items={category.items}
+                  items={category.items.map(item => ({
+                    question: item.question,
+                    answer: item.answer // HTML content with links
+                  }))}
                   defaultOpen={0}
                   className="faqs-page__accordion"
                 />

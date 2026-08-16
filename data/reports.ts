@@ -2,12 +2,12 @@ import { pageHeroImages } from "@/data/page-heroes";
 
 export const reportsPage = {
   hero: {
-    title: "Impact you can verify",
+    title: "Our Impact Reports",
     breadcrumbs: [
       { label: "Home", href: "/" },
       { label: "Reports", href: "/reports" },
     ],
-    background: pageHeroImages.reports,
+    background: "/images/reports/report-hero.jpg",
   },
   intro: {
     eyebrow: "Accountability",

@@ -142,9 +142,13 @@ export async function savePost(input: {
   const supabase = await createClient();
   const rawSlug = input.slug?.trim() || slugify(input.title);
   const slug = await makeUniqueSlug("posts", input.site_id, rawSlug, input.id);
+  // Remove bodyHtml from body if present as it's not in the schema
+  const { body, ...rest } = input;
+  const dbBody = body ? { ...body, bodyHtml: undefined } : undefined;
   const payload = {
-    ...input,
+    ...rest,
     slug,
+    body: dbBody,
     updated_by: session.user.id,
     created_by: session.user.id,
   };
@@ -228,9 +232,11 @@ export async function saveProgram(input: {
   }
 
   // Merge existing body with new body content, preserving gallery if not provided
+  // Remove HTML fields that aren't in the database schema
+  const cleanedInputBody = inputBody ? { ...inputBody, contentHtml: undefined, faq: undefined } : undefined;
   const mergedBody = {
     ...existingBody,
-    ...(inputBody ?? {}),
+    ...cleanedInputBody,
     ...(gallery !== undefined
       ? { gallery: gallery.map((item) => item.image_url) }
       : {}),
@@ -326,19 +332,34 @@ export async function saveFaqItem(input: {
   const session = await requireSession();
   if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
   const supabase = await createClient();
+  
+  // Remove answerHtml from database payload (not in schema)
+  // Save HTML content to answer field to preserve links and formatting
+  const { answerHtml, ...dbPayload } = input;
   const payload = {
-    ...input,
+    ...dbPayload,
+    answer: answerHtml || input.answer, // Use HTML if available, otherwise plain text
     updated_by: session.user.id,
-    created_by: session.user.id,
   };
+  
   let id = input.id;
   if (id) {
-    const { error } = await supabase.from("faq_items").update(payload).eq("id", id);
+    // Update existing item
+    const updatePayload = {
+      ...payload,
+      created_by: undefined, // Don't update created_by on edit
+    };
+    const { error } = await supabase.from("faq_items").update(updatePayload).eq("id", id);
     if (error) throw new Error(error.message);
   } else {
+    // Create new item
+    const createPayload = {
+      ...payload,
+      created_by: session.user.id,
+    };
     const { data, error } = await supabase
       .from("faq_items")
-      .insert(payload)
+      .insert(createPayload)
       .select("id")
       .single();
     if (error) throw new Error(error.message);
@@ -364,6 +385,155 @@ export async function softDeleteFaqItem(id: string, siteId: string | null) {
   revalidatePath("/admin/faqs");
 }
 
+export async function seedFaqs(siteId: string) {
+  const session = await requireSession();
+  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  
+  const supabase = await createClient();
+  
+  // Hard delete all existing FAQ items
+  const { error: deleteError } = await supabase
+    .from("faq_items")
+    .delete()
+    .neq("id", "00000000-0000-0000-0000-000000000000");
+    
+  if (deleteError) {
+    throw new Error(deleteError.message);
+  }
+  
+  // Hard delete all existing FAQ categories
+  const { error: deleteCatError } = await supabase
+    .from("faq_categories")
+    .delete()
+    .neq("id", "00000000-0000-0000-0000-000000000000");
+    
+  if (deleteCatError) {
+    throw new Error(deleteCatError.message);
+  }
+  
+  // Seed from static data
+  const { faqPage, faqs: staticFaqs } = await import("@/data/faqs");
+  
+  // Seed categories
+  const categoryPayloads = faqPage.categories.map((c: any, i: number) => ({
+    site_id: siteId,
+    code: c.id,
+    label: c.label,
+    sort_order: i,
+    status: "published" as const,
+  }));
+  
+  if (categoryPayloads.length > 0) {
+    const { error: catInsertError } = await supabase
+      .from("faq_categories")
+      .insert(categoryPayloads);
+    
+    if (catInsertError) {
+      throw new Error(catInsertError.message);
+    }
+  }
+  
+  // Get the newly created category IDs
+  const { data: newCategories } = await supabase
+    .from("faq_categories")
+    .select("id, code")
+    .eq("site_id", siteId);
+    
+  const categoryMap = new Map((newCategories ?? []).map((c: any) => [c.code, c.id]));
+  
+  // Seed page FAQs
+  const pageItems = faqPage.categories.flatMap((c: any, ci: number) =>
+    c.items.map((item: any, ii: number) => ({
+      site_id: siteId,
+      category_id: categoryMap.get(c.id) || null,
+      question: item.question,
+      answer: item.answer,
+      placement: "page",
+      status: "published" as const,
+      sort_order: ci * 100 + ii,
+    }))
+  );
+  
+  // Seed home FAQs
+  const homeItems = staticFaqs.map((item: any, i: number) => ({
+    site_id: siteId,
+    category_id: null,
+    question: item.question,
+    answer: item.answer,
+    placement: "home",
+    status: "published" as const,
+    sort_order: i,
+  }));
+  
+  const allFaqs = [...pageItems, ...homeItems];
+  
+  if (allFaqs.length > 0) {
+    const { error: faqInsertError } = await supabase
+      .from("faq_items")
+      .insert(allFaqs);
+    
+    if (faqInsertError) {
+      throw new Error(faqInsertError.message);
+    }
+  }
+  
+  revalidatePublic();
+  revalidatePath("/admin/faqs");
+  revalidatePath("/faqs");
+  
+  return { 
+    success: true, 
+    message: `Seeded ${categoryPayloads.length} categories and ${allFaqs.length} FAQs` 
+  };
+}
+
+export async function seedProgramDonationLinks(siteId: string) {
+  const session = await requireSession();
+  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  
+  const supabase = await createClient();
+  
+  // Get existing programs
+  const { data: existingPrograms } = await supabase
+    .from("programs")
+    .select("id, slug")
+    .is("deleted_at", null);
+    
+  if (!existingPrograms || existingPrograms.length === 0) {
+    return { success: false, message: "No programs found to update" };
+  }
+  
+  // Get static programs data
+  const { programsPage } = await import("@/data/programs");
+  const programMap = new Map(programsPage.items.map((p: any) => [p.slug, p.donateLink]));
+  
+  let updatedCount = 0;
+  
+  // Update each program with its donation link
+  for (const program of existingPrograms) {
+    const donateLink = programMap.get(program.slug);
+    if (donateLink) {
+      const { error } = await supabase
+        .from("programs")
+        .update({ donate_link: donateLink })
+        .eq("id", program.id);
+      
+      if (!error) {
+        updatedCount++;
+      }
+    }
+  }
+  
+  revalidatePublic();
+  revalidatePath("/admin/programs");
+  revalidatePath("/programs");
+  
+  return { 
+    success: true, 
+    message: `Updated donation links for ${updatedCount} programs` 
+  };
+}
+
 export async function saveTeamMember(input: {
   id?: string;
   site_id: string | null;
@@ -381,8 +551,10 @@ export async function saveTeamMember(input: {
   const supabase = await createClient();
   const rawSlug = input.slug?.trim() || slugify(input.name);
   const slug = await makeUniqueSlug("team_members", input.site_id, rawSlug, input.id);
+  // Remove bioHtml from database payload as it's not in the schema
+  const { bioHtml, ...dbPayload } = input;
   const payload = {
-    ...input,
+    ...dbPayload,
     slug,
     updated_by: session.user.id,
     created_by: session.user.id,
@@ -437,19 +609,25 @@ export async function saveReport(input: {
   const session = await requireSession();
   if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
   const supabase = await createClient();
+  
+  // Remove descriptionHtml from database payload as it's not in the schema
+  const { descriptionHtml, ...dbPayload } = input;
   const payload = {
-    ...input,
+    ...dbPayload,
     updated_by: session.user.id,
-    created_by: session.user.id,
   };
   let id = input.id;
   if (id) {
     const { error } = await supabase.from("reports").update(payload).eq("id", id);
     if (error) throw new Error(error.message);
   } else {
+    const createPayload = {
+      ...dbPayload,
+      created_by: session.user.id,
+    };
     const { data, error } = await supabase
       .from("reports")
-      .insert(payload)
+      .insert(createPayload)
       .select("id")
       .single();
     if (error) throw new Error(error.message);
@@ -473,6 +651,84 @@ export async function softDeleteReport(id: string, siteId: string | null) {
   await audit(session.user.id, "delete", "reports", id, siteId);
   revalidatePublic();
   revalidatePath("/admin/reports");
+}
+
+export async function removeDuplicateReports(siteId: string) {
+  const session = await requireSession();
+  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  
+  const supabase = await createClient();
+  const { data: allReports } = await supabase
+    .from("reports")
+    .select("id, title, year, site_id, created_at")
+    .or(`site_id.is.null,site_id.eq.${siteId}`)
+    .is("deleted_at", null)
+    .order("created_at", { ascending: true });
+    
+  if (!allReports || allReports.length === 0) {
+    return { deleted: 0, message: "No reports found" };
+  }
+  
+  console.log('[removeDuplicateReports] Total reports:', allReports.length);
+  console.log('[removeDuplicateReports] Sample reports:', allReports.slice(0, 3).map((r: any) => ({ title: r.title, year: r.year, id: r.id })));
+  
+  // Group by title and year to find duplicates
+  const reportMap = new Map<string, { id: string; created_at: string; title: string; year: string }[]>();
+  allReports.forEach((report: any) => {
+    const key = `${report.title.trim().toLowerCase()}-${report.year}`;
+    if (!reportMap.has(key)) {
+      reportMap.set(key, []);
+    }
+    reportMap.get(key)!.push({
+      id: report.id,
+      created_at: report.created_at,
+      title: report.title,
+      year: report.year
+    });
+  });
+  
+  console.log('[removeDuplicateReports] Unique report keys:', reportMap.size);
+  
+  // Find duplicates (keep the first one, delete the rest)
+  const idsToDelete: string[] = [];
+  reportMap.forEach((items) => {
+    if (items.length > 1) {
+      // Sort by created_at to ensure we keep the oldest
+      items.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+      // Keep the first ID (oldest), delete the rest
+      idsToDelete.push(...items.slice(1).map(item => item.id));
+      console.log(`[removeDuplicateReports] Found ${items.length} duplicates for "${items[0].title}" (${items[0].year}), keeping oldest, deleting ${items.length - 1}`);
+    }
+  });
+  
+  console.log('[removeDuplicateReports] Total IDs to delete:', idsToDelete.length);
+  
+  if (idsToDelete.length === 0) {
+    return { deleted: 0, message: "No duplicates found" };
+  }
+  
+  // Delete duplicates
+  const { error } = await supabase
+    .from("reports")
+    .update({ deleted_at: new Date().toISOString() })
+    .in("id", idsToDelete);
+    
+  if (error) {
+    console.error('[removeDuplicateReports] Delete error:', error);
+    throw new Error(error.message);
+  }
+  
+  await audit(session.user.id, "bulk_delete", "reports", null, siteId, { 
+    deleted_count: idsToDelete.length 
+  });
+  
+  revalidatePublic();
+  revalidatePath("/admin/reports");
+  
+  return { 
+    deleted: idsToDelete.length, 
+    message: `Removed ${idsToDelete.length} duplicate reports` 
+  };
 }
 
 export async function saveCounter(input: {
@@ -500,8 +756,10 @@ export async function saveCounter(input: {
     input.placement,
     input.id
   );
+  // Remove descriptionHtml from database payload as it's not in the schema
+  const { descriptionHtml, ...dbPayload } = input;
   const payload = {
-    ...input,
+    ...dbPayload,
     key: resolvedKey,
     decimals: input.decimals ?? 0,
     updated_by: session.user.id,

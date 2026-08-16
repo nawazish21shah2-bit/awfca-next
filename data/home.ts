@@ -46,13 +46,13 @@ export const about = {
 
 export const services = {
   eyebrow: "Our Projects",
-  title: "Dedicated programs that uplift families and communities",
+  title: "Dedicated projects that uplift families and communities",
   contactNote: "Have questions about our projects?",
   items: [
     {
       slug: "humanitarian-aid-programs",
       title: "Humanitarian Aid",
-      text: "Clean water, emergency relief, food support, and healthcare for communities facing hardship.",
+      text: "Clean water, emergency relief, nutritious food support, and essential healthcare for communities facing hardship.",
       href: "/programs?category=humanitarian-aid",
     },
     {
@@ -64,7 +64,7 @@ export const services = {
     {
       slug: "social-welfare-and-community-support-programs",
       title: "Social Welfare",
-      text: "Orphan support, New Beginnings project, and community campaigns that restore dignity and hope.",
+      text: "Orphan support, New Beginnings program, and community campaigns that restore dignity and hope.",
       href: "/programs?category=social-welfare",
     },
     {
@@ -189,7 +189,7 @@ export const coreFeatures = {
 export const testimonials = {
   eyebrow: "Testimonials",
   title: "Stories of trust, impact, and hope",
-  image: "/images/why-choose-image-silver.jpg",
+  image: "/images/testimonials-hero.jpg",
   items: [
     {
       name: "Anonymous Donor",

@@ -20,17 +20,17 @@ export default async function ReportsPage({
     sp.site ??
     session?.sites.find((s) => s.code === "ca")?.id ??
     session?.sites[0]?.id;
+    
   const supabase = await createClient();
   const { data } = siteId
     ? await supabase
         .from("reports")
-        .select("id,title,year,report_type,status,site_id,pdf_url,external_url")
-        .or(`site_id.is.null,site_id.eq.${siteId}`)
+        .select("id,title,year,report_type,status,site_id,pdf_url,external_url,cover_image_url")
         .is("deleted_at", null)
         .order("sort_order")
     : { data: [] };
 
-  const rows = data ?? [];
+  const rows = (data ?? []);
   const createHref = siteId
     ? `/admin/reports/new?site=${siteId}`
     : undefined;
@@ -44,6 +44,7 @@ export default async function ReportsPage({
         actionLabel="New report"
         count={rows.length}
       />
+      
       {!rows.length ? (
         <EmptyState
           title="No reports yet"
@@ -53,18 +54,25 @@ export default async function ReportsPage({
         />
       ) : (
         <AdminTable
-          headers={["Title", "Year", "Type", "Scope", "Status", ""]}
+          headers={["Report", "Year", "Type", "Status", "Scope", ""]}
         >
           {rows.map((row) => (
             <tr key={row.id}>
-              <td className="admin-table__title">{row.title}</td>
+              <td className="admin-table__title">
+                <div className="admin-table__title">{row.title}</div>
+                {row.cover_image_url && (
+                  <span className="admin-table__sub">Has cover image</span>
+                )}
+              </td>
               <td>{row.year}</td>
-              <td>{row.report_type}</td>
               <td>
-                <ScopeBadge siteId={row.site_id} />
+                <span className="admin-badge">{row.report_type}</span>
               </td>
               <td>
                 <StatusBadge status={row.status} />
+              </td>
+              <td>
+                <ScopeBadge siteId={row.site_id} />
               </td>
               <td className="admin-table__actions">
                 <Link

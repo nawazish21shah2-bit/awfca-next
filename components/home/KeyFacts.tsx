@@ -83,14 +83,14 @@ export async function KeyFacts() {
                         ))}
                       </ul>
                     )}
-                    <div className="fact-card__illustration">
+                    {/* <div className="fact-card__illustration">
                       <Image
                         src={item.image}
                         alt=""
                         width={219}
                         height={184}
                       />
-                    </div>
+                    </div> */}
                   </div>
                 </article>
               </FadeInUp>

@@ -13,6 +13,7 @@ export async function Faq() {
   const site = await getRequestSite();
   const faqs = (await getPublishedFaqItems(site.id))
     .filter((f) => f.placement === "home" || f.placement === "both")
+    .sort((a, b) => a.sort_order - b.sort_order)
     .slice(0, 4)
     .map((f) => ({ question: f.question, answer: f.answer }));
 

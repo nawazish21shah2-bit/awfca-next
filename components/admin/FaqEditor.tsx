@@ -21,7 +21,7 @@ export function FaqEditor({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [answerHtml, setAnswerHtml] = useState(
-    item?.answerHtml ?? (item?.answer ?? "")
+    item?.answer ?? ""
   );
   const [placement, setPlacement] = useState(() => {
     const existingPlacement = item?.placement ?? "page";
@@ -47,7 +47,7 @@ export function FaqEditor({
           category_id: String(formData.get("category_id") ?? "") || null,
           question: String(formData.get("question") ?? ""),
           answer,
-          answerHtml: answerHtmlContent,
+          answerHtml: answerHtmlContent, // Keep for editor interface, but won't be saved to DB
           placement: String(formData.get("placement") ?? "page"),
           status:
             formData.get("status") === "published" ? "published" : "draft",

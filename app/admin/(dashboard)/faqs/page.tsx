@@ -8,6 +8,7 @@ import {
   ScopeBadge,
   StatusBadge,
 } from "@/components/admin/AdminTable";
+import { softDeleteFaqItem } from "@/lib/cms/actions";
 
 export default async function FaqsPage({
   searchParams,
@@ -20,17 +21,27 @@ export default async function FaqsPage({
     sp.site ??
     session?.sites.find((s) => s.code === "ca")?.id ??
     session?.sites[0]?.id;
+    
   const supabase = await createClient();
-  const { data } = siteId
+  const { data: faqData } = siteId
     ? await supabase
         .from("faq_items")
-        .select("id,question,placement,status,site_id")
-        .or(`site_id.is.null,site_id.eq.${siteId}`)
+        .select("id,question,placement,status,site_id,category_id")
+        .is("deleted_at", null)
+        .order("sort_order")
+    : { data: [] };
+    
+  const { data: categoryData } = siteId
+    ? await supabase
+        .from("faq_categories")
+        .select("id,label")
         .is("deleted_at", null)
         .order("sort_order")
     : { data: [] };
 
-  const rows = data ?? [];
+  const categoryMap = new Map((categoryData ?? []).map((c: any) => [c.id, c.label]));
+
+  const rows = (faqData ?? []);
   const createHref = siteId ? `/admin/faqs/new?site=${siteId}` : undefined;
 
   return (
@@ -51,12 +62,17 @@ export default async function FaqsPage({
         />
       ) : (
         <AdminTable
-          headers={["Question", "Placement", "Scope", "Status", ""]}
+          headers={["Question", "Category", "Placement", "Scope", "Status", ""]}
         >
           {rows.map((row) => (
             <tr key={row.id}>
               <td className="admin-table__title">{row.question}</td>
-              <td>{row.placement}</td>
+              <td>{row.category_id ? categoryMap.get(row.category_id) || 'Uncategorized' : 'Uncategorized'}</td>
+              <td>
+                <span className={`admin-badge ${row.placement === 'home' ? 'admin-badge--info' : 'admin-badge--success'}`}>
+                  {row.placement === 'home' ? 'Home' : 'Page'}
+                </span>
+              </td>
               <td>
                 <ScopeBadge siteId={row.site_id} />
               </td>

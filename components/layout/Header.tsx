@@ -126,15 +126,19 @@ export function Header() {
         )}
       >
         <div className="container-site site-header__inner flex items-center justify-between gap-4">
-          <Link href="/" className="relative z-10 shrink-0">
+          <Link href="/" className="relative z-10 shrink-0 flex items-center gap-3 group">
             <Image
               src="/images/logo-awfca.png"
               alt={site.name}
               width={56}
               height={56}
               priority
-              className="h-12 w-12 object-contain"
+              className="h-12 w-12 object-contain transition-transform group-hover:scale-105"
             />
+            <div className="site-header__logo-text hidden md:flex flex-col">
+              <span className="text-xl font-bold text-white leading-tight">{site.shortName}</span>
+              <span className="text-xs text-white/80 leading-tight">{site.name}</span>
+            </div>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">

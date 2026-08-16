@@ -9,7 +9,8 @@ import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
 export async function ReportsContent() {
   const { intro } = reportsPage;
   const site = await getRequestSite();
-  const items = await getPublishedReports(site.id);
+  const items = (await getPublishedReports(site.id))
+    .sort((a, b) => a.sort_order - b.sort_order);
 
   return (
     <section className="reports-section">
