@@ -99,7 +99,7 @@
 
 @media (max-width: 767px) {
   .about-page-hero {
-    padding-block: 100px 50px;
+    padding-block: 150px 100px;
   }
 
   .about-page-hero__inner {
@@ -115,6 +115,7 @@
   }
 
   .about-page-hero__breadcrumbs {
+    display: flex;
     justify-content: center;
   }
 
