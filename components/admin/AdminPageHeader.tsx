@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export function AdminPageHeader({
   title,
@@ -24,7 +25,8 @@ export function AdminPageHeader({
       <div className="admin-page-header__titles">
         {backHref ? (
           <Link href={backHref} className="admin-page-header__back">
-            ← {backLabel}
+            <ArrowLeft size={16} aria-hidden="true" />
+            {backLabel}
           </Link>
         ) : null}
         {eyebrow ? (

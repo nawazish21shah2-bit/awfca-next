@@ -29,7 +29,8 @@ export function ScrollToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className={`scroll-to-top ${isVisible ? "visible" : ""}`}
+      className="scroll-to-top"
+      style={{ opacity: isVisible ? 1 : 0, pointerEvents: isVisible ? 'auto' : 'none' }}
       aria-label="Scroll to top"
     >
       <ArrowUp className="scroll-to-top__icon" />

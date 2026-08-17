@@ -516,6 +516,12 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+@media (max-width: 768px) {
+  .yarl__thumbnails {
+    padding: 0;
+  }
+}
+
 .yarl__thumbnail {
   border: 2px solid transparent;
   border-radius: 8px;

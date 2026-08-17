@@ -867,7 +867,7 @@ export async function uploadProgramImages(formData: FormData) {
     .filter((entry): entry is File => entry instanceof File && entry.size > 0);
 
   if (!files.length) throw new Error("No files provided");
-  if (files.length > 20) throw new Error("Upload up to 20 images at a time");
+  if (files.length > 50) throw new Error("Upload up to 50 images at a time");
 
   const uploaded = [];
   for (const file of files) {

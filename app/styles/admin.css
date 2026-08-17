@@ -296,7 +296,7 @@
 }
 
 .admin-page-header__eyebrow {
-  display: inline-block;
+  display: block;
   margin: 0 0 0.35rem;
   font-size: 0.75rem;
   font-weight: 600;
