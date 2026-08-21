@@ -288,7 +288,7 @@ export const heroSlides = [
     description:
       "Our Student Scholarship program provides deserving students with tuition, books, uniforms, and academic supplies — empowering them to achieve their full potential.",
     image: "/images/awfca/home/student-scholarship-slide.jpg",
-    donateUrl: "https://app.irm.io/awfca.ca",
+    donateUrl: "https://app.irm.io/awfca.ca/studentscholarship",
     learnMoreHref: "/programs/student-scholarship-breaking-barriers-building-futures",
   },
 ];
