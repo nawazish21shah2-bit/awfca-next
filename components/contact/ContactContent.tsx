@@ -24,8 +24,7 @@ export function ContactContent() {
               <FadeInUp delay={100}>
                 <p className="contact-page__intro">
                   Reach out to AWFCA for donation questions, volunteer
-                  opportunities, partnership inquiries, or general support. Our
-                  Scarborough-based team responds with care and clarity.
+                  opportunities, partnership inquiries, or general support.
                 </p>
               </FadeInUp>
             </div>

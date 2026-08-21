@@ -51,7 +51,7 @@ export const programCategories: readonly ProgramCategory[] = [
     programSlugs: [
       "helping-hands-campaign",
       "new-beginnings-program",
-      "orphan-support-program",
+      "orphan-support-project",
     ],
   },
   {

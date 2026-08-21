@@ -11,7 +11,7 @@ const DATA_FILE = join(ROOT, "data", "program-galleries.ts");
 const MAX = 20;
 
 const SLUGS = [
-  "orphan-support-program",
+  "orphan-support-project",
   "student-scholarship-breaking-barriers-building-futures",
   "computer-training-institute",
   "mobile-health-unit",

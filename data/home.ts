@@ -228,7 +228,7 @@ export const testimonials = {
 
 export const faqSection = {
   eyebrow: "FAQ'S",
-  title: "Quick answers to common questions",
+  title: "Frequently Asked Questions",
   text: "Learn how AWFCA accepts <a href=\"/donate\">donations</a>, supports <a href=\"/programs\">Zakat-eligible projects</a>, and keeps supporters informed about <a href=\"/about\">impact</a>.",
   image: "/images/awfca/home/food-bank.jpg",
   ctaBox: {
@@ -273,14 +273,14 @@ export const heroSlides = [
       "Help provide love, shelter, and education to orphaned children in Chitral. Together, we can give them the support they need to grow and thrive.",
     image: "/images/awfca/programs/orphan-support.jpg",
     donateUrl: "https://app.irm.io/awfca.ca/orphansupport",
-    learnMoreHref: "/programs/orphan-support-program",
+    learnMoreHref: "/programs/orphan-support-project",
   },
   {
     title: "Clean water, healthier communities",
     description:
       "Access to clean water is a basic human right. AWFCA's Clean Water Project helps families secure safe drinking water through treatment plants and hand pumps.",
     image: "/images/awfca/programs/clean-water.webp",
-    donateUrl: "https://app.irm.io/awfca.ca",
+    donateUrl: "https://app.irm.io/awfca.ca/cleanwaterproject",
     learnMoreHref: "/programs/clean-water-project",
   },
   {

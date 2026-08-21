@@ -20,7 +20,7 @@ export const programsPage = {
   expectImage: "/images/awfca/programs/expect.jpg",
   items: [
     {
-      slug: "orphan-support-program",
+      slug: "orphan-support-project",
       navLabel: "Orphan Support",
       category: "Social Welfare",
       title: "Orphan Support Program",

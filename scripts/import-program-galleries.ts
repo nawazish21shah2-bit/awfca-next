@@ -40,7 +40,7 @@ const CHROME_SHA256 = new Set([
 
 const PROJECT_PAGES: { slug: string; urls: string[] }[] = [
   {
-    slug: "orphan-support-program",
+    slug: "orphan-support-project",
     urls: [
       "https://awfca.ca/projects/orphanage-support-program-providing-care-love-and-a-brighter-future/",
     ],
