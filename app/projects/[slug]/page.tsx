@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { programsPage } from "@/data/programs";
+import { programsPage } from "@/data/projects";
 import { getRequestSite } from "@/lib/cms/site";
 import { getPublishedProgram, getPublishedPrograms } from "@/lib/cms/content";
 import { PageHero } from "@/components/ui/PageHero";
-import { ProgramDetail } from "@/components/programs/ProgramDetail";
+import { ProgramDetail } from "@/components/projects/ProgramDetail";
+import { generatePageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,13 +23,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const site = await getRequestSite();
   const item = await getPublishedProgram(site.id, slug);
-  return {
-    title: item?.seo_title || item?.title || "Program",
-    description: item?.seo_description || item?.summary?.[0],
-  };
+  
+  if (!item) {
+    return {};
+  }
+
+  return generatePageMetadata({
+    title: item.seo_title || item.title,
+    description: item.seo_description || item.summary?.[0] || "AWFCA program making a difference in communities.",
+    path: `/projects/${slug}`,
+    ogImage: item.image_url || programsPage.hero.background,
+  });
 }
 
-export default async function ProgramDetailPage({ params }: Props) {
+export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
   const site = await getRequestSite();
   const item = await getPublishedProgram(site.id, slug);
@@ -40,8 +48,8 @@ export default async function ProgramDetailPage({ params }: Props) {
         title={item.title}
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Programs", href: "/programs" },
-          { label: item.title, href: `/programs/${item.slug}` },
+          { label: "Projects", href: "/projects" },
+          { label: item.title, href: `/projects/${item.slug}` },
         ]}
         background={item.image_url || programsPage.hero.background}
       />

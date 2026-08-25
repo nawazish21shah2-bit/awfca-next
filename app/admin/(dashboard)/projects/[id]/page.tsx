@@ -69,7 +69,7 @@ export default async function EditProgramPage({
         title="Edit project"
         description={data.title}
         eyebrow="Editor"
-        backHref={`/admin/programs?site=${siteId}`}
+        backHref={`/admin/projects?site=${siteId}`}
         backLabel="Projects"
       />
       <ProgramEditor siteId={siteId} program={program} />

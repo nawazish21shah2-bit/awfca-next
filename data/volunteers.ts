@@ -27,7 +27,7 @@ export const volunteers: Volunteer[] = [
     name: "Abdul Hafeez Khan",
     role: "Director",
     image: "/images/awfca/team/abdul-hafeez-khan.png",
-    bio: "Provides leadership and strategic direction for AWFCA’s charitable programs and community initiatives.",
+    bio: "Provides leadership and strategic direction for AWFCA’s charitable projects and community initiatives.",
   },
   {
     slug: "awais-riaz",
@@ -62,7 +62,7 @@ export const volunteers: Volunteer[] = [
     name: "Zian Ahmad",
     role: "Volunteer",
     image: "/images/awfca/team/zian-ahmad.png",
-    bio: "Contributes time and effort to AWFCA’s volunteer-led programs and community support work.",
+    bio: "Contributes time and effort to AWFCA’s volunteer-led projects and community support work.",
   },
 ];
 

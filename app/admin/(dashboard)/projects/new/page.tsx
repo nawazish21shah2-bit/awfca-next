@@ -21,7 +21,7 @@ export default async function NewProgramPage({
         title="New project"
         description="Create a draft or publish immediately."
         eyebrow="Editor"
-        backHref={`/admin/programs?site=${siteId}`}
+        backHref={`/admin/projects?site=${siteId}`}
         backLabel="Projects"
       />
       <ProgramEditor siteId={siteId} />

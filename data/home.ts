@@ -4,7 +4,7 @@ export const hero = {
   title: "Hope that reaches families who need it most",
   text: "A CRA-registered Canadian charity delivering food, education, healthcare, and emergency relief with compassion and poverty relief.",
   cta: { label: "Donate Now", href: "/donate" },
-  secondaryCta: { label: "Explore Programs", href: "/programs" },
+  secondaryCta: { label: "Explore Projects", href: "/projects" },
   counter: { label: "Funds Reach Direct Aid", value: 0, suffix: "" },
   benefits: [
     {
@@ -53,25 +53,25 @@ export const services = {
       slug: "humanitarian-aid-programs",
       title: "Humanitarian Aid",
       text: "Clean water, emergency relief, nutritious food support, and essential healthcare for communities facing hardship.",
-      href: "/programs?category=humanitarian-aid",
+      href: "/projects?category=humanitarian-aid",
     },
     {
       slug: "educational-skills-development-programs",
       title: "Education & Skills",
       text: "Scholarships and computer training that open doors to opportunity for students and youth.",
-      href: "/programs?category=educational-skills",
+      href: "/projects?category=educational-skills",
     },
     {
       slug: "social-welfare-and-community-support-programs",
       title: "Social Welfare",
       text: "Orphan support, New Beginnings program, and community campaigns that restore dignity and hope.",
-      href: "/programs?category=social-welfare",
+      href: "/projects?category=social-welfare",
     },
     {
       slug: "religious-and-charitable-giving-programs",
       title: "Religious & Charitable Giving",
       text: "Zakat, Sadaqah, Fidyaa, Qurbani, and seasonal giving opportunities for spiritual fulfillment.",
-      href: "/programs?category=religious-giving",
+      href: "/projects?category=religious-giving",
     },
   ],
 };
@@ -112,7 +112,7 @@ export const projects = {
     "Family Dignity",
     "New Beginnings",
   ],
-  cta: { label: "Learn More", href: "/programs?category=social-welfare" },
+  cta: { label: "Learn More", href: "/projects?category=social-welfare" },
   profile: {
     name: "AWFCA Team",
     role: "Community Support",
@@ -155,7 +155,7 @@ export const keyFacts = {
       label: "Active Volunteers",
       value: 100,
       suffix: "+",
-      image: "/images/awfca/programs/helping-hands.jpg",
+      image: "/images/awfca/projects/helping-hands.jpg",
       text: "Volunteers helping deliver projects with care, integrity, and compassion.",
     },
   ],
@@ -229,7 +229,7 @@ export const testimonials = {
 export const faqSection = {
   eyebrow: "FAQ'S",
   title: "Frequently Asked Questions",
-  text: "Learn how AWFCA accepts <a href=\"/donate\">donations</a>, supports <a href=\"/programs\">Zakat-eligible projects</a>, and keeps supporters informed about <a href=\"/about\">impact</a>.",
+  text: "Learn how AWFCA accepts <a href=\"/donate\">donations</a>, supports <a href=\"/projects\">Zakat-eligible projects</a>, and keeps supporters informed about <a href=\"/about\">impact</a>.",
   image: "/images/awfca/home/food-bank.jpg",
   ctaBox: {
     title: "Let’s connect and make a difference",
@@ -257,31 +257,31 @@ export const heroSlides = [
       "A CRA-registered Canadian charity delivering food, education, healthcare, and emergency relief with compassion and poverty relief.",
     image: "/images/awfca/home/hero-bg-image-silver.jpg",
     donateUrl: "https://app.irm.io/awfca.ca",
-    learnMoreHref: "/programs",
+    learnMoreHref: "/projects",
   },
   {
     title: "Empowering newlyweds for a brighter future",
     description:
       "Join us in supporting financially challenged newlywed couples in Pakistan. Help provide essential household items to start their new life with dignity and hope.",
-    image: "/images/awfca/programs/new-beginnings.jpg",
+    image: "/images/awfca/projects/new-beginnings.jpg",
     donateUrl: "https://app.irm.io/awfca.ca/newbeginningsprogram",
-    learnMoreHref: "/programs/new-beginnings-program",
+    learnMoreHref: "/projects/new-beginnings-program",
   },
   {
     title: "Caring for orphans, building brighter tomorrows",
     description:
       "Help provide love, shelter, and education to orphaned children in Chitral. Together, we can give them the support they need to grow and thrive.",
-    image: "/images/awfca/programs/orphan-support.jpg",
+    image: "/images/awfca/projects/orphan-support.jpg",
     donateUrl: "https://app.irm.io/awfca.ca/orphansupport",
-    learnMoreHref: "/programs/orphan-support-project",
+    learnMoreHref: "/projects/orphan-support-project",
   },
   {
     title: "Clean water, healthier communities",
     description:
       "Access to clean water is a basic human right. AWFCA's Clean Water Project helps families secure safe drinking water through treatment plants and hand pumps.",
-    image: "/images/awfca/programs/clean-water.webp",
+    image: "/images/awfca/projects/clean-water.webp",
     donateUrl: "https://app.irm.io/awfca.ca/cleanwaterproject",
-    learnMoreHref: "/programs/clean-water-project",
+    learnMoreHref: "/projects/clean-water-project",
   },
   {
     title: "Breaking barriers, building futures through education",
@@ -289,6 +289,6 @@ export const heroSlides = [
       "Our Student Scholarship program provides deserving students with tuition, books, uniforms, and academic supplies — empowering them to achieve their full potential.",
     image: "/images/awfca/home/student-scholarship-slide.jpg",
     donateUrl: "https://app.irm.io/awfca.ca/studentscholarship",
-    learnMoreHref: "/programs/student-scholarship-breaking-barriers-building-futures",
+    learnMoreHref: "/projects/student-scholarship-breaking-barriers-building-futures",
   },
 ];

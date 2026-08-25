@@ -504,7 +504,7 @@ export async function seedProgramDonationLinks(siteId: string) {
   }
   
   // Get static programs data
-  const { programsPage } = await import("@/data/programs");
+  const { programsPage } = await import("@/data/projects");
   const programMap = new Map(programsPage.items.map((p: any) => [p.slug, p.donateLink]));
   
   let updatedCount = 0;

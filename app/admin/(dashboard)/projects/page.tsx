@@ -32,7 +32,7 @@ export default async function ProgramsPage({
 
   const rows = data ?? [];
   const createHref = siteId
-    ? `/admin/programs/new?site=${siteId}`
+    ? `/admin/projects/new?site=${siteId}`
     : undefined;
 
   return (
@@ -71,13 +71,13 @@ export default async function ProgramsPage({
               <td className="admin-table__actions">
                 <Link
                   className="admin-btn admin-btn--ghost admin-btn--sm"
-                  href={`/admin/programs/${row.id}?site=${siteId}`}
+                  href={`/admin/projects/${row.id}?site=${siteId}`}
                 >
                   Edit
                 </Link>
                 <a
                   className="admin-btn admin-btn--ghost admin-btn--sm"
-                  href={`/programs/${row.slug}`}
+                  href={`/projects/${row.slug}`}
                   target="_blank"
                   rel="noreferrer"
                 >

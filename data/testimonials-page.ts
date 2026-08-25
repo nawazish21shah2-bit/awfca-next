@@ -33,7 +33,7 @@ export const testimonialsPage = {
     },
     {
       quote:
-        "From scholarships to Ramadan support, AWFCA’s programs show care, accountability, and a strong focus on dignity.",
+        "From scholarships to Ramadan support, AWFCA’s projects show care, accountability, and a strong focus on dignity.",
       name: "Education Supporter",
       role: "Donor",
       avatar: "/images/awfca/team/abdul-majid-sukhaira.png",
@@ -47,7 +47,7 @@ export const testimonialsPage = {
     },
     {
       quote:
-        "Seeing emergency relief and community welfare programs in action reminds me why this charity’s mission matters.",
+        "Seeing emergency relief and community welfare projects in action reminds me why this charity’s mission matters.",
       name: "Outreach Volunteer",
       role: "Volunteer",
       avatar: "/images/awfca/team/zian-ahmad.png",

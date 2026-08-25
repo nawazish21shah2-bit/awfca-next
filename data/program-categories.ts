@@ -1,4 +1,4 @@
-import { programsPage } from "@/data/programs";
+import { programsPage } from "@/data/projects";
 
 export type ProgramCategoryId =
   | "humanitarian-aid"
@@ -22,7 +22,7 @@ export const programCategories: readonly ProgramCategory[] = [
     label: "Humanitarian Aid",
     shortLabel: "Humanitarian Aid",
     serviceSlug: "humanitarian-aid-programs",
-    href: "/programs?category=humanitarian-aid",
+    href: "/projects?category=humanitarian-aid",
     programSlugs: [
       "clean-water-project",
       "emergency-relief-fund",
@@ -36,7 +36,7 @@ export const programCategories: readonly ProgramCategory[] = [
     label: "Educational & Skills Development",
     shortLabel: "Education & Skills Development",
     serviceSlug: "educational-skills-development-programs",
-    href: "/programs?category=educational-skills",
+    href: "/projects?category=educational-skills",
     programSlugs: [
       "computer-training-institute",
       "student-scholarship-breaking-barriers-building-futures",
@@ -47,7 +47,7 @@ export const programCategories: readonly ProgramCategory[] = [
     label: "Social Welfare and Community Support",
     shortLabel: "Social Welfare & Community Support",
     serviceSlug: "social-welfare-and-community-support-programs",
-    href: "/programs?category=social-welfare",
+    href: "/projects?category=social-welfare",
     programSlugs: [
       "helping-hands-campaign",
       "new-beginnings-program",
@@ -59,7 +59,7 @@ export const programCategories: readonly ProgramCategory[] = [
     label: "Religious and Charitable Giving",
     shortLabel: "Religious Giving",
     serviceSlug: "religious-and-charitable-giving-programs",
-    href: "/programs?category=religious-giving",
+    href: "/projects?category=religious-giving",
     programSlugs: [
       "collective-qurbani-project",
       "eid-gift-hampers",
@@ -91,7 +91,7 @@ export function buildProgramsNavChildren() {
     href: category.href,
     children: getProgramsForCategory(category).map((program) => ({
       label: program.navLabel,
-      href: `/programs/${program.slug}`,
+      href: `/projects/${program.slug}`,
     })),
   }));
 }

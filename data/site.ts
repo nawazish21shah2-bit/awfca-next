@@ -34,23 +34,23 @@ export const mainNav: NavItem[] = [
   // { label: "Projects", href: "/services" },
   {
     label: "Projects",
-    href: "/programs",
+    href: "/projects",
     children: [
       {
         label: "Humanitarian Aid",
-        href: "/programs?category=humanitarian-aid",
+        href: "/projects?category=humanitarian-aid",
       },
       {
         label: "Education & Skills Development",
-        href: "/programs?category=educational-skills",
+        href: "/projects?category=educational-skills",
       },
       {
         label: "Social Welfare & Community Support",
-        href: "/programs?category=social-welfare",
+        href: "/projects?category=social-welfare",
       },
       {
         label: "Religious Giving",
-        href: "/programs?category=religious-giving",
+        href: "/projects?category=religious-giving",
       },
     ],
   },
@@ -60,7 +60,7 @@ export const mainNav: NavItem[] = [
 export const footerQuickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Projects", href: "/programs" },
+  { label: "Projects", href: "/projects" },
   { label: "Blog & Updates", href: "/blog" },
   { label: "Donate", href: "/donate" },
   { label: "Reports", href: "/reports" },
@@ -69,19 +69,19 @@ export const footerQuickLinks = [
 export const footerServices = [
   {
     label: "Humanitarian Aid",
-    href: "/programs?category=humanitarian-aid",
+    href: "/projects?category=humanitarian-aid",
   },
   {
     label: "Education & Skills Development",
-    href: "/programs?category=educational-skills",
+    href: "/projects?category=educational-skills",
   },
   {
     label: "Social Welfare & Community Support",
-    href: "/programs?category=social-welfare",
+    href: "/projects?category=social-welfare",
   },
   {
     label: "Religious Giving",
-    href: "/programs?category=religious-giving",
+    href: "/projects?category=religious-giving",
   },
 ];
 

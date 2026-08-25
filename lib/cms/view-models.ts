@@ -1,5 +1,5 @@
 import type { Post as CmsPost, Program as CmsProgram } from "@/lib/cms/types";
-import { programsPage } from "@/data/programs";
+import { programsPage } from "@/data/projects";
 
 /** Shape expected by existing blog UI cards/detail. */
 export type BlogCardModel = {

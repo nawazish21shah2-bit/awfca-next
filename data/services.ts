@@ -37,7 +37,7 @@ export const servicesPage = {
     title: "Care that meets real community needs",
     breadcrumbs: [
       { label: "Home", href: "/" },
-      { label: "Projects & Campaigns", href: "/programs" },
+      { label: "Projects & Campaigns", href: "/projects" },
     ],
     background: pageHeroImages.services,
   },
@@ -50,10 +50,10 @@ export const servicesPage = {
 
 const sharedFaq = {
   title: "Frequently asked questions",
-  text: "Find clear answers about AWFCA programs, donations, volunteering, and how your support creates impact.",
+  text: "Find clear answers about AWFCA projects, donations, volunteering, and how your support creates impact.",
   items: [
     {
-      question: "How can I support these programs?",
+      question: "How can I support these projects?",
       answer:
         "You can donate online, send an e-transfer to donate@awfca.ca, or contact us about volunteering and partnership opportunities.",
     },
@@ -77,7 +77,7 @@ export const serviceItems: ServiceItem[] = [
     image: "/images/awfca/services/humanitarian.jpg",
     intro: [
       "Our Humanitarian Aid Programs deliver essential support to families facing poverty, crisis, and limited access to basic services. Through clean water, food relief, healthcare, and emergency response, we help communities meet urgent needs with dignity.",
-      "These programs focus on practical relief that saves lives today while strengthening community resilience for tomorrow.",
+      "These projects focus on practical relief that saves lives today while strengthening community resilience for tomorrow.",
     ],
     contribute: {
       title: "How You Can Contribute",
@@ -125,7 +125,7 @@ export const serviceItems: ServiceItem[] = [
     image: "/images/awfca/services/education.jpg",
     intro: [
       "Our Educational & Skills Development Programs help students and youth overcome financial barriers and build practical skills for the future. From scholarships to computer training, we invest in opportunity and long-term empowerment.",
-      "Education is one of the strongest tools for breaking the cycle of poverty, and our programs focus on access, confidence, and lasting growth.",
+      "Education is one of the strongest tools for breaking the cycle of poverty, and our projects focus on access, confidence, and lasting growth.",
     ],
     contribute: {
       title: "How You Can Contribute",
@@ -179,7 +179,7 @@ export const serviceItems: ServiceItem[] = [
       title: "How You Can Contribute",
       paragraphs: [
         "Your support helps orphans, newlywed couples, and vulnerable families access essential resources and community care.",
-        "Give through the Helping Hands Campaign or support specific welfare programs that uplift households with compassion.",
+        "Give through the Helping Hands Campaign or support specific welfare projects that uplift households with compassion.",
       ],
       cards: [
         {
@@ -220,7 +220,7 @@ export const serviceItems: ServiceItem[] = [
     title: "Religious & Charitable Giving",
     image: "/images/awfca/services/religious.jpg",
     intro: [
-      "Our Religious & Charitable Giving Programs help supporters fulfill Zakat, Sadaqah, Fidyaa, Qurbani, and seasonal giving in a trustworthy way. These funds reach families through carefully managed community programs.",
+      "Our Religious & Charitable Giving Projects help supporters fulfill Zakat, Sadaqah, Fidyaa, Qurbani, and seasonal giving in a trustworthy way. These funds reach families through carefully managed community projects.",
       "Whether during Ramadan, Eid, or throughout the year, AWFCA helps turn faith-inspired generosity into practical relief for people in need.",
     ],
     contribute: {

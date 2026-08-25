@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { FadeInUp } from "@/components/effects/FadeInUp";
 import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
+import { ArticleSchema } from "@/components/seo/ArticleSchema";
 
 type Props = {
   post: BlogDetailModel;
@@ -32,6 +33,14 @@ export function BlogDetail({ post }: Props) {
 
   return (
     <>
+      <ArticleSchema
+        title={post.title}
+        description={post.excerpt}
+        author="Arrahman Welfare Foundation Canada"
+        publishDate={post.date}
+        url={`https://awfca.ca/blog/${post.slug}`}
+        imageUrl={post.image}
+      />
       <section
         className="blog-detail-hero"
         style={{ backgroundImage: `url(${post.image || "/images/awfca/home/testimonials.jpg"})` }}

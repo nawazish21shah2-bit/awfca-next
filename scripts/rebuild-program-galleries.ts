@@ -6,7 +6,7 @@ import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const ROOT = resolve(process.cwd());
-const OUT_DIR = join(ROOT, "public", "images", "awfca", "programs");
+const OUT_DIR = join(ROOT, "public", "images", "awfca", "projects");
 const DATA_FILE = join(ROOT, "data", "program-galleries.ts");
 const MAX = 20;
 
@@ -39,7 +39,7 @@ for (const slug of SLUGS) {
         .filter((name) => /\.(jpe?g|png|webp)$/i.test(name))
         .sort()
         .slice(0, MAX)
-        .map((name) => `/images/awfca/programs/${slug}/${name}`)
+        .map((name) => `/images/awfca/projects/${slug}/${name}`)
     : [];
   console.log(`${slug}: ${galleries[slug].length}`);
 }

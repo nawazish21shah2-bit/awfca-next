@@ -13,7 +13,7 @@ const links: Array<{
 }> = [
   { href: "/admin", label: "Overview", icon: "overview", exact: true },
   { href: "/admin/posts", label: "Posts / News", icon: "posts" },
-  { href: "/admin/programs", label: "Projects", icon: "programs" },
+  { href: "/admin/projects", label: "Projects", icon: "programs" },
   { href: "/admin/faqs", label: "FAQs", icon: "faqs" },
   { href: "/admin/team", label: "Team", icon: "team" },
   { href: "/admin/reports", label: "Reports", icon: "reports" },

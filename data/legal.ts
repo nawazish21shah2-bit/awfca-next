@@ -32,7 +32,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: "How we use your information",
         paragraphs: [
-          "We use the information we collect to process donations, respond to inquiries, manage volunteer participation, send updates you request, improve our programs, and maintain a secure online experience.",
+          "We use the information we collect to process donations, respond to inquiries, manage volunteer participation, send updates you request, improve our projects, and maintain a secure online experience.",
         ],
         bullets: [
           "Process donations and issue acknowledgments or tax receipts where applicable",
@@ -91,7 +91,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: "Donations and payments",
         paragraphs: [
-          "Donations made through this website or linked giving portals are voluntary contributions in support of AWFCA’s charitable programs. Payment processing may be handled by third-party providers, and applicable transaction terms of those providers may also apply.",
+          "Donations made through this website or linked giving portals are voluntary contributions in support of AWFCA’s charitable projects. Payment processing may be handled by third-party providers, and applicable transaction terms of those providers may also apply.",
           "While we strive for accuracy in campaign descriptions and impact reporting, program delivery may adapt based on community needs, emergency response priorities, and available resources.",
         ],
       },
@@ -131,7 +131,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: "How donations are used",
         paragraphs: [
-          "Donations support food relief, education, healthcare, orphan care, emergency response, religious giving programs, and related community initiatives. Funds may also support essential operating costs required to deliver programs effectively and responsibly.",
+          "Donations support food relief, education, healthcare, orphan care, emergency response, religious giving projects, and related community initiatives. Funds may also support essential operating costs required to deliver projects effectively and responsibly.",
         ],
       },
       {
@@ -177,7 +177,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: "General information",
         paragraphs: [
-          "Content on this website is intended to share information about our mission, programs, campaigns, and opportunities to get involved. While we work to keep information accurate and current, details may change as programs evolve.",
+          "Content on this website is intended to share information about our mission, projects, campaigns, and opportunities to get involved. While we work to keep information accurate and current, details may change as projects evolve.",
         ],
       },
       {

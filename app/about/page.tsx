@@ -10,13 +10,15 @@ import { AboutStory } from "@/components/about/AboutStory";
 import { AboutVolunteers } from "@/components/about/AboutVolunteers";
 import { AboutTestimonials } from "@/components/about/AboutTestimonials";
 import { AboutFaq } from "@/components/about/AboutFaq";
+import { generatePageMetadata } from "@/lib/seo/metadata";
 import "../styles/sections/about-page/cta.css";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about Arrahman Welfare Foundation Canada (AWFCA), a CRA-registered charity fighting poverty through education, healthcare, food relief, and community programs.",
-};
+export const metadata: Metadata = generatePageMetadata({
+  title: "About Us — Our Mission at AWFCA",
+  description: "Learn about Arrahman Welfare Foundation Canada (AWFCA), a CRA-registered charity fighting poverty through education, healthcare, food relief, and community programs. Discover our mission and impact.",
+  path: "/about",
+  ogImage: "/images/awfca/page-title.jpg",
+});
 
 export default function AboutPage() {
   return (

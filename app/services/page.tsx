@@ -27,7 +27,7 @@ export default function ServicesPage() {
       <Faq /> */}
       <div className="container-site" style={{ padding: "120px 0", textAlign: "center" }}>
         <h1>Page Under Construction</h1>
-        <p>This page is currently being updated. Please visit our <a href="/programs">Projects & Campaigns</a> page instead.</p>
+        <p>This page is currently being updated. Please visit our <a href="/projects">Projects & Campaigns</a> page instead.</p>
       </div>
     </>
   );

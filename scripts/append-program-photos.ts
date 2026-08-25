@@ -18,7 +18,7 @@ import { Readable } from "node:stream";
 import { spawnSync } from "node:child_process";
 
 const ROOT = resolve(process.cwd());
-const OUT_DIR = join(ROOT, "public", "images", "awfca", "programs");
+const OUT_DIR = join(ROOT, "public", "images", "awfca", "projects");
 const ADD_COUNT = Math.max(1, Number(process.argv[2] ?? 2) || 2);
 
 const CHROME_NAME =
@@ -157,7 +157,7 @@ function existingFiles(slug: string) {
       const full = join(dir, file);
       const match = /^(\d+)/.exec(file);
       return {
-        path: `/images/awfca/programs/${slug}/${file}`,
+        path: `/images/awfca/projects/${slug}/${file}`,
         file,
         hash: createHash("sha256").update(readFileSync(full)).digest("hex"),
         index: match ? Number(match[1]) : 0,

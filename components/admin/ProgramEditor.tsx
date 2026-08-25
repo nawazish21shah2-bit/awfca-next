@@ -197,7 +197,7 @@ export function ProgramEditor({
         });
         toast.success(program ? "Project updated successfully" : "Project created successfully");
         setTimeout(() => {
-          router.push(`/admin/programs?site=${siteId}`);
+          router.push(`/admin/projects?site=${siteId}`);
           router.refresh();
         }, 500);
       } catch (e) {
@@ -211,13 +211,13 @@ export function ProgramEditor({
     if (window.confirm("Delete this project?")) {
       startTransition(async () => {
         await softDeleteProgram(program.id, program.site_id);
-        router.push(`/admin/programs?site=${siteId}`);
+        router.push(`/admin/projects?site=${siteId}`);
         router.refresh();
       });
     }
   }
 
-  const listHref = `/admin/programs?site=${siteId}`;
+  const listHref = `/admin/projects?site=${siteId}`;
 
   return (
     <form className="admin-form admin-form--wide" onSubmit={onSubmit}>
@@ -546,7 +546,7 @@ export function ProgramEditor({
         {program ? (
           <>
             <a
-              href={`/programs/${slug}`}
+              href={`/projects/${slug}`}
               target="_blank"
               rel="noreferrer"
               className="admin-btn admin-btn--ghost"

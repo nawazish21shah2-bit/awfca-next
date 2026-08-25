@@ -1,33 +1,38 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, Folder, ShieldCheck } from "lucide-react";
-import { type ProgramCardModel } from "@/lib/cms/view-models";
+import { programsPage } from "@/data/projects";
+import { getRequestSite } from "@/lib/cms/site";
+import { getPublishedProgram, getPublishedPrograms } from "@/lib/cms/content";
+import { toProgramCard } from "@/lib/cms/view-models";
 import { FadeInUp } from "@/components/effects/FadeInUp";
-import { ProgramGallery } from "@/components/programs/ProgramGallery";
+import { ProgramGallery } from "@/components/projects/ProgramGallery";
 import { Button } from "@/components/ui/Button";
+import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
+import type { ProgramBody } from "@/lib/cms/types";
 
-interface ProgramDetailClientProps {
-  program: ProgramCardModel;
-  allPrograms: ProgramCardModel[];
-  fullContent: string[];
-  galleryImages: string[];
-}
+type Props = {
+  slug: string;
+};
 
-export function ProgramDetailClient({
-  program,
-  allPrograms,
-  fullContent,
-  galleryImages,
-}: ProgramDetailClientProps) {
-  // Separate lead paragraph from remaining paragraphs
-  const leadParagraph = fullContent[0] || "";
-  const otherParagraphs = fullContent.slice(1);
+export async function ProgramDetail({ slug }: Props) {
+  const site = await getRequestSite();
+  const programRow = await getPublishedProgram(site.id, slug);
+  if (!programRow) return null;
+
+  const program = toProgramCard(programRow);
+  const allPrograms = (await getPublishedPrograms(site.id)).map(toProgramCard);
+
+  const body = programRow.body as ProgramBody;
+  const fullContent = body.content || program.summary;
+  const fullContentHtml = body.contentHtml || null;
+  const galleryImages = program.gallery.filter(
+    (src) => src !== program.featuredImage && src !== program.image,
+  );
 
   // Related: same-category first, up to 3 others
   const related = allPrograms
-    .filter((p) => p.slug !== program.slug)
+    .filter((p) => p.slug !== slug)
     .sort((a, b) => {
       if (a.category === program.category && b.category !== program.category) return -1;
       if (b.category === program.category && a.category !== program.category) return 1;
@@ -35,7 +40,9 @@ export function ProgramDetailClient({
     })
     .slice(0, 3);
 
-  const tags = ["Zakat Eligible", "Direct Impact Relief", "100% Transparent"];
+  // Dynamic tags/pills from program body
+  const tags = body.tags || ["Zakat Eligible", "Direct Impact Relief", "100% Transparent"];
+  const statusBadge = body.status_badge || "Active Initiative";
 
   return (
     <section className="project-detail">
@@ -78,7 +85,7 @@ export function ProgramDetailClient({
                     <Folder size={13} aria-hidden />
                     {program.category}
                   </p>
-                  <span className="project-detail__status-badge">Active Initiative</span>
+                  <span className="project-detail__status-badge">{statusBadge}</span>
                 </div>
                 <h2 className="project-detail__title">{program.title}</h2>
                 
@@ -95,18 +102,11 @@ export function ProgramDetailClient({
 
             {/* Content copy */}
             <div className="project-detail__copy">
-              {leadParagraph && (
-                <FadeInUp delay={100}>
-                  <p className="project-detail__lead">{leadParagraph}</p>
-                </FadeInUp>
-              )}
-              {otherParagraphs.length > 0 && (
-                <FadeInUp delay={120} className="project-detail__body-text">
-                  {otherParagraphs.map((paragraph) => (
-                    <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-                  ))}
-                </FadeInUp>
-              )}
+              <RichTextRenderer 
+                html={fullContentHtml || undefined} 
+                plainText={fullContent} 
+                className="rich-text-content" 
+              />
             </div>
 
             {/* Redesigned Glassmorphic/Accent CTA */}
@@ -140,7 +140,7 @@ export function ProgramDetailClient({
                   </div>
 
                   <Button
-                    href={program.donateLink || "https://app.irm.io/awfca.ca"}
+                    href={programRow.donate_link || program.donateLink || "https://app.irm.io/awfca.ca"}
                     variant="primary"
                     className="project-cta-box__btn"
                   >
@@ -162,7 +162,7 @@ export function ProgramDetailClient({
                 <p className="section-eyebrow">More from AWFCA</p>
                 <h2 className="project-related__title">Related Projects</h2>
               </div>
-              <Link href="/programs" className="project-related__view-all">
+              <Link href="/projects" className="project-related__view-all">
                 View All Projects
               </Link>
             </FadeInUp>
@@ -172,7 +172,7 @@ export function ProgramDetailClient({
                 <FadeInUp key={item.slug} delay={index * 80}>
                   <article className="program-item program-item--creative">
                     <div className="program-item__image image-shine">
-                      <Link href={`/programs/${item.slug}`}>
+                      <Link href={`/projects/${item.slug}`}>
                         <Image
                           src={item.image}
                           alt={item.title}
@@ -187,12 +187,12 @@ export function ProgramDetailClient({
                     <div className="program-item__body">
                       <div className="program-item__content">
                         <h3>
-                          <Link href={`/programs/${item.slug}`}>{item.title}</Link>
+                          <Link href={`/projects/${item.slug}`}>{item.title}</Link>
                         </h3>
                       </div>
                       <div className="program-item__btn">
                         <Button
-                          href={`/programs/${item.slug}`}
+                          href={`/projects/${item.slug}`}
                           variant="secondary"
                           showIcon={false}
                         >

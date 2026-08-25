@@ -9,7 +9,7 @@ import { resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { posts } from "../data/posts";
 import { blogArticles } from "../data/blog-articles";
-import { programsPage } from "../data/programs";
+import { programsPage } from "../data/projects";
 import { programGalleries } from "../data/program-galleries";
 import { faqPage, faqs } from "../data/faqs";
 import { volunteers } from "../data/volunteers";
@@ -82,22 +82,22 @@ async function main() {
     if (error) console.error("post", post.slug, error.message);
   }
 
-  for (const [i, program] of programsPage.items.entries()) {
-    const gallery = programGalleries[program.slug] ?? [];
+  for (const [i, project] of programsPage.items.entries()) {
+    const gallery = programGalleries[project.slug] ?? [];
     const { data: saved, error } = await supabase
       .from("programs")
       .upsert(
         {
           site_id: siteId,
-          slug: program.slug,
-          nav_label: program.navLabel,
-          category: program.category,
-          title: program.title,
-          image_url: program.image,
-          summary: program.summary,
+          slug: project.slug,
+          nav_label: project.navLabel,
+          category: project.category,
+          title: project.title,
+          image_url: project.image,
+          summary: project.summary,
           body: { 
-            content: program.summary,
-            contentHtml: program.summary.map(p => `<p>${p}</p>`).join(''),
+            content: project.summary,
+            contentHtml: project.summary.map(p => `<p>${p}</p>`).join(''),
             gallery 
           },
           status: "published",
@@ -109,7 +109,7 @@ async function main() {
       .single();
 
     if (error || !saved) {
-      console.error("program", program.slug, error?.message);
+      console.error("project", project.slug, error?.message);
       continue;
     }
 
@@ -123,7 +123,7 @@ async function main() {
         })),
       );
       if (galleryError && !/schema cache|PGRST205/i.test(galleryError.message)) {
-        console.error("gallery", program.slug, galleryError.message);
+        console.error("gallery", project.slug, galleryError.message);
       }
     }
   }

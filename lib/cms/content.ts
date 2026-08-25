@@ -12,7 +12,7 @@ import type {
 } from "@/lib/cms/types";
 import { posts as staticPosts } from "@/data/posts";
 import { blogArticles } from "@/data/blog-articles";
-import { programsPage } from "@/data/programs";
+import { programsPage } from "@/data/projects";
 import { programGalleries } from "@/data/program-galleries";
 import { faqPage, faqs as staticFaqs } from "@/data/faqs";
 import { volunteers as staticTeam } from "@/data/volunteers";

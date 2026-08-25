@@ -19,7 +19,7 @@ import { Readable } from "node:stream";
 import { createHash } from "node:crypto";
 
 const ROOT = resolve(process.cwd());
-const OUT_DIR = join(ROOT, "public", "images", "awfca", "programs");
+const OUT_DIR = join(ROOT, "public", "images", "awfca", "projects");
 const DATA_FILE = join(ROOT, "data", "program-galleries.ts");
 const MAX_PER_PROGRAM = 20;
 
@@ -160,7 +160,7 @@ function existingLocal(slug: string): string[] {
   return readdirSync(dir)
     .filter((name) => /\.(jpe?g|png|webp)$/i.test(name))
     .sort()
-    .map((name) => `/images/awfca/programs/${slug}/${name}`);
+    .map((name) => `/images/awfca/projects/${slug}/${name}`);
 }
 
 async function fetchHtml(url: string): Promise<string | null> {
@@ -265,7 +265,7 @@ async function importProgram(slug: string, pageUrls: string[]) {
       continue;
     }
     seenHashes.add(hash);
-    localPaths.push(`/images/awfca/programs/${slug}/${safe}`);
+    localPaths.push(`/images/awfca/projects/${slug}/${safe}`);
   }
 
   console.log(`  kept ${localPaths.length} local files (of ${remote.length} remote)`);

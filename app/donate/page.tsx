@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { ArrowUpRight, HeartHandshake, Mail, ShieldCheck } from "lucide-react";
 import { site } from "@/data/site";
 import { Button } from "@/components/ui/Button";
+import { generatePageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Donate",
-  description:
-    "Support AWFCA online, by e-transfer, or through Zakat-eligible giving. Help fight poverty with transparent community impact.",
-};
+export const metadata: Metadata = generatePageMetadata({
+  title: "Donate — Support AWFCA's Mission to Fight Poverty",
+  description: "Support AWFCA online, by e-transfer, or through Zakat-eligible giving. Help fight poverty with transparent community impact. Your donation makes a real difference.",
+  path: "/donate",
+  ogImage: "/images/awfca/page-title.jpg",
+});
 
 export default function DonatePage() {
   return (

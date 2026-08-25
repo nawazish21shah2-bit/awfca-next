@@ -6,7 +6,7 @@ export const programsPage = {
     title: "Projects that restore dignity and hope",
     breadcrumbs: [
       { label: "Home", href: "/" },
-      { label: "Our Projects", href: "/programs" },
+      { label: "Our Projects", href: "/projects" },
     ],
     background: pageHeroImages.programs,
   },
@@ -17,14 +17,14 @@ export const programsPage = {
     text: "Join our growing community of supporters and explore ways to help AWFCA.",
     email: site.email,
   },
-  expectImage: "/images/awfca/programs/expect.jpg",
+  expectImage: "/images/awfca/projects/expect.jpg",
   items: [
     {
       slug: "orphan-support-project",
       navLabel: "Orphan Support",
       category: "Social Welfare",
       title: "Orphan Support Program",
-      image: "/images/awfca/programs/orphan-support.jpg",
+      image: "/images/awfca/projects/orphan-support.jpg",
       donateLink: "https://app.irm.io/awfca.ca/orphansupport",
       summary: [
         "The Orphan Support Program at Arrahman Welfare Foundation Canada is dedicated to providing a safe and nurturing environment for orphaned children in Chitral. Our program currently supports 120 orphaned children, offering them a comprehensive range of services designed to meet their physical, emotional, and educational needs. Our goal is to ensure that these children have the opportunities and resources they need to grow, learn, and thrive, despite the hardships they have faced.",
@@ -40,7 +40,7 @@ export const programsPage = {
       navLabel: "Student Scholarship",
       category: "Education",
       title: "Student Scholarship: Breaking Barriers, Building Futures",
-      image: "/images/awfca/programs/student-scholarship.jpg",
+      image: "/images/awfca/projects/student-scholarship.jpg",
       donateLink: "https://app.irm.io/awfca.ca/studentscholarship",
       summary: [
         "At AWFCA, we believe that every child deserves access to quality education, regardless of financial background. Our Student Scholarship program provides deserving students with essential support, covering tuition fees, books, school uniforms, and academic supplies, ensuring they can pursue their education without financial stress.",
@@ -53,7 +53,7 @@ export const programsPage = {
       navLabel: "Computer Training",
       category: "Education",
       title: "Computer Training Institute: Empowering Through Digital Skills",
-      image: "/images/awfca/programs/computer-training.jpg",
+      image: "/images/awfca/projects/computer-training.jpg",
       donateLink: "https://app.irm.io/awfca.ca/computertraininginstitute",
       summary: [
         "In today's technology-driven world, digital literacy is essential for success. AWFCA's Computer Training Institute provides free computer education to equip students and job seekers with the skills they need to thrive in the modern workforce. Our institute offers hands-on training in basic computing, MS Office, graphic design, and other essential IT skills, enabling individuals to enhance their career prospects and bridge the digital divide.",
@@ -65,7 +65,7 @@ export const programsPage = {
       navLabel: "Mobile Health Unit",
       category: "Humanitarian Aid",
       title: "Mobile Health Unit",
-      image: "/images/awfca/programs/mobile-health.jpg",
+      image: "/images/awfca/projects/mobile-health.jpg",
       donateLink: "https://app.irm.io/awfca.ca/mobilehealthoutreach",
       summary: [
         "Through our Mobile Health Unit, we bring hope and healing to the underserved communities of South Punjab, ensuring that no one is deprived of essential healthcare due to financial or geographical barriers.",
@@ -78,7 +78,7 @@ export const programsPage = {
       navLabel: "New Beginnings",
       category: "Social Welfare",
       title: "New Beginnings Program",
-      image: "/images/awfca/programs/new-beginnings.jpg",
+      image: "/images/awfca/projects/new-beginnings.jpg",
       donateLink: "https://app.irm.io/awfca.ca/newbeginningsprogram",
       summary: [
         "The New Beginnings Program helps financially challenged newlyweds start married life with dignity by providing essential household support.",
@@ -90,7 +90,7 @@ export const programsPage = {
       navLabel: "Collective Qurbani",
       category: "Religious Giving",
       title: "Collective Qurbani Project: Bringing Eid's Blessings to Those in Need",
-      image: "/images/awfca/programs/qurbani.jpg",
+      image: "/images/awfca/projects/qurbani.jpg",
       donateLink: "https://app.irm.io/awfca.ca/collective_qurbani",
       summary: [
         "At Arrahman Welfare Foundation Canada, we believe that no one should be left behind during the joyous celebrations of Eid. Our Eid Gift Hamper program was created to ensure that struggling families, orphans, and vulnerable individuals can also experience the happiness, dignity, and unity that Eid brings. For many of those we serve, Eid can be a difficult reminder of their hardships — but with your support, we turn it into a day of joy, hope, and belonging.",
@@ -103,7 +103,7 @@ export const programsPage = {
       navLabel: "Emergency Relief",
       category: "Humanitarian Aid",
       title: "Emergency Relief Fund",
-      image: "/images/awfca/programs/emergency-relief.jpg",
+      image: "/images/awfca/projects/emergency-relief.jpg",
       donateLink: "https://app.irm.io/awfca.ca/emergencyrelieffund",
       summary: [
         "At Arrahman Welfare Foundation, we understand that disasters can strike anywhere, at any time, leaving communities in urgent need of assistance. Our Emergency Relief Fund is dedicated to providing rapid and effective support to those affected by natural disasters, conflict, and humanitarian crises around the world. Whether it's an earthquake, flood, conflict, or other emergencies, we are committed to ensuring that affected communities receive immediate aid to meet their most urgent needs.",
@@ -118,7 +118,7 @@ export const programsPage = {
       navLabel: "Zakaat Fund",
       category: "Religious Giving",
       title: "Zakaat Fund",
-      image: "/images/awfca/programs/zakaat.jpg",
+      image: "/images/awfca/projects/zakaat.jpg",
       donateLink: "https://app.irm.io/awfca.ca/zakaatfund",
       summary: [
         "At Arrahman Welfare Foundation Canada, we understand that Zakaat is not merely an obligation but a divine opportunity to purify wealth and contribute to the welfare of others. As one of the five pillars of Islam, Zakaat requires Muslims who possess a certain level of wealth to donate 2.5% of their savings annually to those in need. This powerful act of charity is not just a financial transaction; it is a profound form of worship and spiritual growth. Allah (SWT) tells us in the Qur'an: 'Take from their wealth a charity by which you purify them and cause them increase.' (Surah At-Tawbah 9:103). Zakaat serves as a reminder that wealth is a gift entrusted to us by Allah, and it is our duty to share it with those less fortunate.",
@@ -131,7 +131,7 @@ export const programsPage = {
       navLabel: "Sadaqah tul Fitr",
       category: "Religious Giving",
       title: "Sadaqah tul Fitr",
-      image: "/images/awfca/programs/sadaqah-fitr.jpg",
+      image: "/images/awfca/projects/sadaqah-fitr.jpg",
       donateLink: "https://app.irm.io/awfca.ca/sadaqah-tul-fitr",
       summary: [
         "Sadaqah-tul-Fitr is a mandatory charity given before Eid al-Fitr to help those in need. It purifies the fast of those who have observed Ramadan and ensures that everyone, regardless of financial situation, can celebrate Eid with dignity.",
@@ -144,7 +144,7 @@ export const programsPage = {
       navLabel: "Fidyaa",
       category: "Religious Giving",
       title: "Fidyaa",
-      image: "/images/awfca/programs/fidyaa.webp",
+      image: "/images/awfca/projects/fidyaa.webp",
       donateLink: "https://app.irm.io/awfca.ca/fidyaa",
       summary: [
         "Fidyaa is a form of charity in Islam that provides compensation for those who are unable to fast during the holy month of Ramadan due to illness, old age, or other valid reasons. According to Islamic teachings, fasting during Ramadan is an obligatory act of worship for every adult Muslim. However, for those who are unable to fast because of health conditions, chronic illness, or other legitimate reasons, Fidyaa becomes an alternative way to fulfil this spiritual duty.",
@@ -159,7 +159,7 @@ export const programsPage = {
       navLabel: "Clean Water",
       category: "Humanitarian Aid",
       title: "Clean Water Project",
-      image: "/images/awfca/programs/clean-water.webp",
+      image: "/images/awfca/projects/clean-water.webp",
       donateLink: "https://app.irm.io/awfca.ca/cleanwaterproject",
       summary: [
         "Water is life. It nourishes, heals, and sustains every living being on earth. It flows through our homes, our bodies, and our ecosystems—yet for millions of people around the world, clean water is still out of reach. In many communities, accessing safe water means walking for miles, digging into muddy pits, or drinking from polluted sources that carry disease and despair. Clean water should not be a luxury. It is a basic human right.",
@@ -176,14 +176,14 @@ export const programsPage = {
       navLabel: "Food Bank",
       category: "Humanitarian Aid",
       title: "Food Bank",
-      image: "/images/awfca/programs/food-bank.jpg",
+      image: "/images/awfca/projects/food-bank.jpg",
       donateLink: "https://app.irm.io/awfca.ca/_foodbank_",
       summary: [
-        "At Arrahman Welfare Foundation Canada, we recognize that access to food is not just a necessity, but a fundamental human right. With the increasing challenges faced by vulnerable communities, such as rising living costs and economic inequality, food insecurity has become an urgent issue that impacts individuals and families. As part of our ongoing commitment to fighting hunger and poverty, we provide fresh, nutritious meals, essential groceries, and comprehensive community support. Our mission goes beyond simply providing food – it's about offering dignity, compassion, and a sense of belonging to those who need it most. Through a variety of food assistance programs, we work to ensure that no one has to go to bed hungry.",
+        "At Arrahman Welfare Foundation Canada, we recognize that access to food is not just a necessity, but a fundamental human right. With the increasing challenges faced by vulnerable communities, such as rising living costs and economic inequality, food insecurity has become an urgent issue that impacts individuals and families. As part of our ongoing commitment to fighting hunger and poverty, we provide fresh, nutritious meals, essential groceries, and comprehensive community support. Our mission goes beyond simply providing food – it's about offering dignity, compassion, and a sense of belonging to those who need it most. Through a variety of food assistance projects, we work to ensure that no one has to go to bed hungry.",
         "One of our efforts is the Dastarkhwan initiative. This program serves as a beacon of hope and community, where individuals and families, regardless of their background, can come together and share in the warmth of a freshly prepared meal. The Dastarkhwan is a place where people are welcomed with open arms, treated with respect, and fed with love and care. This initiative isn't just about serving food; it's about building a community where everyone belongs. These gatherings provide a space to connect, share stories, and offer mutual support in times of hardship. Each meal shared at the Dastarkhwan is a reminder that kindness and generosity have the power to change lives, uplift spirits, and strengthen the bonds of society.",
         "For families who are struggling to make ends meet, we offer Monthly Rations delivered to their doorsteps to ensure consistent access to nutritious food. These carefully selected packages include essential staples like rice, flour, lentils, beans, sugar, cooking oil, and other household necessities, providing families with the basics they need to feed their loved ones throughout the month. This support alleviates the financial stress many families face and allows them to focus on other critical needs such as health, education, and securing a better future. By helping families meet their basic nutritional needs, we empower them to thrive in other areas of life.",
         "Additionally, our Hot Meal Distribution program is designed to bring freshly prepared food to individuals and communities who are most in need. We specifically target underserved neighborhoods where food insecurity is prevalent, as well as individuals who are experiencing homelessness, low-income households, and vulnerable seniors. Our dedicated team of volunteers, partners, and staff work tirelessly to prepare and distribute these meals, ensuring that the most vulnerable individuals receive not only food but also a sense of dignity and care.",
-        "The importance of these initiatives cannot be overstated. Food insecurity affects millions of people all around the world, and it has far-reaching consequences on physical and mental health, education, and overall well-being. Hunger doesn't just lead to malnutrition; it also leads to emotional distress, depression, and an inability to focus or thrive in life. By supporting programs like Dastarkhwan, Monthly Rations, and Hot Meal Distribution, we are not only addressing the immediate need for food but also promoting social inclusion, wellbeing, and community solidarity. Our work is about offering hope to those in crisis and showing them that they are not alone.",
+        "The importance of these initiatives cannot be overstated. Food insecurity affects millions of people all around the world, and it has far-reaching consequences on physical and mental health, education, and overall well-being. Hunger doesn't just lead to malnutrition; it also leads to emotional distress, depression, and an inability to focus or thrive in life. By supporting projects like Dastarkhwan, Monthly Rations, and Hot Meal Distribution, we are not only addressing the immediate need for food but also promoting social inclusion, wellbeing, and community solidarity. Our work is about offering hope to those in crisis and showing them that they are not alone.",
       ],
     },
     {
@@ -191,7 +191,7 @@ export const programsPage = {
       navLabel: "Medical Dispensary",
       category: "Humanitarian Aid",
       title: "Free Medical Dispensary: Accessible Healthcare for a Healthier Future",
-      image: "/images/awfca/programs/medical-dispensary.jpg",
+      image: "/images/awfca/projects/medical-dispensary.jpg",
       donateLink: "https://app.irm.io/awfca.ca/medicaldispensaryfund",
       summary: [
         "At Arrahman Welfare Foundation Canada, we believe that access to quality healthcare is a fundamental right, not a privilege. Our Medical Dispensary, located in Tehsil Sadiqabad, District Rahim Yar Khan, is a vital initiative that delivers free, accessible, and high-quality healthcare services to underserved communities in Pakistan.",
@@ -206,7 +206,7 @@ export const programsPage = {
       navLabel: "Ramadan Hamper",
       category: "Religious Giving",
       title: "Ramadan Hamper",
-      image: "/images/awfca/programs/ramadan-hamper.jpg",
+      image: "/images/awfca/projects/ramadan-hamper.jpg",
       donateLink: "https://app.irm.io/awfca.ca/ramadan_hamper",
       summary: [
         "Every year, during the blessed month of Ramadan, AWFCA organizes the Ramadan Hamper project to support underprivileged families, widows, and those in need, ensuring they can observe this sacred month with dignity and peace. Our initiative reaches hundreds of deserving households, providing them with essential food supplies to sustain them throughout Ramadan.",
@@ -219,7 +219,7 @@ export const programsPage = {
       navLabel: "Eid Gift Hampers",
       category: "Religious Giving",
       title: "Eid Gift Hampers",
-      image: "/images/awfca/programs/eid-gifts.jpg",
+      image: "/images/awfca/projects/eid-gifts.jpg",
       donateLink: "https://app.irm.io/awfca.ca/eidgifthampers",
       summary: [
         "At Arrahman Welfare Foundation Canada, we believe that no one should be left behind during the joyous celebrations of Eid. Our Eid Gift Hamper program was created to ensure that struggling families, orphans, and vulnerable individuals can also experience the happiness, dignity, and unity that Eid brings. For many of those we serve, Eid can be a difficult reminder of their hardships — but with your support, we turn it into a day of joy, hope, and belonging.",
@@ -232,11 +232,11 @@ export const programsPage = {
       navLabel: "Helping Hands",
       category: "Social Welfare",
       title: "Helping Hands Campaign",
-      image: "/images/awfca/programs/helping-hands.jpg",
+      image: "/images/awfca/projects/helping-hands.jpg",
       donateLink: "https://app.irm.io/awfca.ca/helpinghandscampaign",
       summary: [
         "At AWFCA, we believe that change begins with one hand reaching out to another. Through our Helping Hands Campaign, you can be part of a growing movement of generosity, where compassion and community care come together to create meaningful change. This campaign is designed to give our foundation the flexibility to support a wide range of life-changing initiatives, helping us respond quickly to urgent needs, serve more people, and make a lasting impact in the communities we serve.",
-        "Helping Hands is a general donation fund, dedicated to supporting all our projects — whether providing food for families in need, responding to emergencies, supporting educational programs, or funding long-term development initiatives. When you donate to the Helping Hands Campaign, you are enabling us to act swiftly and decisively, ensuring that we can reach the most vulnerable individuals and families. Your contributions will help bridge the gap for people facing hardships — from those experiencing food insecurity to communities struggling in the aftermath of natural disasters.",
+        "Helping Hands is a general donation fund, dedicated to supporting all our projects — whether providing food for families in need, responding to emergencies, supporting educational projects, or funding long-term development initiatives. When you donate to the Helping Hands Campaign, you are enabling us to act swiftly and decisively, ensuring that we can reach the most vulnerable individuals and families. Your contributions will help bridge the gap for people facing hardships — from those experiencing food insecurity to communities struggling in the aftermath of natural disasters.",
         "Every hand that reaches out makes a difference. Whether it's offering a meal, providing a safe place to sleep, or just showing someone that they are not forgotten, your contribution is powerful. Donate today to the Helping Hands Campaign — because when we come together, there's no limit to what we can achieve.",
       ],
     },
@@ -244,7 +244,7 @@ export const programsPage = {
   detail: {
     expect: {
       title: "What to expect",
-      text: "Supporters can expect compassionate delivery, transparent updates, and programs designed to restore dignity for families in need.",
+      text: "Supporters can expect compassionate delivery, transparent updates, and projects designed to restore dignity for families in need.",
       items: [
         {
           title: "Community-Centered Delivery",
@@ -268,7 +268,7 @@ export const programsPage = {
         {
           question: "02. Plan & Implement Programs",
           answer:
-            "We design practical programs across humanitarian aid, education, social welfare, and religious giving, then deliver them with volunteers and trusted partners.",
+            "We design practical projects across humanitarian aid, education, social welfare, and religious giving, then deliver them with volunteers and trusted partners.",
         },
         {
           question: "03. Monitor & Share Impact",
@@ -279,7 +279,7 @@ export const programsPage = {
     },
     faq: {
       title: "Frequently asked questions",
-      text: "Learn how AWFCA programs work, how donations are used, and how you can support verified community projects with confidence.",
+      text: "Learn how AWFCA projects work, how donations are used, and how you can support verified community projects with confidence.",
     },
   },
 } as const;

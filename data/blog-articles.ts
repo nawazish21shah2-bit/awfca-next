@@ -187,9 +187,9 @@ export function getBlogArticle(slug: string, excerpt: string): BlogArticle {
       ],
       heading: "Creating meaningful community impact",
       headingText:
-        "Sustainable programs help people build confidence, independence, and a stronger future for their families.",
+        "Sustainable projects help people build confidence, independence, and a stronger future for their families.",
       bullets: [
-        "Community-led programs respond to real local needs.",
+        "Community-led projects respond to real local needs.",
         "Practical support creates opportunities for long-term growth.",
         "Every contribution helps strengthen resilient communities.",
       ],

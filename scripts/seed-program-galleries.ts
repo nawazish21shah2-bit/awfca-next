@@ -1,5 +1,5 @@
 /**
- * Seeds program galleries into programs.body.gallery (and program_images when available).
+ * Seeds project galleries into programs.body.gallery (and program_images when available).
  * Usage: npm run seed:galleries
  */
 import { readFileSync, existsSync } from "node:fs";

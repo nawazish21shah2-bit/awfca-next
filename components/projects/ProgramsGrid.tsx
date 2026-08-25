@@ -9,7 +9,7 @@ import {
   programCategories,
   type ProgramCategory,
 } from "@/data/program-categories";
-import { programsPage } from "@/data/programs";
+import { programsPage } from "@/data/projects";
 import { FadeInUp } from "@/components/effects/FadeInUp";
 import { Button } from "@/components/ui/Button";
 
@@ -28,7 +28,7 @@ function ProgramCard({
     <FadeInUp delay={index * 80}>
       <article className="program-item">
         <div className="program-item__image image-shine">
-          <Link href={`/programs/${item.slug}`}>
+          <Link href={`/projects/${item.slug}`}>
             <Image
               src={item.image}
               alt={item.title}
@@ -54,13 +54,13 @@ function ProgramCard({
 
           <div className="program-item__content">
             <h2>
-              <Link href={`/programs/${item.slug}`}>{item.title}</Link>
+              <Link href={`/projects/${item.slug}`}>{item.title}</Link>
             </h2>
           </div>
 
           <div className="program-item__btn">
             <Button
-              href={`/programs/${item.slug}`}
+              href={`/projects/${item.slug}`}
               variant="secondary"
               showIcon={false}
             >
@@ -116,7 +116,7 @@ export async function ProgramsGrid({ categoryId = null }: Props) {
 
         <div className="programs-category-nav" aria-label="Project categories">
           <Link
-            href="/programs"
+            href="/projects"
             className={!activeCategory ? "is-active" : undefined}
           >
             All Projects
@@ -124,7 +124,7 @@ export async function ProgramsGrid({ categoryId = null }: Props) {
           {programCategories.map((category) => (
             <Link
               key={category.id}
-              href={`/programs?category=${category.id}`}
+              href={`/projects?category=${category.id}`}
               className={activeCategory?.id === category.id ? "is-active" : undefined}
             >
               {category.shortLabel}

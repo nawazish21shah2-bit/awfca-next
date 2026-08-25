@@ -114,7 +114,7 @@ export default async function AdminOverviewPage({
     {
       label: "Projects",
       value: programs,
-      href: `/admin/programs?site=${siteId}`,
+      href: `/admin/projects?site=${siteId}`,
       hint: "Edit projects",
     },
     {
@@ -140,7 +140,7 @@ export default async function AdminOverviewPage({
       primary: true,
     },
     {
-      href: `/admin/programs/new?site=${siteId}`,
+      href: `/admin/projects/new?site=${siteId}`,
       title: "New project",
       description: "Add a project with gallery photos",
     },

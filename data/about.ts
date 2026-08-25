@@ -148,19 +148,19 @@ export const aboutPage = {
       {
         tag: "Education",
         title: "Student Scholarships & Skills Training",
-        href: "/programs/student-scholarship-breaking-barriers-building-futures",
+        href: "/projects/student-scholarship-breaking-barriers-building-futures",
         image: "/images/awfca/about/cause-education.jpg",
       },
       {
         tag: "Hunger Relief",
         title: "Food Bank & Nutrition Support",
-        href: "/programs/food-bank",
+        href: "/projects/food-bank",
         image: "/images/awfca/home/food-bank.jpg",
       },
       {
         tag: "Healthcare",
         title: "Mobile Health & Medical Aid",
-        href: "/programs/mobile-health-unit",
+        href: "/projects/mobile-health-unit",
         image: "/images/awfca/services/humanitarian.jpg",
       },
     ],

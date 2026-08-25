@@ -27,7 +27,7 @@ const projectsMegaNav = programCategories.map((category) => ({
   href: category.href,
   children: getProgramsForCategory(category).map((program) => ({
     label: program.navLabel,
-    href: `/programs/${program.slug}`,
+    href: `/projects/${program.slug}`,
   })),
 }));
 
@@ -187,7 +187,7 @@ export function Header() {
                         ))}
                       </div>
                       <div className="site-header__mega-footer">
-                        <Link href="/programs">View all projects</Link>
+                        <Link href="/projects">View all projects</Link>
                       </div>
                     </div>
                   ) : item.children ? (

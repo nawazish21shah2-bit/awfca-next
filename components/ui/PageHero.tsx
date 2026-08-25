@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { FadeInUp } from "@/components/effects/FadeInUp";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
 type Crumb = {
   label: string;
@@ -21,11 +22,25 @@ export function PageHero({
   background,
   brand = site.shortName,
 }: Props) {
+  // Only add breadcrumb schema if we have meaningful breadcrumbs
+  const shouldAddSchema = breadcrumbs.length > 1;
+  const breadcrumbItems = breadcrumbs.map((item) => ({
+    name: item.label,
+    url: `https://awfca.ca${item.href}`,
+  }));
+
   return (
-    <section
-      className="about-page-hero"
-      style={{ backgroundImage: `url(${background})` }}
-    >
+    <>
+      {shouldAddSchema && <BreadcrumbSchema items={breadcrumbItems} />}
+      <section
+        className="about-page-hero"
+        style={{ 
+          backgroundImage: `url(${background})`,
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: 'cover'
+        }}
+      >
       <div className="about-page-hero__overlay" />
       <div className="about-page-hero__glow" aria-hidden />
       <div className="container-site about-page-hero__inner">
@@ -57,5 +72,6 @@ export function PageHero({
         </FadeInUp>
       </div>
     </section>
+    </>
   );
 }

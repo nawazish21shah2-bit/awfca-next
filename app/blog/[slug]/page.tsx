@@ -4,6 +4,8 @@ import { getRequestSite } from "@/lib/cms/site";
 import { getPublishedPost, getPublishedPosts } from "@/lib/cms/content";
 import { toBlogDetail } from "@/lib/cms/view-models";
 import { BlogDetail } from "@/components/blog/BlogDetail";
+import { generatePageMetadata } from "@/lib/seo/metadata";
+import { ArticleSchema } from "@/components/seo/ArticleSchema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,10 +23,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const site = await getRequestSite();
   const post = await getPublishedPost(site.id, slug);
-  return {
-    title: post?.seo_title || post?.title || "Blog",
-    description: post?.seo_description || post?.excerpt,
-  };
+  
+  if (!post) {
+    return {};
+  }
+
+  return generatePageMetadata({
+    title: post.seo_title || post.title,
+    description: post.seo_description || post.excerpt,
+    path: `/blog/${slug}`,
+    ogImage: post.image_url || "/images/awfca/page-title.jpg",
+  });
 }
 
 export default async function BlogDetailPage({ params }: Props) {
