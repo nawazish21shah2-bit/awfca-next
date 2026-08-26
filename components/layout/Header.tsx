@@ -166,7 +166,7 @@ export function Header() {
                   </Link>
 
                   {mega ? (
-                    <div className={cn("site-header__mega absolute left-1/2 top-full z-20 w-[min(920px,90vw)] -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-accent p-5 shadow-xl transition", expanded ? "visible translate-y-0 opacity-100" : "invisible opacity-0")}>
+                    <div className={cn("site-header__mega absolute left-1/2 z-20 w-[min(920px,90vw)] -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-accent p-5 shadow-xl transition", expanded ? "visible translate-y-0 opacity-100" : "invisible opacity-0")}>
                       <div className="site-header__mega-grid">
                         {projectsMegaNav.map((category) => (
                           <div key={category.href + category.label} className="site-header__mega-col">
