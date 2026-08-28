@@ -22,7 +22,7 @@ export const faqs: FaqItem[] = [
   {
     question: "How do I make a donation?",
     answer:
-      `You can give securely online through our donation portal, send an e-transfer to ${site.donateEmail}, or contact us about cash and cheque options.`,
+      `You can give securely online through our donation portal, send an e-transfer to <a href="mailto:${site.donateEmail}">${site.donateEmail}</a>, or contact us about cash and cheque options.`,
   },
   {
     question: "Can I volunteer with AWFCA?",
@@ -73,7 +73,7 @@ export const faqPage = {
         {
           question: "How can I make a donation?",
           answer:
-            `You can donate online at our donation portal, send an e-transfer to ${site.donateEmail}, or contact us for cash and cheque options.`,
+            `You can donate online at our donation portal, send an e-transfer to <a href="mailto:${site.donateEmail}">${site.donateEmail}</a>, or contact us for cash and cheque options.`,
         },
         {
           question: "How do I get updates about the causes I support?",
@@ -94,7 +94,7 @@ export const faqPage = {
         {
           question: "Can I donate by e-transfer?",
           answer:
-            `Yes. Send your e-transfer to ${site.donateEmail}. For questions about designation or receipts, contact ${site.email}.`,
+            `Yes. Send your e-transfer to <a href="mailto:${site.donateEmail}">${site.donateEmail}</a>. For questions about designation or receipts, contact <a href="mailto:${site.email}">${site.email}</a>.`,
         },
         {
           question: "Will I receive a tax receipt?",
@@ -140,7 +140,7 @@ export const faqPage = {
         {
           question: "How do I get started as a volunteer?",
           answer:
-            `Reach out through our contact form or email ${site.email} with your interests and availability.`,
+            `Reach out through our contact form or email <a href="mailto:${site.email}">${site.email}</a> with your interests and availability.`,
         },
       ],
     },
@@ -171,7 +171,7 @@ export const faqPage = {
         {
           question: "How can I get in touch with AWFCA?",
           answer:
-            `Call ${site.phone}, email ${site.email}, or visit us at ${site.address}.`,
+            `Call <a href="${site.phoneHref}">${site.phone}</a>, email <a href="mailto:${site.email}">${site.email}</a>, or visit us at ${site.address}.`,
         },
       ],
     },

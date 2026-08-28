@@ -55,7 +55,7 @@ const sharedFaq = {
     {
       question: "How can I support these projects?",
       answer:
-        "You can donate online, send an e-transfer to donate@awfca.ca, or contact us about volunteering and partnership opportunities.",
+        'You can donate online, send an e-transfer to <a href="mailto:donate@awfca.ca">donate@awfca.ca</a>, or contact us about volunteering and partnership opportunities.',
     },
     {
       question: "Are AWFCA projects Zakat-eligible?",

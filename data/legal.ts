@@ -64,7 +64,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: "Contact",
         paragraphs: [
-          `If you have questions about this Privacy Policy or how your information is handled, please contact us at ${site.email} or ${site.phone}.`,
+          `If you have questions about this Privacy Policy or how your information is handled, please contact us at <a href="mailto:${site.email}">${site.email}</a> or <a href="${site.phoneHref}">${site.phone}</a>.`,
         ],
       },
     ],
@@ -150,7 +150,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: "Refunds",
         paragraphs: [
-          `Because donations are charitable contributions, they are generally non-refundable. If a donation was made in error, please contact us promptly at ${site.email} so we can review the request in good faith.`,
+          `Because donations are charitable contributions, they are generally non-refundable. If a donation was made in error, please contact us promptly at <a href="mailto:${site.email}">${site.email}</a> so we can review the request in good faith.`,
         ],
       },
       {
@@ -207,7 +207,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: "Questions",
         paragraphs: [
-          `If you need clarification about any content on this website, contact us at ${site.email} or ${site.phone}.`,
+          `If you need clarification about any content on this website, contact us at <a href="mailto:${site.email}">${site.email}</a> or <a href="${site.phoneHref}">${site.phone}</a>.`,
         ],
       },
     ],

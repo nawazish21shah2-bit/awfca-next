@@ -10,6 +10,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { Counter } from "@/components/ui/Counter";
 import { FadeInUp } from "@/components/effects/FadeInUp";
+import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
 
 type Props = {
   slug: string;
@@ -48,7 +49,12 @@ export function ServiceDetail({ slug }: Props) {
 
           <FadeInUp delay={80} className="service-detail__copy">
             {service.intro.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              <RichTextRenderer 
+                key={paragraph.slice(0, 32)} 
+                html={paragraph || undefined} 
+                plainText={paragraph || undefined} 
+                className="service-detail__paragraph rich-text-content" 
+              />
             ))}
           </FadeInUp>
 

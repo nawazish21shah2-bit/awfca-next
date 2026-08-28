@@ -275,7 +275,7 @@ export const aboutPage = {
       {
         question: "How can I make a donation?",
         answer:
-          "You can give online through our donation portal, send an e-transfer to donate@awfca.ca, or contact us about cash and cheque options.",
+          'You can give online through our donation portal, send an e-transfer to <a href="mailto:donate@awfca.ca">donate@awfca.ca</a>, or contact us about cash and cheque options.',
       },
       {
         question: "Are donations tax-deductible?",

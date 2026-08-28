@@ -4,6 +4,7 @@ import type { LegalPage } from "@/data/legal";
 import { legalPages } from "@/data/legal";
 import { pageHeroImages } from "@/data/page-heroes";
 import Link from "next/link";
+import { RichTextRenderer } from "@/components/ui/RichTextRenderer";
 
 type Props = {
   page: LegalPage;
@@ -37,7 +38,12 @@ export function LegalContent({ page }: Props) {
               >
                 <h2>{section.heading}</h2>
                 {section.paragraphs?.map((paragraph, paragraphIndex) => (
-                  <p key={`${section.heading}-${paragraphIndex}`}>{paragraph}</p>
+                  <RichTextRenderer 
+                    key={`${section.heading}-${paragraphIndex}`} 
+                    html={paragraph || undefined} 
+                    plainText={paragraph || undefined} 
+                    className="legal-page__paragraph rich-text-content" 
+                  />
                 ))}
                 {section.bullets ? (
                   <ul>
