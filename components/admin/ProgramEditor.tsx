@@ -134,14 +134,14 @@ export function ProgramEditor({
     setGallery((current) => current.filter((_, i) => i !== index));
   }
 
-  function useAsCover(index: number) {
+  function setAsCover(index: number) {
     const item = gallery[index];
     if (!item) return;
     setCoverUrl(item.image_url);
     setCoverAssetId(item.media_asset_id ?? null);
   }
 
-  function useAsFeatured(index: number) {
+  function setAsFeatured(index: number) {
     const item = gallery[index];
     if (!item) return;
     setFeaturedUrl(item.image_url);
@@ -430,14 +430,14 @@ export function ProgramEditor({
                   <button
                     type="button"
                     className="admin-btn admin-btn--ghost admin-btn--sm"
-                    onClick={() => useAsCover(index)}
+                    onClick={() => setAsCover(index)}
                   >
                     Use as cover
                   </button>
                   <button
                     type="button"
                     className="admin-btn admin-btn--ghost admin-btn--sm"
-                    onClick={() => useAsFeatured(index)}
+                    onClick={() => setAsFeatured(index)}
                   >
                     Use as featured
                   </button>

@@ -1,5 +1,3 @@
-import { pageHeroImages } from "@/data/page-heroes";
-
 export const reportsPage = {
   hero: {
     title: "Our Impact Reports",

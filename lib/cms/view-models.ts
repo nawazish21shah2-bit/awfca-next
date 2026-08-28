@@ -1,6 +1,11 @@
 import type { Post as CmsPost, Program as CmsProgram } from "@/lib/cms/types";
 import { programsPage } from "@/data/projects";
 
+type ProgramItem = {
+  slug: string;
+  donateLink: string;
+};
+
 /** Shape expected by existing blog UI cards/detail. */
 export type BlogCardModel = {
   slug: string;
@@ -67,8 +72,8 @@ export function toProgramCard(program: CmsProgram): ProgramCardModel {
     .filter(Boolean);
 
   // Fallback to static data donateLink if CMS doesn't have one
-  const staticProgram = programsPage.items.find(p => p.slug === program.slug);
-  const donateLink = program.donate_link || (staticProgram as any)?.donateLink || "https://app.irm.io/awfca.ca";
+  const staticProgram = programsPage.items.find((p: ProgramItem) => p.slug === program.slug);
+  const donateLink = program.donate_link || staticProgram?.donateLink || "https://app.irm.io/awfca.ca";
 
   const coverImage = program.image_url || gallery[0] || "/images/awfca/page-title.jpg";
   // Featured image fallback chain: explicit featured → first gallery → cover

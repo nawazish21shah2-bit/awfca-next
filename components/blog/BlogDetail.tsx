@@ -30,6 +30,9 @@ function LinkedinIcon() {
 
 export function BlogDetail({ post }: Props) {
   const article = post.body;
+  const shareUrl = `https://awfca.ca/blog/${post.slug}`;
+  const shareTitle = encodeURIComponent(post.title);
+  const encodedShareUrl = encodeURIComponent(shareUrl);
 
   return (
     <>
@@ -38,7 +41,7 @@ export function BlogDetail({ post }: Props) {
         description={post.excerpt}
         author="Arrahman Welfare Foundation Canada"
         publishDate={post.date}
-        url={`https://awfca.ca/blog/${post.slug}`}
+        url={shareUrl}
         imageUrl={post.image}
       />
       <section
@@ -99,17 +102,32 @@ export function BlogDetail({ post }: Props) {
               </div>
               <ul className="blog-detail__share" aria-label="Share this article">
                 <li>
-                  <a href="#" aria-label="Share on Facebook">
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on Facebook"
+                  >
                     <FacebookIcon />
                   </a>
                 </li>
                 <li>
-                  <a href="#" aria-label="Share on WhatsApp">
+                  <a
+                    href={`https://wa.me/?text=${shareTitle}%20${encodedShareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on WhatsApp"
+                  >
                     <MessageCircle />
                   </a>
                 </li>
                 <li>
-                  <a href="#" aria-label="Share on LinkedIn">
+                  <a
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on LinkedIn"
+                  >
                     <LinkedinIcon />
                   </a>
                 </li>

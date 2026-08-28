@@ -4,6 +4,15 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getStaffSession, assertSiteAccess } from "@/lib/cms/auth";
 import { slugify } from "@/lib/cms/resolve";
+import type { FaqCategory, FaqItem } from "@/data/faqs";
+import type { ProgramItem } from "@/data/projects";
+
+type ReportItem = {
+  id: string;
+  created_at: string;
+  title: string;
+  year: string;
+};
 
 async function requireSession() {
   const session = await getStaffSession();
@@ -415,7 +424,7 @@ export async function seedFaqs(siteId: string) {
   const { faqPage, faqs: staticFaqs } = await import("@/data/faqs");
   
   // Seed categories
-  const categoryPayloads = faqPage.categories.map((c: any, i: number) => ({
+  const categoryPayloads = faqPage.categories.map((c: FaqCategory, i: number) => ({
     site_id: siteId,
     code: c.id,
     label: c.label,
@@ -439,11 +448,11 @@ export async function seedFaqs(siteId: string) {
     .select("id, code")
     .eq("site_id", siteId);
     
-  const categoryMap = new Map((newCategories ?? []).map((c: any) => [c.code, c.id]));
+  const categoryMap = new Map((newCategories ?? []).map((c: { code: string; id: string }) => [c.code, c.id]));
   
   // Seed page FAQs
-  const pageItems = faqPage.categories.flatMap((c: any, ci: number) =>
-    c.items.map((item: any, ii: number) => ({
+  const pageItems = faqPage.categories.flatMap((c: FaqCategory, ci: number) =>
+    c.items.map((item: FaqItem, ii: number) => ({
       site_id: siteId,
       category_id: categoryMap.get(c.id) || null,
       question: item.question,
@@ -455,7 +464,7 @@ export async function seedFaqs(siteId: string) {
   );
   
   // Seed home FAQs
-  const homeItems = staticFaqs.map((item: any, i: number) => ({
+  const homeItems = staticFaqs.map((item: FaqItem, i: number) => ({
     site_id: siteId,
     category_id: null,
     question: item.question,
@@ -505,7 +514,7 @@ export async function seedProgramDonationLinks(siteId: string) {
   
   // Get static programs data
   const { programsPage } = await import("@/data/projects");
-  const programMap = new Map(programsPage.items.map((p: any) => [p.slug, p.donateLink]));
+  const programMap = new Map(programsPage.items.map((p: ProgramItem) => [p.slug, p.donateLink]));
   
   let updatedCount = 0;
   
@@ -552,7 +561,7 @@ export async function saveTeamMember(input: {
   const rawSlug = input.slug?.trim() || slugify(input.name);
   const slug = await makeUniqueSlug("team_members", input.site_id, rawSlug, input.id);
   // Remove bioHtml from database payload as it's not in the schema
-  const { bioHtml, ...dbPayload } = input;
+  const { bioHtml: _bioHtml, ...dbPayload } = input;
   const payload = {
     ...dbPayload,
     slug,
@@ -611,7 +620,7 @@ export async function saveReport(input: {
   const supabase = await createClient();
   
   // Remove descriptionHtml from database payload as it's not in the schema
-  const { descriptionHtml, ...dbPayload } = input;
+  const { descriptionHtml: _descriptionHtml, ...dbPayload } = input;
   const payload = {
     ...dbPayload,
     updated_by: session.user.id,
@@ -670,8 +679,8 @@ export async function removeDuplicateReports(siteId: string) {
   }
 
   // Group by title and year to find duplicates
-  const reportMap = new Map<string, { id: string; created_at: string; title: string; year: string }[]>();
-  allReports.forEach((report: any) => {
+  const reportMap = new Map<string, ReportItem[]>();
+  allReports.forEach((report: ReportItem) => {
     const key = `${report.title.trim().toLowerCase()}-${report.year}`;
     if (!reportMap.has(key)) {
       reportMap.set(key, []);
@@ -749,7 +758,7 @@ export async function saveCounter(input: {
     input.id
   );
   // Remove descriptionHtml from database payload as it's not in the schema
-  const { descriptionHtml, ...dbPayload } = input;
+  const { descriptionHtml: _descriptionHtml, ...dbPayload } = input;
   const payload = {
     ...dbPayload,
     key: resolvedKey,

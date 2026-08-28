@@ -8,7 +8,11 @@ import {
   ScopeBadge,
   StatusBadge,
 } from "@/components/admin/AdminTable";
-import { softDeleteFaqItem } from "@/lib/cms/actions";
+
+type Category = {
+  id: string;
+  label: string;
+};
 
 export default async function FaqsPage({
   searchParams,
@@ -39,7 +43,7 @@ export default async function FaqsPage({
         .order("sort_order")
     : { data: [] };
 
-  const categoryMap = new Map((categoryData ?? []).map((c: any) => [c.id, c.label]));
+  const categoryMap = new Map((categoryData ?? []).map((c: Category) => [c.id, c.label]));
 
   const rows = (faqData ?? []);
   const createHref = siteId ? `/admin/faqs/new?site=${siteId}` : undefined;

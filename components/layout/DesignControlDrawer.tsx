@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Palette, X, Check, RotateCcw, Sliders, Sparkles } from "lucide-react";
 import { useTheme, themePresets, colorRelations } from "./ThemeProvider";
@@ -10,11 +10,16 @@ export function DesignControlDrawer() {
   const [animateIn, setAnimateIn] = useState(false);
   const [customPrimary, setCustomPrimary] = useState(currentTheme.primary);
   const [customAccent, setCustomAccent] = useState(currentTheme.accent);
+  const previousThemeRef = useRef(currentTheme);
 
   // Sync custom options when currentTheme changes (e.g. from preset)
   useEffect(() => {
-    setCustomPrimary(currentTheme.primary);
-    setCustomAccent(currentTheme.accent);
+    if (previousThemeRef.current.primary !== currentTheme.primary ||
+        previousThemeRef.current.accent !== currentTheme.accent) {
+      setCustomPrimary(currentTheme.primary);
+      setCustomAccent(currentTheme.accent);
+      previousThemeRef.current = currentTheme;
+    }
   }, [currentTheme]);
 
   // Handle ESC key to close drawer
@@ -38,8 +43,11 @@ export function DesignControlDrawer() {
         clearTimeout(timer);
       };
     } else {
-      setAnimateIn(false);
+      const timer = setTimeout(() => setAnimateIn(false), 50);
       document.body.style.overflow = "";
+      return () => {
+        clearTimeout(timer);
+      };
     }
   }, [isOpen]);
 

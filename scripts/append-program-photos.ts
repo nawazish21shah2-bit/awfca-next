@@ -261,9 +261,8 @@ async function appendForProgram(slug: string, pageUrls: string[]) {
 }
 
 async function main() {
-  let total = 0;
   for (const item of PROJECT_PAGES) {
-    total += await appendForProgram(item.slug, item.urls);
+    await appendForProgram(item.slug, item.urls);
   }
 
   spawnSync("npx", ["tsx", "scripts/rebuild-program-galleries.ts"], {

@@ -5,7 +5,6 @@ import { getPublishedPost, getPublishedPosts } from "@/lib/cms/content";
 import { toBlogDetail } from "@/lib/cms/view-models";
 import { BlogDetail } from "@/components/blog/BlogDetail";
 import { generatePageMetadata } from "@/lib/seo/metadata";
-import { ArticleSchema } from "@/components/seo/ArticleSchema";
 
 type Props = { params: Promise<{ slug: string }> };
 

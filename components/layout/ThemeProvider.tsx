@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
 import { DesignControlDrawer } from "./DesignControlDrawer";
 
 export interface ThemeConfig {
@@ -172,38 +172,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [isOpen, setIsOpen] = useState(false);
+  const isInitializedRef = useRef(false);
   const [mounted, setMounted] = useState(false);
 
-  // Load from local storage on mount
-  useEffect(() => {
-    setMounted(true);
-    try {
-      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed.id === "emerald-hope") {
-          // Force migration to new Crimson default
-          setPreset("crimson-compassion");
-        } else {
-          setCurrentTheme(parsed);
-          applyThemeVariables(parsed);
-        }
-      }
-    } catch (e) {
-      console.error("Failed to load theme from localStorage", e);
-    }
-  }, []);
-
-  const applyThemeVariables = (theme: ThemeConfig) => {
+  const applyThemeVariables = useCallback((theme: ThemeConfig) => {
     if (typeof window === "undefined") return;
     const root = document.documentElement;
     root.style.setProperty("--giveon-primary", theme.primary);
     root.style.setProperty("--giveon-primary-soft", theme.primarySoft);
     root.style.setProperty("--giveon-accent", theme.accent);
     root.style.setProperty("--giveon-accent-deep", theme.accentDeep);
-  };
+  }, []);
 
-  const setPreset = (id: string) => {
+  const setPreset = useCallback((id: string) => {
     const preset = themePresets.find((p) => p.id === id);
     if (!preset) return;
 
@@ -219,9 +200,42 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setCurrentTheme(newTheme);
     applyThemeVariables(newTheme);
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newTheme));
-  };
+  }, [applyThemeVariables]);
 
-  const setCustomTheme = (primary: string, accent: string) => {
+  // Load from local storage on mount
+  useEffect(() => {
+    if (isInitializedRef.current) return;
+    isInitializedRef.current = true;
+
+    try {
+      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.id === "emerald-hope") {
+          // Force migration to new Crimson default - use timeout to avoid setState in effect
+          const migratedTheme = themePresets.find(p => p.id === "crimson-compassion");
+          if (migratedTheme) {
+            setTimeout(() => {
+              setCurrentTheme(migratedTheme);
+              applyThemeVariables(migratedTheme);
+              localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(migratedTheme));
+            }, 0);
+          }
+        } else {
+          // Use timeout to avoid setState in effect
+          setTimeout(() => {
+            setCurrentTheme(parsed);
+            applyThemeVariables(parsed);
+          }, 0);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to load theme from localStorage", e);
+    }
+    setMounted(true);
+  }, [applyThemeVariables]);
+
+  const setCustomTheme = useCallback((primary: string, accent: string) => {
     const primaryRel = colorRelations[primary] || { soft: primary, deep: primary };
     const accentRel = colorRelations[accent] || { soft: accent, deep: accent };
 
@@ -238,11 +252,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setCurrentTheme(newTheme);
     applyThemeVariables(newTheme);
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newTheme));
-  };
+  }, [applyThemeVariables]);
 
-  const resetTheme = () => {
+  const resetTheme = useCallback(() => {
     setPreset("crimson-compassion");
-  };
+  }, [setPreset]);
 
   return (
     <ThemeContext.Provider

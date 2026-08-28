@@ -6,7 +6,6 @@ Full React/Next.js site for Arrahman Welfare Foundation Canada, with a multisite
 
 - Next.js App Router + TypeScript + Tailwind CSS
 - GSAP-ready motion utilities, Swiper testimonials
-- Stripe Checkout for donations
 - Supabase Auth / Postgres / Storage for the admin portal
 - Newsletter Route Handler
 
@@ -25,9 +24,9 @@ Admin portal: [http://localhost:3000/admin/login](http://localhost:3000/admin/lo
 
 ## Environment
 
-See `.env.example` for Stripe and Supabase keys.
+See `.env.example` for Supabase keys.
 
-Without Supabase keys, the public site continues to use typed content in `data/` and forms return a soft success response. Without Stripe keys, donation checkout returns a clear configuration error.
+Without Supabase keys, the public site continues to use typed content in `data/` and forms return a soft success response.
 
 ## Content portal
 

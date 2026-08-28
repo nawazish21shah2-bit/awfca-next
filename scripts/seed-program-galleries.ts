@@ -52,7 +52,6 @@ async function main() {
     .is("deleted_at", null);
   if (error) throw error;
 
-  let updated = 0;
   for (const program of programs ?? []) {
     const gallery = programGalleries[program.slug] ?? [];
     const body = {
@@ -82,8 +81,6 @@ async function main() {
         console.error(program.slug, insertError.message);
       }
     }
-
-    updated += 1;
   }
 }
 

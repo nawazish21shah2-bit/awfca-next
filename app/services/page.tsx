@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import { servicesPage } from "@/data/services";
-import { PageHero } from "@/components/ui/PageHero";
-import { Services } from "@/components/home/Services";
-import { Testimonials } from "@/components/home/Testimonials";
-import { Faq } from "@/components/home/Faq";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -16,7 +12,7 @@ export default function ServicesPage() {
     <>
       <div className="container-site" style={{ padding: "120px 0", textAlign: "center" }}>
         <h1>Page Under Construction</h1>
-        <p>This page is currently being updated. Please visit our <a href="/projects">Projects & Campaigns</a> page instead.</p>
+        <p>This page is currently being updated. Please visit our <Link href="/projects">Projects & Campaigns</Link> page instead.</p>
       </div>
     </>
   );

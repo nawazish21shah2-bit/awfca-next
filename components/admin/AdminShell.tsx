@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,9 +21,13 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const previousPathnameRef = useRef(pathname);
 
   useEffect(() => {
-    setMenuOpen(false);
+    if (previousPathnameRef.current !== pathname) {
+      setMenuOpen(false);
+      previousPathnameRef.current = pathname;
+    }
   }, [pathname]);
 
   useEffect(() => {

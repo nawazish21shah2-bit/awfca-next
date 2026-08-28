@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import { FacebookIcon, InstagramIcon, YoutubeIcon, TikTokIcon, PinterestIcon } from "@/components/ui/SocialIcons";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { mainNav, site, socialLinks, type NavItem } from "@/data/site";
 import {
   getProgramsForCategory,
@@ -48,6 +48,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null);
+  const previousPathnameRef = useRef(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -57,9 +58,12 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    setOpen(false);
-    setMobileOpen(null);
-    setDesktopOpen(null);
+    if (previousPathnameRef.current !== pathname) {
+      setOpen(false);
+      setMobileOpen(null);
+      setDesktopOpen(null);
+      previousPathnameRef.current = pathname;
+    }
   }, [pathname]);
 
   useEffect(() => {

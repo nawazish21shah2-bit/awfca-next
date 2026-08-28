@@ -4,6 +4,7 @@ import { getStaffSession } from "@/lib/cms/auth";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { EmptyState } from "@/components/admin/AdminTable";
 import { SubmissionsList } from "@/components/admin/SubmissionsList";
+import type { FormSubmission } from "@/lib/cms/types";
 
 export default async function SubmissionsPage({
   searchParams,
@@ -24,9 +25,7 @@ export default async function SubmissionsPage({
   const supabase = await createClient();
   let query = supabase
     .from("form_submissions")
-    .select(
-      "id, type, status, first_name, last_name, email, created_at, phone",
-    )
+    .select("*")
     .eq("site_id", siteId)
     .is("deleted_at", null)
     .order("created_at", { ascending: false })
@@ -40,7 +39,7 @@ export default async function SubmissionsPage({
   }
 
   const { data: rows } = await query;
-  const list = rows ?? [];
+  const list = (rows ?? []) as FormSubmission[];
   const base = `/admin/submissions?site=${siteId}`;
 
   const filterClass = (active: boolean) =>

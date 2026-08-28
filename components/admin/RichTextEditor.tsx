@@ -30,6 +30,39 @@ import {
 import { useState } from "react";
 import "@/app/styles/rich-text-editor.css";
 
+interface ToolbarButtonProps {
+  onClick: () => void;
+  active?: boolean;
+  children: React.ReactNode;
+  title: string;
+}
+
+function ToolbarButton({ onClick, active, children, title }: ToolbarButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.currentTarget.blur(); // Remove focus from button after click
+        onClick();
+      }}
+      onMouseDown={(e) => {
+        e.preventDefault();
+      }}
+      onMouseUp={(e) => {
+        e.preventDefault();
+      }}
+      title={title}
+      className={`p-2 rounded hover:bg-gray-100 transition-colors ${
+        active ? "bg-gray-200 text-blue-600" : "text-gray-700"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
 interface RichTextEditorProps {
   content: string;
   onChange: (content: string) => void;
@@ -81,40 +114,6 @@ export function RichTextEditor({
   if (!editor) {
     return null;
   }
-
-  const ToolbarButton = ({
-    onClick,
-    active,
-    children,
-    title,
-  }: {
-    onClick: () => void;
-    active?: boolean;
-    children: React.ReactNode;
-    title: string;
-  }) => (
-    <button
-      type="button"
-      onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        e.currentTarget.blur(); // Remove focus from button after click
-        onClick();
-      }}
-      onMouseDown={(e) => {
-        e.preventDefault();
-      }}
-      onMouseUp={(e) => {
-        e.preventDefault();
-      }}
-      title={title}
-      className={`p-2 rounded hover:bg-gray-100 transition-colors ${
-        active ? "bg-gray-200 text-blue-600" : "text-gray-700"
-      }`}
-    >
-      {children}
-    </button>
-  );
 
   const addLink = () => {
     if (linkUrl) {

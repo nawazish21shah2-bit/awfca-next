@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Folder, ShieldCheck } from "lucide-react";
+import { Folder, ShieldCheck } from "lucide-react";
 import { type ProgramCardModel } from "@/lib/cms/view-models";
 import { FadeInUp } from "@/components/effects/FadeInUp";
 import { ProgramGallery } from "@/components/projects/ProgramGallery";

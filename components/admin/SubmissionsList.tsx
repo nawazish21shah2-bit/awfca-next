@@ -4,9 +4,10 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { softDeleteSubmission } from "@/lib/cms/actions";
+import type { FormSubmission } from "@/lib/cms/types";
 
 interface SubmissionsListProps {
-  submissions: any[];
+  submissions: FormSubmission[];
   siteId: string;
 }
 

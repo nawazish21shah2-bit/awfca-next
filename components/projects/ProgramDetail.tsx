@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Folder, ShieldCheck } from "lucide-react";
-import { programsPage } from "@/data/projects";
+import { Folder, ShieldCheck } from "lucide-react";
 import { getRequestSite } from "@/lib/cms/site";
 import { getPublishedProgram, getPublishedPrograms } from "@/lib/cms/content";
 import { toProgramCard } from "@/lib/cms/view-models";

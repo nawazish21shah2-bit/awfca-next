@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getService, serviceItems, servicesPage } from "@/data/services";
+import { getService, serviceItems } from "@/data/services";
 import { PageHero } from "@/components/ui/PageHero";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 

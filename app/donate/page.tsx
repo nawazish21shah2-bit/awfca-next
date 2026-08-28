@@ -6,7 +6,7 @@ import { generatePageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Donate — Support AWFCA's Mission to Fight Poverty",
-  description: "Support AWFCA online, by e-transfer, or through Zakat-eligible giving. Help fight poverty with transparent community impact. Your donation makes a real difference.",
+  description: "Support AWFCA through our trusted donation portal or by e-transfer. Help fight poverty with transparent, Zakat-eligible impact. Your donation makes a real difference.",
   path: "/donate",
   ogImage: "/images/awfca/page-title.jpg",
 });
@@ -37,11 +37,12 @@ export default function DonatePage() {
       <section className="donate-body">
         <div className="container-site donate-body__grid">
           <div className="donate-panel donate-panel--main">
-            <p className="donate-panel__eyebrow">Secure online giving</p>
+            <p className="donate-panel__eyebrow">Donate through trusted partners</p>
             <h2>Support verified AWFCA programs</h2>
             <p>
-              Donate through AWFCA&apos;s trusted online giving portal. You can make
-              a one-time or monthly contribution, and all projects are Zakat-eligible.
+              Donate through AWFCA&apos;s trusted donation portal. All projects are
+              Zakat-eligible and your contributions go directly to helping families
+              and communities in need.
             </p>
             <Button href={site.donateUrl} className="donate-panel__cta">
               Continue to donation portal
@@ -52,9 +53,8 @@ export default function DonatePage() {
               <li>
                 <ShieldCheck aria-hidden />
                 <span>
-                  All donations are tax-deductible. Online donations generate
-                  instant confirmation, and official receipts are typically issued
-                  by mid-February.
+                  All donations are tax-deductible. Official receipts are typically
+                  issued by mid-February.
                 </span>
               </li>
               <li>

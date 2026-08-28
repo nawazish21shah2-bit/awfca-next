@@ -5,11 +5,6 @@ import { AboutApproach } from "@/components/about/AboutApproach";
 import { AboutWhyChoose } from "@/components/about/AboutWhyChoose";
 import { AboutCoreFeatures } from "@/components/about/AboutCoreFeatures";
 import { AboutCTA } from "@/components/about/AboutCTA";
-import { AboutCauses } from "@/components/about/AboutCauses";
-import { AboutStory } from "@/components/about/AboutStory";
-import { AboutVolunteers } from "@/components/about/AboutVolunteers";
-import { AboutTestimonials } from "@/components/about/AboutTestimonials";
-import { AboutFaq } from "@/components/about/AboutFaq";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 import "../styles/sections/about-page/cta.css";
 
