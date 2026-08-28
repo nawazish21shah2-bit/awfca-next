@@ -18,7 +18,7 @@ export function AboutFaq() {
           <div className="glass-image about-page-faq__image">
             <Image
               src={faq.image}
-              alt=""
+              alt="AWFCA FAQ and support information"
               width={524}
               height={667}
               sizes="(max-width: 1023px) 100vw, 41vw"

@@ -48,7 +48,6 @@ export default async function VolunteerDetailPage({ params }: Props) {
             className="mb-8 max-w-sm rounded-3xl object-cover"
           />
           <div className="flex flex-wrap gap-3">
-            {/* <Button href="/volunteers/apply">Apply to volunteer</Button> */}
             <Button href="/contact">
               Contact us
             </Button>

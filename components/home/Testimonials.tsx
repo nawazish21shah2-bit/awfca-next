@@ -107,7 +107,7 @@ export function Testimonials() {
           <div className="glass-image testimonials-image">
             <Image
               src={testimonials.image}
-              alt=""
+              alt="AWFCA community gathering and support"
               width={500}
               height={520}
               sizes="(max-width: 1023px) 83vw, 41vw"

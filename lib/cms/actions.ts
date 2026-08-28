@@ -668,10 +668,7 @@ export async function removeDuplicateReports(siteId: string) {
   if (!allReports || allReports.length === 0) {
     return { deleted: 0, message: "No reports found" };
   }
-  
-  console.log('[removeDuplicateReports] Total reports:', allReports.length);
-  console.log('[removeDuplicateReports] Sample reports:', allReports.slice(0, 3).map((r: any) => ({ title: r.title, year: r.year, id: r.id })));
-  
+
   // Group by title and year to find duplicates
   const reportMap = new Map<string, { id: string; created_at: string; title: string; year: string }[]>();
   allReports.forEach((report: any) => {
@@ -686,9 +683,7 @@ export async function removeDuplicateReports(siteId: string) {
       year: report.year
     });
   });
-  
-  console.log('[removeDuplicateReports] Unique report keys:', reportMap.size);
-  
+
   // Find duplicates (keep the first one, delete the rest)
   const idsToDelete: string[] = [];
   reportMap.forEach((items) => {
@@ -697,11 +692,8 @@ export async function removeDuplicateReports(siteId: string) {
       items.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
       // Keep the first ID (oldest), delete the rest
       idsToDelete.push(...items.slice(1).map(item => item.id));
-      console.log(`[removeDuplicateReports] Found ${items.length} duplicates for "${items[0].title}" (${items[0].year}), keeping oldest, deleting ${items.length - 1}`);
     }
   });
-  
-  console.log('[removeDuplicateReports] Total IDs to delete:', idsToDelete.length);
   
   if (idsToDelete.length === 0) {
     return { deleted: 0, message: "No duplicates found" };

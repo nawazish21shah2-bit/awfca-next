@@ -187,7 +187,7 @@ export function ReportEditor({
         </p>
         {coverUrl ? (
           <div className="admin-cover-preview">
-            <Image src={coverUrl} alt="" width={320} height={200} />
+            <Image src={coverUrl} alt="Report cover preview" width={320} height={200} />
             <button
               type="button"
               className="admin-btn admin-btn--ghost admin-btn--sm"

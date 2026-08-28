@@ -29,11 +29,6 @@ export default function AboutPage() {
       <AboutWhyChoose />
       <AboutCoreFeatures />
       <AboutCTA />
-      {/* <AboutCauses /> */}
-      {/* <AboutStory /> */}
-      {/* <AboutVolunteers /> */}
-      {/* <AboutTestimonials /> */}
-      {/* <AboutFaq /> */}
     </>
   );
 }

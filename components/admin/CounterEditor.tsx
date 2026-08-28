@@ -198,7 +198,7 @@ export function CounterEditor({
         </p>
         {imageUrl ? (
           <div className="admin-cover-preview">
-            <Image src={imageUrl} alt="" width={320} height={200} />
+            <Image src={imageUrl} alt="Counter image preview" width={320} height={200} />
             <button
               type="button"
               className="admin-btn admin-btn--ghost admin-btn--sm"

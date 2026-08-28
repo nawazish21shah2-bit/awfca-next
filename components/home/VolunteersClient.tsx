@@ -70,33 +70,6 @@ export function VolunteersClient({ members }: { members: Member[] }) {
                   </div>
 
                   <div className="volunteer-card__share">
-                    {/* <button
-                      type="button"
-                      aria-label={`Share ${v.name}`}
-                      onClick={() => shareVolunteer(v.name, v.slug)}
-                    >
-                      <Share2 />
-                    </button> */}
-                    {/* <div className="volunteer-socials">
-                      {socialLinks.map((link, idx) => {
-                        const Icon = socialIcons[idx] ?? LinkIcon;
-                        return (
-                          <a
-                            key={link.label}
-                            href={link.href}
-                            target={link.href.startsWith("#") ? undefined : "_blank"}
-                            rel={
-                              link.href.startsWith("#")
-                                ? undefined
-                                : "noreferrer"
-                            }
-                            aria-label={`${v.name} on ${link.label}`}
-                          >
-                            <Icon />
-                          </a>
-                        );
-                      })}
-                    </div> */}
                   </div>
                 </div>
               </article>

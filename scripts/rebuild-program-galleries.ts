@@ -41,7 +41,6 @@ for (const slug of SLUGS) {
         .slice(0, MAX)
         .map((name) => `/images/awfca/projects/${slug}/${name}`)
     : [];
-  console.log(`${slug}: ${galleries[slug].length}`);
 }
 
 writeFileSync(
@@ -53,5 +52,3 @@ writeFileSync(
   )};\n`,
   "utf8",
 );
-
-console.log(`Wrote ${DATA_FILE}`);

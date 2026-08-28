@@ -19,6 +19,7 @@ export function Services() {
         width={221}
         height={242}
         className="services-shape services-shape--left"
+        aria-hidden="true"
       />
       <Image
         src="/images/section-bg-shape-2.png"
@@ -26,6 +27,7 @@ export function Services() {
         width={222}
         height={368}
         className="services-shape services-shape--right"
+        aria-hidden="true"
       />
 
       <div className="container-site services-section__inner">

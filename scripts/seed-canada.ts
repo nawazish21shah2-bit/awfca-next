@@ -60,7 +60,6 @@ async function main() {
   if (siteError || !site) throw siteError ?? new Error("Canada site missing");
 
   const siteId = site.id as string;
-  console.log("Seeding Canada site", siteId);
 
   // Posts (site-scoped for Canada)
   for (const [i, post] of posts.entries()) {
@@ -249,8 +248,6 @@ async function main() {
     );
     if (error) console.error("counter", counter.key, error.message);
   }
-
-  console.log("Canada seed complete.");
 }
 
 main().catch((err) => {

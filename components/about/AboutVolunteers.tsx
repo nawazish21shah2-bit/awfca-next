@@ -66,7 +66,7 @@ export function AboutVolunteers() {
         </FadeInUp>
 
         <FadeInUp delay={200} className="about-page-volunteers__note">
-          <Image src={volunteers.contactImage} alt="" width={50} height={50} />
+          <Image src={volunteers.contactImage} alt="Volunteer contact icon" width={50} height={50} />
           <span className="about-page-volunteers__note-icon" aria-hidden>
             <Phone />
           </span>

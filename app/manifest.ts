@@ -22,8 +22,17 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/png",
         purpose: "any",
       },
+      {
+        src: "/favicon.ico",
+        sizes: "48x48",
+        type: "image/x-icon",
+        purpose: "any",
+      },
     ],
-    categories: ["charity", "nonprofit", "humanitarian"],
+    categories: ["charity", "nonprofit", "humanitarian", "community"],
     orientation: "portrait-primary",
+    scope: "/",
+    dir: "ltr",
+    lang: "en",
   };
 }

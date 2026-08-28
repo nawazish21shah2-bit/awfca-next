@@ -17,6 +17,7 @@ export function AboutCauses() {
         width={221}
         height={242}
         className="about-page-causes__shape"
+        aria-hidden="true"
       />
 
       <div className="container-site about-page-causes__inner">
@@ -71,7 +72,7 @@ export function AboutCauses() {
         <FadeInUp delay={200} className="about-page-causes__note">
           <Image
             src={causes.contactImage}
-            alt=""
+            alt="Contact support icon"
             width={50}
             height={50}
           />

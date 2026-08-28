@@ -224,7 +224,6 @@ async function download(url: string, dest: string): Promise<boolean> {
 }
 
 async function importProgram(slug: string, pageUrls: string[]) {
-  console.log(`\n${slug}`);
   const already = existingLocal(slug);
 
   let remote: string[] = [];
@@ -232,13 +231,11 @@ async function importProgram(slug: string, pageUrls: string[]) {
     const html = await fetchHtml(pageUrl);
     if (!html) continue;
     remote = extractImageUrls(html);
-    console.log(`  scraped ${remote.length} from ${pageUrl}`);
     if (remote.length) break;
   }
 
   remote = remote.slice(0, MAX_PER_PROGRAM);
   if (!remote.length) {
-    console.log(`  no remote images, keeping ${already.length} local`);
     return already.slice(0, MAX_PER_PROGRAM);
   }
 
@@ -268,7 +265,6 @@ async function importProgram(slug: string, pageUrls: string[]) {
     localPaths.push(`/images/awfca/projects/${slug}/${safe}`);
   }
 
-  console.log(`  kept ${localPaths.length} local files (of ${remote.length} remote)`);
   return localPaths;
 }
 
@@ -279,7 +275,6 @@ function writeGalleriesFile(galleries: Record<string, string[]>) {
     2,
   )};\n`;
   writeFileSync(DATA_FILE, body, "utf8");
-  console.log(`\nWrote ${DATA_FILE}`);
 }
 
 async function main() {

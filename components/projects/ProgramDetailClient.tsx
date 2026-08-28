@@ -115,9 +115,6 @@ export function ProgramDetailClient({
                 <div className="project-cta-box__glow" aria-hidden="true" />
                 <div className="project-cta-box__inner">
                   <div className="project-cta-box__header">
-                    {/* <div className="project-cta-box__icon" aria-hidden="true">
-                      <Heart size={22} fill="currentColor" />
-                    </div> */}
                     <div>
                       <h3>Support This Project</h3>
                       <p className="project-cta-box__subtitle">Your donation delivers direct aid</p>

@@ -36,7 +36,7 @@ export function ProgramGallery({ title, images }: Props) {
           >
             <Image
               src={src}
-              alt=""
+              alt={`Gallery photo ${idx + 1}`}
               width={640}
               height={480}
               sizes="(max-width: 767px) 50vw, (max-width: 1024px) 33vw, 220px"

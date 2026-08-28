@@ -216,7 +216,6 @@ async function download(url: string, dest: string) {
 }
 
 async function appendForProgram(slug: string, pageUrls: string[]) {
-  console.log(`\n${slug}`);
   const existing = existingFiles(slug);
   const knownHashes = new Set(existing.map((item) => item.hash));
   let nextIndex = existing.reduce((max, item) => Math.max(max, item.index), 0) + 1;
@@ -226,7 +225,6 @@ async function appendForProgram(slug: string, pageUrls: string[]) {
     const html = await fetchHtml(pageUrl);
     if (!html) continue;
     remote = extractImageUrls(html);
-    console.log(`  scraped ${remote.length} candidates`);
     if (remote.length) break;
   }
 
@@ -257,20 +255,16 @@ async function appendForProgram(slug: string, pageUrls: string[]) {
     knownHashes.add(hash);
     nextIndex += 1;
     added += 1;
-    console.log(`  + ${safe}`);
   }
 
-  console.log(`  added ${added}/${ADD_COUNT} (now ${existing.length + added})`);
   return added;
 }
 
 async function main() {
-  console.log(`Appending up to ${ADD_COUNT} new photo(s) per program…`);
   let total = 0;
   for (const item of PROJECT_PAGES) {
     total += await appendForProgram(item.slug, item.urls);
   }
-  console.log(`\nTotal new photos: ${total}`);
 
   spawnSync("npx", ["tsx", "scripts/rebuild-program-galleries.ts"], {
     cwd: ROOT,

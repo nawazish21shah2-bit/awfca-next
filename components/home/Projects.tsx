@@ -15,7 +15,7 @@ export function Projects() {
         <div className="glass-image projects-image">
           <Image
             src={projects.image}
-            alt=""
+            alt="AWFCA Collective Wedding Project ceremony"
             width={595}
             height={591}
             sizes="(max-width: 991px) 100vw, 48vw"

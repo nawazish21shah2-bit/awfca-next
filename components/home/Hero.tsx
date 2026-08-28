@@ -83,7 +83,7 @@ export function Hero() {
       <div ref={mediaRef} className="hero-section__media">
         <Image
           src={hero.bg}
-          alt=""
+          alt="AWFCA charity work in communities"
           fill
           priority
           sizes="100vw"

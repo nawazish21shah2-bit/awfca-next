@@ -73,7 +73,7 @@ export async function CoreFeatures() {
             <div className="glass-image features-image features-image--first">
               <Image
                 src={coreFeatures.images[0]}
-                alt=""
+                alt="Community support activity"
                 width={370}
                 height={390}
                 sizes="(max-width: 991px) 45vw, 29vw"
@@ -103,7 +103,7 @@ export async function CoreFeatures() {
             <div className="glass-image features-image features-image--second">
               <Image
                 src={coreFeatures.images[1]}
-                alt=""
+                alt="Volunteer team in action"
                 width={370}
                 height={390}
                 sizes="(max-width: 991px) 45vw, 29vw"

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import { headers } from "next/headers";
 import { z } from "zod";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
+import { rateLimit } from "@/lib/cms/forms";
 
 const schema = z.object({
   amount: z.number().min(1).max(100000),
@@ -10,6 +12,20 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  const h = await headers();
+  const ip =
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    h.get("x-real-ip") ??
+    "unknown";
+
+  const limited = rateLimit(`donate:${ip}`);
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: "Too many donation attempts. Please try again later." },
+      { status: 429 },
+    );
+  }
+
   try {
     const body = await request.json();
     const parsed = schema.safeParse(body);
@@ -75,7 +91,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: session.url });
   } catch (err) {
-    console.error("[donate/checkout]", err);
     return NextResponse.json(
       { error: "Checkout failed. Please try again." },
       { status: 500 },

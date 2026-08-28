@@ -25,14 +25,8 @@ export async function Faq() {
         width={221}
         height={242}
         className="faq-shape faq-shape--top"
+        aria-hidden="true"
       />
-      {/* <Image
-        src="/images/section-bg-shape-2.png"
-        alt=""
-        width={222}
-        height={368}
-        className="faq-shape faq-shape--bottom"
-      /> */}
 
       <div className="container-site faq-section__grid">
         <FadeInUp className="faq-media">
@@ -40,7 +34,7 @@ export async function Faq() {
             <div className="glass-image faq-image">
               <Image
                 src={faqSection.image}
-                alt=""
+                alt="AWFCA food bank distribution program"
                 width={605}
                 height={695}
                 sizes="(max-width: 1023px) 100vw, 48vw"

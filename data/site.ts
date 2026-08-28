@@ -31,7 +31,6 @@ export const mainNav: NavItem[] = [
       { label: "Reports", href: "/reports" },
     ],
   },
-  // { label: "Projects", href: "/services" },
   {
     label: "Projects",
     href: "/projects",

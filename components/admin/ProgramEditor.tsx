@@ -298,7 +298,7 @@ export function ProgramEditor({
         </p>
         {coverUrl ? (
           <div className="admin-cover-preview">
-            <Image src={coverUrl} alt="" width={320} height={200} />
+            <Image src={coverUrl} alt="Cover image preview" width={320} height={200} />
             <button
               type="button"
               className="admin-btn admin-btn--ghost admin-btn--sm"
@@ -345,7 +345,7 @@ export function ProgramEditor({
         </p>
         {featuredUrl ? (
           <div className="admin-cover-preview">
-            <Image src={featuredUrl} alt="" width={320} height={200} />
+            <Image src={featuredUrl} alt="Featured image preview" width={320} height={200} />
             <button
               type="button"
               className="admin-btn admin-btn--ghost admin-btn--sm"
@@ -409,7 +409,7 @@ export function ProgramEditor({
           <ul className="admin-gallery-list">
             {gallery.map((item, index) => (
               <li key={item.key} className="admin-gallery-item">
-                <Image src={item.image_url} alt="" width={120} height={90} />
+                <Image src={item.image_url} alt={`Gallery image ${index + 1}`} width={120} height={90} />
                 <div className="admin-gallery-item__actions">
                   <button
                     type="button"

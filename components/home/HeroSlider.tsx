@@ -75,7 +75,7 @@ export function HeroSlider() {
               <div className="hero-slider__media">
                 <Image
                   src={slide.image}
-                  alt=""
+                  alt={slide.title}
                   fill
                   priority={index === 0}
                   sizes="100vw"

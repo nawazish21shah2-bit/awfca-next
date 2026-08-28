@@ -31,7 +31,7 @@ export function WhyChooseUs() {
           <div className="glass-image why-image">
             <Image
               src={whyChooseUs.image}
-              alt=""
+              alt="AWFCA team providing community support"
               width={635}
               height={612}
               sizes="(max-width: 991px) 100vw, 50vw"
@@ -58,11 +58,6 @@ export function WhyChooseUs() {
             })}
           </div>
         </div>
-
-        {/* <FadeInUp delay={400} className="section-contact-note why-contact">
-          You will be satisfy with our work. Contact us today{" "}
-          <a href={site.phoneHref}>{site.phone}</a>
-        </FadeInUp> */}
       </div>
     </section>
   );

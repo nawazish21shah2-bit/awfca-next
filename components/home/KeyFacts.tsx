@@ -33,6 +33,7 @@ export async function KeyFacts() {
         width={221}
         height={242}
         className="facts-shape facts-shape--left"
+        aria-hidden="true"
       />
       <Image
         src="/images/section-bg-shape-2.png"
@@ -40,6 +41,7 @@ export async function KeyFacts() {
         width={222}
         height={368}
         className="facts-shape facts-shape--right"
+        aria-hidden="true"
       />
 
       <div className="container-site facts-section__inner">
@@ -83,14 +85,6 @@ export async function KeyFacts() {
                         ))}
                       </ul>
                     )}
-                    {/* <div className="fact-card__illustration">
-                      <Image
-                        src={item.image}
-                        alt=""
-                        width={219}
-                        height={184}
-                      />
-                    </div> */}
                   </div>
                 </article>
               </FadeInUp>

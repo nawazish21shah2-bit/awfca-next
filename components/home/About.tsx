@@ -14,7 +14,7 @@ export function About() {
         <div className="about-visual">
           <Image
             src={about.images[0]}
-            alt=""
+            alt="AWFCA community volunteers in action"
             width={490}
             height={648}
             sizes="(max-width: 767px) 75vw, (max-width: 991px) 490px, 38vw"

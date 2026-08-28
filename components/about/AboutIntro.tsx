@@ -19,7 +19,7 @@ export function AboutIntro() {
             <div className="glass-image image-shine about-page-intro__image about-page-intro__image--1">
               <Image
                 src={intro.images[0]}
-                alt=""
+                alt="AWFCA team collaboration"
                 width={270}
                 height={302}
                 sizes="(max-width: 991px) 42vw, 23vw"
@@ -29,7 +29,7 @@ export function AboutIntro() {
             <div className="glass-image image-shine about-page-intro__image about-page-intro__image--2">
               <Image
                 src={intro.images[1]}
-                alt=""
+                alt="Community support activities"
                 width={413}
                 height={540}
                 sizes="(max-width: 991px) 42vw, 23vw"
@@ -39,7 +39,7 @@ export function AboutIntro() {
             <div className="glass-image image-shine about-page-intro__image about-page-intro__image--3">
               <Image
                 src={intro.images[2]}
-                alt=""
+                alt="Volunteer team in action"
                 width={240}
                 height={250}
                 sizes="(max-width: 991px) 90vw, 32vw"
@@ -84,18 +84,6 @@ export function AboutIntro() {
 
           <FadeInUp delay={320} className="about-page-intro__footer">
             <Button href={intro.cta.href}>{intro.cta.label}</Button>
-            {/* <div className="about-page-intro__founder">
-              <Image
-                src={intro.founder.image}
-                alt={intro.founder.name}
-                width={50}
-                height={50}
-              />
-              <div>
-                <strong>{intro.founder.name}</strong>
-                <span>{intro.founder.role}</span>
-              </div>
-            </div> */}
           </FadeInUp>
         </div>
       </div>

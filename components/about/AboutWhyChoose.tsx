@@ -16,7 +16,7 @@ export function AboutWhyChoose() {
             <div className="glass-image about-page-why__image about-page-why__image--1">
               <Image
                 src={whyChoose.images[0]}
-                alt=""
+                alt="AWFCA community support activities"
                 width={410}
                 height={600}
                 sizes="(max-width: 991px) 48vw, 32vw"
@@ -25,7 +25,7 @@ export function AboutWhyChoose() {
             <div className="glass-image about-page-why__image about-page-why__image--2">
               <Image
                 src={whyChoose.images[1]}
-                alt=""
+                alt="Volunteer team collaboration"
                 width={300}
                 height={300}
                 sizes="(max-width: 991px) 40vw, 23vw"

@@ -137,7 +137,6 @@ export async function ProgramsGrid({ categoryId = null }: Props) {
             {!activeCategory ? (
               <div className="programs-category-block__head">
                 <h2>{category.label}</h2>
-                {/* <Link href={category.href}>View category</Link> */}
               </div>
             ) : null}
             <div className="programs-grid">

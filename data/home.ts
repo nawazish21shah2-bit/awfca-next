@@ -20,7 +20,6 @@ export const hero = {
       text: "Your support helps deliver food packages, scholarships, medical care, and emergency relief.",
     },
   ],
-  // bg: "/images/awfca/home/food-bank.jpg",
   bg: "/images/awfca/home/hero-bg-image-silver.jpg",
 };
 
@@ -30,8 +29,6 @@ export const about = {
   text: "We are a non-profit charity committed to ending poverty and helping deserving people. Our volunteers work tirelessly to provide essential resources to families and individuals struggling to make ends meet.",
   images: [
     "/images/awfca/home/IMG-20241224-WA0019-2048x1727.jpg",
-    // "/images/awfca/home/about-front.webp",
-    // "/images/awfca/home/about-back.jpg",
   ],
   mission: {
     title: "Our Mission",

@@ -84,10 +84,7 @@ async function main() {
     }
 
     updated += 1;
-    console.log(`${program.slug}: ${gallery.length} images`);
   }
-
-  console.log(`Done. Updated ${updated} programs.`);
 }
 
 main().catch((err) => {

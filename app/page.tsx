@@ -23,7 +23,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSlider />
-      {/* <About /> */}
       <About />
       <Services />
       <WhyChooseUs />
