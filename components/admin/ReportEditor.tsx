@@ -32,7 +32,7 @@ export function ReportEditor({
   });
   const [reportType, setReportType] = useState(() => {
     const existingType = report?.report_type ?? "";
-    const predefinedTypes = ["Annual Report", "Impact Report", "Financial Report", "Audit Report", "Strategic Plan"];
+    const predefinedTypes = ["Annual Report", "Impact Report", "Financial Report", "Audit Report", "Strategic Plan", "Project Report"];
     return predefinedTypes.includes(existingType) ? existingType : existingType || "";
   });
   const listHref = `/admin/reports?site=${siteId}`;
@@ -158,6 +158,7 @@ export function ReportEditor({
               <option value="Financial Report">Financial Report</option>
               <option value="Audit Report">Audit Report</option>
               <option value="Strategic Plan">Strategic Plan</option>
+              <option value="Project Report">Project Report</option>
             </select>
           </label>
         </div>
