@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -82,14 +83,14 @@ export function AdminShell({
           >
             <span aria-hidden="true">×</span>
           </button>
-        </div>
-
-        <AdminNav
-          isSuperAdmin={isSuperAdmin}
-          onNavigate={() => setMenuOpen(false)}
-        />
-
-        <div className="admin-sidebar-footer">
+          </div>
+        <Suspense fallback={<div className="admin-nav-loading" />}>
+          <AdminNav
+            isSuperAdmin={isSuperAdmin}
+            onNavigate={() => setMenuOpen(false)}
+          />
+        </Suspense>
+<div className="admin-sidebar-footer">
           <p className="admin-user">{userLabel}</p>
           <p className="admin-user-meta">{roleLabel}</p>
         </div>

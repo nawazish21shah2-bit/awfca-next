@@ -16,7 +16,7 @@
   --admin-success-text: #9f2a22;
 
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 300px 1fr;
   min-height: 100vh;
   background: var(--admin-surface);
   color: var(--admin-text);
@@ -31,11 +31,12 @@
 .admin-sidebar {
   background: var(--admin-sidebar);
   color: var(--admin-sidebar-text);
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-x: hidden;
 }
 
 .admin-brand {
@@ -94,12 +95,14 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.6rem 0.75rem;
+  padding: 0.6rem 0.5rem;
   border-radius: 0.5rem;
   opacity: 0.85;
   border-left: 3px solid transparent;
   transition: background 0.15s ease, opacity 0.15s ease, color 0.15s ease;
   font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .admin-nav__icon {
@@ -115,6 +118,8 @@
 .admin-nav__label {
   min-width: 0;
   line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .admin-nav__link:hover {

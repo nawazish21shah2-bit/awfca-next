@@ -8,6 +8,7 @@ import { saveCounter, softDeleteCounter, uploadProgramImages } from "@/lib/cms/a
 import type { AchievementCounter } from "@/lib/cms/types";
 import { AdminAlert } from "./AdminAlert";
 import { RichTextEditor } from "./RichTextEditor";
+import { TargetSitesSelector } from "./TargetSitesSelector";
 import toast from "react-hot-toast";
 
 function clientSlugify(input: string) {
@@ -71,9 +72,13 @@ export function CounterEditor({
           .replace(/<[^>]*>/g, '')
           .trim() || null;
 
+        const scope = formData.get("scope");
+        const targetSiteId = formData.get("target_site_id") as string;
+        const resolvedSiteId = scope === "shared" ? null : (targetSiteId || siteId);
+
         await saveCounter({
           id: counter?.id,
-          site_id: formData.get("scope") === "shared" ? null : siteId,
+          site_id: resolvedSiteId,
           key: key || undefined,
           label: label,
           value: Number(formData.get("value") ?? 0),
@@ -232,18 +237,9 @@ export function CounterEditor({
       </fieldset>
 
       <fieldset className="admin-fieldset">
-        <legend>Publishing</legend>
-        <div className="admin-form__row">
-          <label>
-            Scope
-            <select
-              name="scope"
-              defaultValue={counter?.site_id ? "site" : "shared"}
-            >
-              <option value="site">This site only</option>
-              <option value="shared">Shared (all sites)</option>
-            </select>
-          </label>
+        <legend>Publishing &amp; Target Websites</legend>
+        <TargetSitesSelector initialSiteId={counter?.site_id} activeDashboardSiteId={siteId} />
+        <div className="admin-form__row" style={{ marginTop: "1rem" }}>
           <label>
             Status
             <select name="status" defaultValue={counter?.status ?? "draft"}>

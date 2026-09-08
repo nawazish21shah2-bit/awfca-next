@@ -77,7 +77,11 @@ export default async function ProgramsPage({
                 </Link>
                 <a
                   className="admin-btn admin-btn--ghost admin-btn--sm"
-                  href={`/projects/${row.slug}`}
+                  href={
+                    (row.site_id === "f38b2241-ca06-48bb-9579-0750606372cd" || siteId === "f38b2241-ca06-48bb-9579-0750606372cd")
+                      ? `http://localhost:3001/projects/${row.slug}`
+                      : `/projects/${row.slug}`
+                  }
                   target="_blank"
                   rel="noreferrer"
                 >

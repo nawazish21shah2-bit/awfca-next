@@ -8,6 +8,7 @@ import { saveReport, softDeleteReport, uploadProgramImages, uploadMedia } from "
 import type { Report } from "@/lib/cms/types";
 import { AdminAlert } from "./AdminAlert";
 import { RichTextEditor } from "./RichTextEditor";
+import { TargetSitesSelector } from "./TargetSitesSelector";
 import toast from "react-hot-toast";
 
 export function ReportEditor({
@@ -82,9 +83,13 @@ export function ReportEditor({
           .replace(/<[^>]*>/g, '')
           .trim() || null;
 
+        const scope = formData.get("scope");
+        const targetSiteId = formData.get("target_site_id") as string;
+        const resolvedSiteId = scope === "shared" ? null : (targetSiteId || siteId);
+
         await saveReport({
           id: report?.id,
-          site_id: formData.get("scope") === "shared" ? null : siteId,
+          site_id: resolvedSiteId,
           year: year,
           report_type: reportType,
           title: String(formData.get("title") ?? ""),
@@ -264,18 +269,9 @@ export function ReportEditor({
       </fieldset>
 
       <fieldset className="admin-fieldset">
-        <legend>Publishing</legend>
-        <div className="admin-form__row">
-          <label>
-            Scope
-            <select
-              name="scope"
-              defaultValue={report?.site_id ? "site" : "shared"}
-            >
-              <option value="site">This site only</option>
-              <option value="shared">Shared (all sites)</option>
-            </select>
-          </label>
+        <legend>Publishing &amp; Target Websites</legend>
+        <TargetSitesSelector initialSiteId={report?.site_id} activeDashboardSiteId={siteId} />
+        <div className="admin-form__row" style={{ marginTop: "1rem" }}>
           <label>
             Status
             <select name="status" defaultValue={report?.status ?? "draft"}>

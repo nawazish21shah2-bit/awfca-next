@@ -7,6 +7,7 @@ import { saveFaqItem, softDeleteFaqItem } from "@/lib/cms/actions";
 import type { FaqCategory, FaqItem } from "@/lib/cms/types";
 import { AdminAlert } from "./AdminAlert";
 import { RichTextEditor } from "./RichTextEditor";
+import { TargetSitesSelector } from "./TargetSitesSelector";
 import toast from "react-hot-toast";
 
 export function FaqEditor({
@@ -41,9 +42,13 @@ export function FaqEditor({
           .replace(/<[^>]*>/g, '')
           .trim();
 
+        const scope = formData.get("scope");
+        const targetSiteId = formData.get("target_site_id") as string;
+        const resolvedSiteId = scope === "shared" ? null : (targetSiteId || siteId);
+
         await saveFaqItem({
           id: item?.id,
-          site_id: formData.get("scope") === "shared" ? null : siteId,
+          site_id: resolvedSiteId,
           category_id: String(formData.get("category_id") ?? "") || null,
           question: String(formData.get("question") ?? ""),
           answer,
@@ -127,18 +132,9 @@ export function FaqEditor({
       </fieldset>
 
       <fieldset className="admin-fieldset">
-        <legend>Publishing</legend>
-        <div className="admin-form__row">
-          <label>
-            Scope
-            <select
-              name="scope"
-              defaultValue={item?.site_id ? "site" : "shared"}
-            >
-              <option value="site">This site only</option>
-              <option value="shared">Shared (all sites)</option>
-            </select>
-          </label>
+        <legend>Publishing &amp; Target Websites</legend>
+        <TargetSitesSelector initialSiteId={item?.site_id} activeDashboardSiteId={siteId} />
+        <div className="admin-form__row" style={{ marginTop: "1rem" }}>
           <label>
             Status
             <select name="status" defaultValue={item?.status ?? "draft"}>

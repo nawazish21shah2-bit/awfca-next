@@ -8,6 +8,7 @@ import { saveTeamMember, softDeleteTeamMember, uploadProgramImages } from "@/lib
 import type { TeamMember } from "@/lib/cms/types";
 import { AdminAlert } from "./AdminAlert";
 import { RichTextEditor } from "./RichTextEditor";
+import { TargetSitesSelector, PK_SITE_ID } from "./TargetSitesSelector";
 import toast from "react-hot-toast";
 
 function clientSlugify(input: string) {
@@ -71,9 +72,13 @@ export function TeamEditor({
           .replace(/<[^>]*>/g, '')
           .trim();
 
+        const scope = formData.get("scope");
+        const targetSiteId = formData.get("target_site_id") as string;
+        const resolvedSiteId = scope === "shared" ? null : (targetSiteId || siteId);
+
         await saveTeamMember({
           id: member?.id,
-          site_id: formData.get("scope") === "shared" ? null : siteId,
+          site_id: resolvedSiteId,
           name,
           slug,
           role: role,
@@ -222,18 +227,9 @@ export function TeamEditor({
       </fieldset>
 
       <fieldset className="admin-fieldset">
-        <legend>Publishing</legend>
-        <div className="admin-form__row">
-          <label>
-            Scope
-            <select
-              name="scope"
-              defaultValue={member?.site_id ? "site" : "shared"}
-            >
-              <option value="site">This site only</option>
-              <option value="shared">Shared (all sites)</option>
-            </select>
-          </label>
+        <legend>Publishing &amp; Target Websites</legend>
+        <TargetSitesSelector initialSiteId={member?.site_id} activeDashboardSiteId={siteId} />
+        <div className="admin-form__row" style={{ marginTop: "1rem" }}>
           <label>
             Status
             <select name="status" defaultValue={member?.status ?? "draft"}>
@@ -259,7 +255,11 @@ export function TeamEditor({
           <>
             {slug ? (
               <a
-                href={`/volunteers/${slug}`}
+                href={
+                  (member?.site_id === PK_SITE_ID || siteId === PK_SITE_ID)
+                    ? `http://localhost:3001/team#${slug}`
+                    : `/volunteers/${slug}`
+                }
                 target="_blank"
                 rel="noreferrer"
                 className="admin-btn admin-btn--ghost"

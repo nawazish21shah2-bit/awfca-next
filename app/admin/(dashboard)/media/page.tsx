@@ -37,7 +37,6 @@ export default async function MediaPage({
       />
       {siteId ? (
         <form className="admin-form" action={uploadMedia}>
-          <input type="hidden" name="site_id" value={siteId} />
           <label>
             File
             <input
@@ -47,10 +46,19 @@ export default async function MediaPage({
               required
             />
           </label>
-          <label>
-            Alternative text
-            <input name="alt_text" />
-          </label>
+          <div className="admin-form__row">
+            <label>
+              Scope / Visibility
+              <select name="site_id" defaultValue="">
+                <option value="">Shared (Available to both Canada &amp; Pakistan)</option>
+                <option value={siteId}>This website only</option>
+              </select>
+            </label>
+            <label>
+              Alternative text
+              <input name="alt_text" placeholder="Description for accessibility" />
+            </label>
+          </div>
           <div className="admin-form-actions">
             <button className="admin-btn admin-btn--primary">Upload</button>
           </div>

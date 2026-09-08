@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+
 
 type NavIcon = "overview" | "posts" | "programs" | "faqs" | "team" | "reports" | "counters" | "media" | "submissions";
 
@@ -122,6 +123,8 @@ export function AdminNav({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const siteParam = searchParams.get("site");
 
   return (
     <nav className="admin-nav" aria-label="Admin">
@@ -129,10 +132,11 @@ export function AdminNav({
         const active = link.exact
           ? pathname === link.href
           : pathname.startsWith(link.href);
+        const href = siteParam ? `${link.href}?site=${siteParam}` : link.href;
         return (
           <Link
             key={link.href}
-            href={link.href}
+            href={href}
             className={active ? "admin-nav__link is-active" : "admin-nav__link"}
             onClick={onNavigate}
           >
@@ -143,6 +147,7 @@ export function AdminNav({
           </Link>
         );
       })}
+
       {isSuperAdmin ? (
         <p className="admin-nav__hint">
           UK &amp; Pakistan sites are ready for future domains.

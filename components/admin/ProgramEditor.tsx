@@ -12,7 +12,9 @@ import {
 import type { Program, ProgramImage, ProgramBody } from "@/lib/cms/types";
 import { AdminAlert } from "./AdminAlert";
 import { RichTextEditor } from "./RichTextEditor";
+import { TargetSitesSelector } from "./TargetSitesSelector";
 import toast from "react-hot-toast";
+
 
 type GalleryDraft = {
   key: string;
@@ -170,11 +172,16 @@ export function ProgramEditor({
           status_badge: statusBadge.trim(),
         };
 
+        const scope = formData.get("scope");
+        const targetSiteId = formData.get("target_site_id") as string;
+        const resolvedSiteId = scope === "shared" ? null : (targetSiteId || siteId);
+
         await saveProgram({
           id: program?.id,
-          site_id: formData.get("scope") === "shared" ? null : siteId,
+          site_id: resolvedSiteId,
           title,
           nav_label: String(formData.get("nav_label") ?? ""),
+
           category: category,
           slug,
           image_url: coverUrl || null,
@@ -514,17 +521,13 @@ export function ProgramEditor({
             rows={3}
           />
         </label>
+        <div className="space-y-4 my-2">
+          <TargetSitesSelector
+            initialSiteId={program?.site_id}
+            activeDashboardSiteId={siteId}
+          />
+        </div>
         <div className="admin-form__row">
-          <label>
-            Scope
-            <select
-              name="scope"
-              defaultValue={program?.site_id ? "site" : "shared"}
-            >
-              <option value="site">This site only</option>
-              <option value="shared">Shared (all sites)</option>
-            </select>
-          </label>
           <label>
             Status
             <select name="status" defaultValue={program?.status ?? "draft"}>
@@ -534,6 +537,7 @@ export function ProgramEditor({
           </label>
         </div>
       </fieldset>
+
 
       <div className="admin-form-actions">
         <button className="admin-btn admin-btn--primary" disabled={!canSave}>

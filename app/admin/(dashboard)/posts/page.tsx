@@ -89,7 +89,11 @@ export default async function AdminPostsPage({
                 </Link>
                 <a
                   className="admin-btn admin-btn--ghost admin-btn--sm"
-                  href={`/blog/${row.slug}`}
+                  href={
+                    (row.site_id === "f38b2241-ca06-48bb-9579-0750606372cd" || siteId === "f38b2241-ca06-48bb-9579-0750606372cd")
+                      ? `http://localhost:3001/blog/${row.slug}`
+                      : `/blog/${row.slug}`
+                  }
                   target="_blank"
                   rel="noreferrer"
                 >

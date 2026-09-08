@@ -5,8 +5,10 @@ import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { savePost, softDeletePost, uploadProgramImages } from "@/lib/cms/actions";
+import { AdminAlert } from "./AdminAlert";
 import type { Post } from "@/lib/cms/types";
 import { RichTextEditor } from "./RichTextEditor";
+import { TargetSitesSelector, PK_SITE_ID } from "./TargetSitesSelector";
 import toast from "react-hot-toast";
 
 function clientSlugify(input: string) {
@@ -83,11 +85,16 @@ export function PostEditor({
           finalPublishedAt = new Date().toISOString().split('T')[0];
         }
 
+        const scope = formData.get("scope");
+        const targetSiteId = formData.get("target_site_id") as string;
+        const resolvedSiteId = scope === "shared" ? null : (targetSiteId || siteId);
+
         await savePost({
           id: post?.id,
-          site_id: formData.get("scope") === "shared" ? null : siteId,
+          site_id: resolvedSiteId,
           title,
           slug,
+
           excerpt: String(formData.get("excerpt") ?? ""),
           image_url: imageUrl || null,
           published_at: finalPublishedAt || null,
@@ -251,15 +258,13 @@ export function PostEditor({
       </fieldset>
 
       <fieldset className="admin-fieldset">
-        <legend>Publishing</legend>
+        <div className="space-y-4 my-2">
+          <TargetSitesSelector
+            initialSiteId={post?.site_id}
+            activeDashboardSiteId={siteId}
+          />
+        </div>
         <div className="admin-form__row">
-          <label>
-            Scope
-            <select name="scope" defaultValue={post?.site_id ? "site" : "shared"}>
-              <option value="site">This site only</option>
-              <option value="shared">Shared (all sites)</option>
-            </select>
-          </label>
           <label>
             Status
             <select name="status" defaultValue={post?.status ?? "draft"}>
@@ -268,6 +273,7 @@ export function PostEditor({
             </select>
           </label>
         </div>
+
       </fieldset>
 
       <div className="admin-form-actions">
@@ -285,7 +291,11 @@ export function PostEditor({
         {post ? (
           <>
             <a
-              href={`/blog/${slug}`}
+              href={
+                (post?.site_id === PK_SITE_ID || siteId === PK_SITE_ID)
+                  ? `http://localhost:3001/blog/${slug}`
+                  : `/blog/${slug}`
+              }
               target="_blank"
               rel="noreferrer"
               className="admin-btn admin-btn--ghost"
