@@ -52,7 +52,7 @@ export function PostEditor({
       if (uploaded[0]) setImageUrl(uploaded[0].image_url);
       toast.success("Image uploaded successfully");
     } catch (e) {
-      toast.error("Failed to upload image");
+      toast.error(e instanceof Error ? e.message : "Failed to upload image");
     } finally {
       setUploading(false);
     }
@@ -113,7 +113,7 @@ export function PostEditor({
           router.refresh();
         }, 500);
       } catch (e) {
-        toast.error("Failed to save post");
+        toast.error(e instanceof Error ? e.message : "Failed to save post");
       }
     });
   }

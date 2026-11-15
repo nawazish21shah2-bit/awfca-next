@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getStaffSession } from "@/lib/cms/auth";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { AdminAccessDenied } from "@/components/admin/AdminAccessDenied";
 import { SubmissionDetail } from "@/components/admin/SubmissionDetail";
 import type { FormSubmission } from "@/lib/cms/types";
 
@@ -18,6 +19,18 @@ export default async function SubmissionPage({
     sp.site ??
     session?.sites.find((s) => s.code === "ca")?.id ??
     session?.sites[0]?.id;
+
+  if (!session || (!session.isSuperAdmin && !session.permissions?.includes("submissions.read"))) {
+    return (
+      <AdminAccessDenied
+        title="Access Restricted"
+        message="You do not have permission to view inquiry details."
+        returnHref={siteId ? `/admin/submissions?site=${siteId}` : "/admin"}
+        returnLabel="Back to Submissions"
+      />
+    );
+  }
+
   if (!siteId) return <div className="admin-empty">No site selected.</div>;
 
   const supabase = await createClient();

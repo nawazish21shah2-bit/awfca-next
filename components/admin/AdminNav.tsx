@@ -3,8 +3,29 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 
+type NavIcon =
+  | "overview"
+  | "posts"
+  | "programs"
+  | "faqs"
+  | "team"
+  | "reports"
+  | "counters"
+  | "media"
+  | "submissions"
+  | "users";
 
-type NavIcon = "overview" | "posts" | "programs" | "faqs" | "team" | "reports" | "counters" | "media" | "submissions";
+/** Permission key required to view each nav section (for non-super-admins) */
+const LINK_PERMISSION: Record<string, string> = {
+  "/admin/posts": "posts.read",
+  "/admin/projects": "programs.read",
+  "/admin/faqs": "faqs.read",
+  "/admin/team": "team.read",
+  "/admin/reports": "reports.read",
+  "/admin/counters": "counters.read",
+  "/admin/media": "media.read",
+  "/admin/submissions": "submissions.read",
+};
 
 const links: Array<{
   href: string;
@@ -110,6 +131,14 @@ function NavIconSvg({ name }: { name: NavIcon }) {
           <path d="M8 10h8M8 13h5" />
         </svg>
       );
+    case "users":
+      return (
+        <svg {...common}>
+          <circle cx="10" cy="7" r="3" />
+          <path d="M3.5 18c.6-3 2.8-4.5 6.5-4.5s5.9 1.5 6.5 4.5" />
+          <path d="M17 4l2 2 4-4" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -117,18 +146,52 @@ function NavIconSvg({ name }: { name: NavIcon }) {
 
 export function AdminNav({
   isSuperAdmin,
+  permissions,
+  roleLabel,
   onNavigate,
 }: {
   isSuperAdmin: boolean;
+  permissions: string[];
+  roleLabel?: string;
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const siteParam = searchParams.get("site");
 
+  const isEditor = roleLabel?.toLowerCase().includes("editor") && !isSuperAdmin;
+  const isSubmissionsOnly =
+    permissions.length === 1 && permissions.includes("submissions.read");
+
+  // Determine home link label according to role
+  const homeLabel = isSuperAdmin
+    ? "Admin Overview"
+    : isEditor
+    ? "Editorial Hub"
+    : isSubmissionsOnly
+    ? "Inquiries Home"
+    : "Dashboard";
+
+  // Filter the standard links based on permissions
+  const visibleLinks = links
+    .filter((link) => {
+      if (link.exact) return true; // Home / Overview always shows
+      if (isSuperAdmin) return true;
+      const perm = LINK_PERMISSION[link.href];
+      return perm ? permissions.includes(perm) : false;
+    })
+    .map((link) => {
+      if (link.exact) {
+        return { ...link, label: homeLabel };
+      }
+      return link;
+    });
+
+  const showUsers = isSuperAdmin || permissions.includes("users.manage");
+
   return (
     <nav className="admin-nav" aria-label="Admin">
-      {links.map((link) => {
+      {visibleLinks.map((link) => {
         const active = link.exact
           ? pathname === link.href
           : pathname.startsWith(link.href);
@@ -147,6 +210,23 @@ export function AdminNav({
           </Link>
         );
       })}
+
+      {showUsers && (() => {
+        const href = siteParam ? `/admin/users?site=${siteParam}` : "/admin/users";
+        const active = pathname.startsWith("/admin/users");
+        return (
+          <Link
+            href={href}
+            className={active ? "admin-nav__link is-active" : "admin-nav__link"}
+            onClick={onNavigate}
+          >
+            <span className="admin-nav__icon">
+              <NavIconSvg name="users" />
+            </span>
+            <span className="admin-nav__label">Users &amp; Roles</span>
+          </Link>
+        );
+      })()}
 
       {isSuperAdmin ? (
         <p className="admin-nav__hint">

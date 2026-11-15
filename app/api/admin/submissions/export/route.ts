@@ -17,6 +17,10 @@ export async function GET(request: Request) {
   const session = await getStaffSession();
   if (!session) return new Response("Unauthorized", { status: 401 });
 
+  if (!session.isSuperAdmin && !session.permissions?.includes("submissions.read")) {
+    return new Response("Forbidden", { status: 403 });
+  }
+
   const url = new URL(request.url);
   const siteId = url.searchParams.get("site");
   if (!siteId || !session.sites.some((site) => site.id === siteId)) {

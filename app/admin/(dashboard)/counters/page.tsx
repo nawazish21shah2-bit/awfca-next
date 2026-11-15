@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getStaffSession } from "@/lib/cms/auth";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { AdminAccessDenied } from "@/components/admin/AdminAccessDenied";
 import {
   AdminTable,
   EmptyState,
@@ -14,8 +15,17 @@ export default async function CountersPage({
 }: {
   searchParams: Promise<{ site?: string }>;
 }) {
-  const sp = await searchParams;
   const session = await getStaffSession();
+  if (!session || (!session.isSuperAdmin && !session.permissions?.includes("counters.read"))) {
+    return (
+      <AdminAccessDenied
+        title="Access Restricted"
+        message="You do not have permission to view Impact Counters."
+      />
+    );
+  }
+
+  const sp = await searchParams;
   const siteId =
     sp.site ??
     session?.sites.find((s) => s.code === "ca")?.id ??
@@ -23,15 +33,16 @@ export default async function CountersPage({
   const supabase = await createClient();
   const { data } = siteId
     ? await supabase
-        .from("achievement_counters")
-        .select("id,key,label,value,placement,status,site_id")
-        .or(`site_id.is.null,site_id.eq.${siteId}`)
-        .is("deleted_at", null)
-        .order("sort_order")
+      .from("achievement_counters")
+      .select("id,key,label,value,placement,status,site_id")
+      .or(`site_id.is.null,site_id.eq.${siteId}`)
+      .is("deleted_at", null)
+      .order("sort_order")
     : { data: [] };
 
   const rows = data ?? [];
-  const createHref = siteId
+  const canWrite = session.isSuperAdmin || session.permissions?.includes("counters.write");
+  const createHref = canWrite && siteId
     ? `/admin/counters/new?site=${siteId}`
     : undefined;
 
@@ -72,12 +83,14 @@ export default async function CountersPage({
                 <StatusBadge status={row.status} />
               </td>
               <td className="admin-table__actions">
-                <Link
-                  className="admin-btn admin-btn--ghost admin-btn--sm"
-                  href={`/admin/counters/${row.id}?site=${siteId}`}
-                >
-                  Edit
-                </Link>
+                {canWrite && (
+                  <Link
+                    className="admin-btn admin-btn--ghost admin-btn--sm"
+                    href={`/admin/counters/${row.id}?site=${siteId}`}
+                  >
+                    Edit
+                  </Link>
+                )}
                 <a
                   className="admin-btn admin-btn--ghost admin-btn--sm"
                   href={row.placement === "page" ? "/about" : "/"}

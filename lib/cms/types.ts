@@ -27,6 +27,7 @@ export type Profile = {
   email: string;
   full_name: string | null;
   is_super_admin: boolean;
+  is_suspended?: boolean;
   created_at: string;
   updated_at: string;
 };
@@ -36,6 +37,7 @@ export type SiteMembership = {
   user_id: string;
   site_id: string;
   role: AppRole;
+  is_site_admin?: boolean;
   created_at: string;
   site?: Site;
 };
@@ -282,4 +284,28 @@ export type StaffSession = {
   memberships: SiteMembership[];
   sites: Site[];
   isSuperAdmin: boolean;
+  permissions: Permission[];
+  rolePermissions?: Array<{ site_id: string | null; permission: Permission }>;
 };
+
+export type Permission =
+  | "posts.read" | "posts.write"
+  | "programs.read" | "programs.write"
+  | "faqs.read" | "faqs.write"
+  | "team.read" | "team.write"
+  | "reports.read" | "reports.write"
+  | "counters.read" | "counters.write"
+  | "media.read" | "media.write"
+  | "submissions.read" | "submissions.write"
+  | "users.manage";
+
+export type RolePermission = {
+  id: string;
+  user_id: string;
+  site_id: string | null;
+  permission: Permission;
+  granted_by: string | null;
+  created_at: string;
+};
+
+export type SiteRole = "super_admin" | "site_admin" | "site_editor" | "submissions_viewer";

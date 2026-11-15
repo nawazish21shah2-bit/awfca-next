@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getStaffSession } from "@/lib/cms/auth";
 import { createClient } from "@/lib/supabase/server";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { AdminAccessDenied } from "@/components/admin/AdminAccessDenied";
 import { FaqEditor } from "@/components/admin/FaqEditor";
 import type { FaqCategory, FaqItem } from "@/lib/cms/types";
 
@@ -18,6 +19,18 @@ export default async function EditFaqPage({
     sp.site ??
     session?.sites.find((s) => s.code === "ca")?.id ??
     session?.sites[0]?.id;
+
+  if (!session || (!session.isSuperAdmin && !session.permissions?.includes("faqs.write"))) {
+    return (
+      <AdminAccessDenied
+        title="Permission Required"
+        message="You do not have permission to edit FAQs."
+        returnHref={siteId ? `/admin/faqs?site=${siteId}` : "/admin"}
+        returnLabel="Back to FAQs"
+      />
+    );
+  }
+
   if (!siteId) return <div className="admin-empty">No site selected.</div>;
 
   const supabase = await createClient();

@@ -1,21 +1,64 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
+
+function AdminBrand({
+  roleLabel,
+  onClick,
+}: {
+  roleLabel: string;
+  onClick: () => void;
+}) {
+  const searchParams = useSearchParams();
+  const site = searchParams.get("site");
+  const href = site ? `/admin?site=${encodeURIComponent(site)}` : "/admin";
+
+  const lower = roleLabel.toLowerCase();
+  const portalTag = lower.includes("super admin")
+    ? "Global Admin Portal"
+    : lower.includes("site admin")
+    ? "Site Admin Portal"
+    : lower.includes("editor")
+    ? "Editorial Portal"
+    : lower.includes("submissions")
+    ? "Inquiries Portal"
+    : "Staff Portal";
+
+  return (
+    <div className="admin-brand">
+      <Link href={href} onClick={onClick}>
+        <Image
+          src="/images/logo-awfca.png"
+          alt="AWFCA"
+          width={40}
+          height={40}
+          className="admin-brand__logo"
+          priority
+        />
+        <span className="admin-brand__text">
+          <span className="admin-brand__name">AWFCA</span>
+          <span className="admin-brand__tag">{portalTag}</span>
+        </span>
+      </Link>
+    </div>
+  );
+}
 
 export function AdminShell({
   children,
   isSuperAdmin,
+  permissions,
   userLabel,
   roleLabel,
   topbar,
 }: {
   children: React.ReactNode;
   isSuperAdmin: boolean;
+  permissions: string[];
   userLabel: string;
   roleLabel: string;
   topbar: React.ReactNode;
@@ -59,22 +102,29 @@ export function AdminShell({
 
       <aside className="admin-sidebar" id="admin-sidebar">
         <div className="admin-sidebar__head">
-          <div className="admin-brand">
-            <Link href="/admin" onClick={() => setMenuOpen(false)}>
-              <Image
-                src="/images/logo-awfca.png"
-                alt="AWFCA"
-                width={40}
-                height={40}
-                className="admin-brand__logo"
-                priority
-              />
-              <span className="admin-brand__text">
-                <span className="admin-brand__name">AWFCA</span>
-                <span className="admin-brand__tag">Content Portal</span>
-              </span>
-            </Link>
-          </div>
+          <Suspense
+            fallback={
+              <div className="admin-brand">
+                <Link href="/admin">
+                  <Image
+                    src="/images/logo-awfca.png"
+                    alt="AWFCA"
+                    width={40}
+                    height={40}
+                    className="admin-brand__logo"
+                    priority
+                  />
+                  <span className="admin-brand__text">
+                    <span className="admin-brand__name">AWFCA</span>
+                    <span className="admin-brand__tag">Portal</span>
+                  </span>
+                </Link>
+              </div>
+            }
+          >
+            <AdminBrand roleLabel={roleLabel} onClick={() => setMenuOpen(false)} />
+          </Suspense>
+
           <button
             type="button"
             className="admin-menu-close"
@@ -83,14 +133,18 @@ export function AdminShell({
           >
             <span aria-hidden="true">×</span>
           </button>
-          </div>
+        </div>
+
         <Suspense fallback={<div className="admin-nav-loading" />}>
           <AdminNav
             isSuperAdmin={isSuperAdmin}
+            permissions={permissions}
+            roleLabel={roleLabel}
             onNavigate={() => setMenuOpen(false)}
           />
         </Suspense>
-<div className="admin-sidebar-footer">
+
+        <div className="admin-sidebar-footer">
           <p className="admin-user">{userLabel}</p>
           <p className="admin-user-meta">{roleLabel}</p>
         </div>

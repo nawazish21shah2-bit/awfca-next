@@ -133,6 +133,7 @@ describe("assertSiteAccess", () => {
       },
     ],
     isSuperAdmin: false,
+    permissions: [],
   };
 
   it("allows assigned site only", () => {
@@ -143,5 +144,114 @@ describe("assertSiteAccess", () => {
   it("allows super admin everywhere", () => {
     const admin = { ...base, isSuperAdmin: true };
     expect(assertSiteAccess(admin, "site-uk")).toBe(true);
+  });
+});
+
+describe("Role and Permission Access Controls", () => {
+  const editorSession: StaffSession = {
+    user: { id: "u-editor", email: "editor@awfca.ca" },
+    profile: {
+      id: "u-editor",
+      email: "editor@awfca.ca",
+      full_name: "News Editor",
+      is_super_admin: false,
+      created_at: "",
+      updated_at: "",
+    },
+    memberships: [
+      {
+        id: "m-1",
+        user_id: "u-editor",
+        site_id: "site-ca",
+        role: "site_editor",
+        is_site_admin: false,
+        created_at: "",
+      },
+    ],
+    sites: [
+      {
+        id: "site-ca",
+        code: "ca",
+        name: "Canada",
+        country_code: "CA",
+        hostname: "localhost",
+        locale: "en",
+        is_active: true,
+        settings: {},
+        created_at: "",
+        updated_at: "",
+      },
+    ],
+    isSuperAdmin: false,
+    permissions: ["posts.read", "posts.write", "media.read"],
+  };
+
+  const adminSession: StaffSession = {
+    ...editorSession,
+    user: { id: "u-admin", email: "admin@awfca.ca" },
+    profile: {
+      ...editorSession.profile,
+      id: "u-admin",
+      is_super_admin: true,
+    },
+    isSuperAdmin: true,
+    permissions: ["users.manage"],
+  };
+
+  it("grants permitted actions to editor", async () => {
+    const { hasPermission } = await import("../permissions");
+    expect(hasPermission(editorSession, "posts.read")).toBe(true);
+    expect(hasPermission(editorSession, "posts.write")).toBe(true);
+    expect(hasPermission(editorSession, "media.read")).toBe(true);
+  });
+
+  it("denies unassigned permissions to editor", async () => {
+    const { hasPermission, canManageUsers } = await import("../permissions");
+    expect(hasPermission(editorSession, "users.manage")).toBe(false);
+    expect(hasPermission(editorSession, "submissions.read")).toBe(false);
+    expect(canManageUsers(editorSession)).toBe(false);
+  });
+
+  it("grants all permissions to super admin", async () => {
+    const { hasPermission, canManageUsers } = await import("../permissions");
+    expect(hasPermission(adminSession, "posts.write")).toBe(true);
+    expect(hasPermission(adminSession, "users.manage")).toBe(true);
+    expect(hasPermission(adminSession, "submissions.write")).toBe(true);
+    expect(canManageUsers(adminSession)).toBe(true);
+  });
+
+  it("enforces site-scoped permissions correctly", async () => {
+    const { hasPermission } = await import("../permissions");
+    const multiSiteSession: StaffSession = {
+      user: { id: "u-multi", email: "staff@awfca.ca" },
+      profile: {
+        id: "u-multi",
+        email: "staff@awfca.ca",
+        full_name: "Multi-site Staff",
+        is_super_admin: false,
+        created_at: "",
+        updated_at: "",
+      },
+      memberships: [],
+      sites: [],
+      isSuperAdmin: false,
+      permissions: ["posts.write", "submissions.read"],
+      rolePermissions: [
+        { site_id: "site-ca", permission: "posts.write" },
+        { site_id: "site-pk", permission: "submissions.read" },
+      ],
+    };
+
+    // Allowed on Canada
+    expect(hasPermission(multiSiteSession, "posts.write", "site-ca")).toBe(true);
+    // Denied on Pakistan
+    expect(hasPermission(multiSiteSession, "posts.write", "site-pk")).toBe(false);
+
+    // Submissions: allowed on Pakistan, denied on Canada
+    expect(hasPermission(multiSiteSession, "submissions.read", "site-pk")).toBe(true);
+    expect(hasPermission(multiSiteSession, "submissions.read", "site-ca")).toBe(false);
+
+    // Super admin passes on both sites
+    expect(hasPermission(adminSession, "posts.write", "site-pk")).toBe(true);
   });
 });

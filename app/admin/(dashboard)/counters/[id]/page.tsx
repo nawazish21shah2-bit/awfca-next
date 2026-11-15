@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getStaffSession } from "@/lib/cms/auth";
 import { createClient } from "@/lib/supabase/server";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { AdminAccessDenied } from "@/components/admin/AdminAccessDenied";
 import { CounterEditor } from "@/components/admin/CounterEditor";
 import type { AchievementCounter } from "@/lib/cms/types";
 
@@ -18,6 +19,18 @@ export default async function EditCounterPage({
     sp.site ??
     session?.sites.find((s) => s.code === "ca")?.id ??
     session?.sites[0]?.id;
+
+  if (!session || (!session.isSuperAdmin && !session.permissions?.includes("counters.write"))) {
+    return (
+      <AdminAccessDenied
+        title="Permission Required"
+        message="You do not have permission to edit impact counters."
+        returnHref={siteId ? `/admin/counters?site=${siteId}` : "/admin"}
+        returnLabel="Back to Counters"
+      />
+    );
+  }
+
   if (!siteId) return <div className="admin-empty">No site selected.</div>;
 
   const supabase = await createClient();

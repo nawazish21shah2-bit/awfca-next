@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getStaffSession } from "@/lib/cms/auth";
 import { uploadMedia } from "@/lib/cms/actions";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { AdminAccessDenied } from "@/components/admin/AdminAccessDenied";
 import { AdminTable, EmptyState } from "@/components/admin/AdminTable";
 
 export default async function MediaPage({
@@ -9,8 +10,17 @@ export default async function MediaPage({
 }: {
   searchParams: Promise<{ site?: string }>;
 }) {
-  const sp = await searchParams;
   const session = await getStaffSession();
+  if (!session || (!session.isSuperAdmin && !session.permissions?.includes("media.read"))) {
+    return (
+      <AdminAccessDenied
+        title="Access Restricted"
+        message="You do not have permission to browse the Media Library."
+      />
+    );
+  }
+
+  const sp = await searchParams;
   const siteId =
     sp.site ??
     session?.sites.find((s) => s.code === "ca")?.id ??
@@ -18,14 +28,15 @@ export default async function MediaPage({
   const supabase = await createClient();
   const { data } = siteId
     ? await supabase
-        .from("media_assets")
-        .select("id,file_name,kind,public_url,alt_text,size_bytes,site_id")
-        .or(`site_id.is.null,site_id.eq.${siteId}`)
-        .is("deleted_at", null)
-        .order("created_at", { ascending: false })
+      .from("media_assets")
+      .select("id,file_name,kind,public_url,alt_text,size_bytes,site_id")
+      .or(`site_id.is.null,site_id.eq.${siteId}`)
+      .is("deleted_at", null)
+      .order("created_at", { ascending: false })
     : { data: [] };
 
   const rows = data ?? [];
+  const canWrite = session.isSuperAdmin || session.permissions?.includes("media.write");
 
   return (
     <>
@@ -35,7 +46,7 @@ export default async function MediaPage({
         eyebrow="Assets"
         count={rows.length}
       />
-      {siteId ? (
+      {siteId && canWrite ? (
         <form className="admin-form" action={uploadMedia}>
           <label>
             File
@@ -63,9 +74,9 @@ export default async function MediaPage({
             <button className="admin-btn admin-btn--primary">Upload</button>
           </div>
         </form>
-      ) : (
+      ) : !siteId ? (
         <EmptyState message="No site selected." />
-      )}
+      ) : null}
       {!rows.length ? (
         <EmptyState
           title="No media yet"

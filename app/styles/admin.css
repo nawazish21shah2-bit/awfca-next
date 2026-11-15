@@ -401,7 +401,7 @@
 
 .admin-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
@@ -801,12 +801,30 @@
   }
 }
 
-.admin-form label {
+.admin-form label:not(.admin-form__label) {
   display: grid;
   gap: 0.4rem;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--admin-navy, #21293b);
+}
+
+.admin-form .admin-form__label,
+.admin-form label.admin-form__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--admin-navy, #21293b);
+  margin-bottom: 0.4rem;
+}
+
+.admin-form__label span[aria-hidden],
+.admin-form__label .admin-required {
+  color: var(--admin-accent, #d53f34);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .admin-form input,
@@ -945,7 +963,7 @@
   letter-spacing: -0.02em;
 }
 
-.admin-login__card > p {
+.admin-login__card>p {
   margin: 0 0 1.25rem;
   color: var(--admin-muted);
   line-height: 1.45;

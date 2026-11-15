@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getStaffSession, assertSiteAccess } from "@/lib/cms/auth";
+import { hasPermission } from "@/lib/cms/permissions";
 import { slugify } from "@/lib/cms/resolve";
 import type { FaqCategory, FaqItem } from "@/data/faqs";
 import type { ProgramItem } from "@/data/projects";
@@ -146,7 +147,9 @@ export async function savePost(input: {
   seo_description?: string | null;
 }) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, input.site_id) || !hasPermission(session, "posts.write", input.site_id)) {
+    throw new Error("Forbidden: missing posts.write permission");
+  }
 
   const supabase = await createClient();
   const rawSlug = input.slug?.trim() || slugify(input.title);
@@ -184,7 +187,9 @@ export async function savePost(input: {
 
 export async function softDeletePost(id: string, siteId: string | null) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "posts.write", siteId)) {
+    throw new Error("Forbidden: missing posts.write permission");
+  }
   const supabase = await createClient();
   const { error } = await supabase
     .from("posts")
@@ -224,7 +229,9 @@ export async function saveProgram(input: {
   gallery?: ProgramGalleryInput[];
 }) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, input.site_id) || !hasPermission(session, "programs.write", input.site_id)) {
+    throw new Error("Forbidden: missing programs.write permission");
+  }
   const supabase = await createClient();
   const rawSlug = input.slug?.trim() || slugify(input.title);
   const slug = await makeUniqueSlug("programs", input.site_id, rawSlug, input.id);
@@ -315,7 +322,9 @@ async function replaceProgramGallery(programId: string, gallery: ProgramGalleryI
 
 export async function softDeleteProgram(id: string, siteId: string | null) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "programs.write", siteId)) {
+    throw new Error("Forbidden: missing programs.write permission");
+  }
   const supabase = await createClient();
   const { error } = await supabase
     .from("programs")
@@ -339,7 +348,9 @@ export async function saveFaqItem(input: {
   sort_order?: number;
 }) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, input.site_id) || !hasPermission(session, "faqs.write", input.site_id)) {
+    throw new Error("Forbidden: missing faqs.write permission");
+  }
   const supabase = await createClient();
   
   // Remove answerHtml from database payload (not in schema)
@@ -382,7 +393,9 @@ export async function saveFaqItem(input: {
 
 export async function softDeleteFaqItem(id: string, siteId: string | null) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "faqs.write", siteId)) {
+    throw new Error("Forbidden: missing faqs.write permission");
+  }
   const supabase = await createClient();
   const { error } = await supabase
     .from("faq_items")
@@ -396,7 +409,9 @@ export async function softDeleteFaqItem(id: string, siteId: string | null) {
 
 export async function seedFaqs(siteId: string) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "faqs.write", siteId)) {
+    throw new Error("Forbidden: missing faqs.write permission");
+  }
   
   const supabase = await createClient();
   
@@ -498,7 +513,9 @@ export async function seedFaqs(siteId: string) {
 
 export async function seedProgramDonationLinks(siteId: string) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "programs.write", siteId)) {
+    throw new Error("Forbidden: missing programs.write permission");
+  }
   
   const supabase = await createClient();
   
@@ -556,7 +573,9 @@ export async function saveTeamMember(input: {
   sort_order?: number;
 }) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, input.site_id) || !hasPermission(session, "team.write", input.site_id)) {
+    throw new Error("Forbidden: missing team.write permission");
+  }
   const supabase = await createClient();
   const rawSlug = input.slug?.trim() || slugify(input.name);
   const slug = await makeUniqueSlug("team_members", input.site_id, rawSlug, input.id);
@@ -589,7 +608,9 @@ export async function saveTeamMember(input: {
 
 export async function softDeleteTeamMember(id: string, siteId: string | null) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "team.write", siteId)) {
+    throw new Error("Forbidden: missing team.write permission");
+  }
   const supabase = await createClient();
   const { error } = await supabase
     .from("team_members")
@@ -616,7 +637,9 @@ export async function saveReport(input: {
   sort_order?: number;
 }) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, input.site_id) || !hasPermission(session, "reports.write", input.site_id)) {
+    throw new Error("Forbidden: missing reports.write permission");
+  }
   const supabase = await createClient();
   
   // Remove descriptionHtml from database payload as it's not in the schema
@@ -650,7 +673,9 @@ export async function saveReport(input: {
 
 export async function softDeleteReport(id: string, siteId: string | null) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "reports.write", siteId)) {
+    throw new Error("Forbidden: missing reports.write permission");
+  }
   const supabase = await createClient();
   const { error } = await supabase
     .from("reports")
@@ -664,7 +689,9 @@ export async function softDeleteReport(id: string, siteId: string | null) {
 
 export async function removeDuplicateReports(siteId: string) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "reports.write", siteId)) {
+    throw new Error("Forbidden: missing reports.write permission");
+  }
   
   const supabase = await createClient();
   const { data: allReports } = await supabase
@@ -749,7 +776,9 @@ export async function saveCounter(input: {
   sort_order?: number;
 }) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, input.site_id) || !hasPermission(session, "counters.write", input.site_id)) {
+    throw new Error("Forbidden: missing counters.write permission");
+  }
   const supabase = await createClient();
   const resolvedKey = await makeUniqueCounterKey(
     input.site_id,
@@ -796,7 +825,9 @@ export async function saveCounter(input: {
 
 export async function softDeleteCounter(id: string, siteId: string | null) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "counters.write", siteId)) {
+    throw new Error("Forbidden: missing counters.write permission");
+  }
   const supabase = await createClient();
   const { error } = await supabase
     .from("achievement_counters")
@@ -816,7 +847,9 @@ export async function updateSubmission(input: {
   assigned_to?: string | null;
 }) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, input.site_id)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, input.site_id) || !hasPermission(session, "submissions.write", input.site_id)) {
+    throw new Error("Forbidden: missing submissions.write permission");
+  }
   const supabase = await createClient();
   const { id, site_id, ...rest } = input;
   const { error } = await supabase
@@ -831,7 +864,9 @@ export async function updateSubmission(input: {
 
 export async function softDeleteSubmission(id: string, siteId: string | null) {
   const session = await requireSession();
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "submissions.write", siteId)) {
+    throw new Error("Forbidden: missing submissions.write permission");
+  }
   const { createServiceClient } = await import("@/lib/supabase/admin");
   const supabase = createServiceClient();
   const { error } = await supabase
@@ -846,7 +881,9 @@ export async function softDeleteSubmission(id: string, siteId: string | null) {
 export async function uploadMedia(formData: FormData) {
   const session = await requireSession();
   const siteId = (formData.get("site_id") as string) || null;
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "media.write", siteId)) {
+    throw new Error("Forbidden: missing media.write permission");
+  }
 
   const file = formData.get("file") as File | null;
   const altText = (formData.get("alt_text") as string) || "";
@@ -861,7 +898,9 @@ export async function uploadMedia(formData: FormData) {
 export async function uploadProgramImages(formData: FormData) {
   const session = await requireSession();
   const siteId = (formData.get("site_id") as string) || null;
-  if (!assertSiteAccess(session, siteId)) throw new Error("Forbidden");
+  if (!assertSiteAccess(session, siteId) || !hasPermission(session, "programs.write", siteId)) {
+    throw new Error("Forbidden: missing programs.write permission");
+  }
 
   const files = formData
     .getAll("files")

@@ -1,0 +1,785 @@
+/* ==========================================================================
+   User Module — admin/users.css
+   Modern, responsive UI/UX extensions for the User Management module.
+   Seamlessly integrates with AWFCA core design tokens and admin.css.
+   ========================================================================== */
+
+/* ── Form Controls & Dropdowns ─────────────────────────────────────────────── */
+
+.admin-form .admin-form__label,
+.admin-form label.admin-form__label,
+.admin-form__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--admin-navy, #21293b);
+  margin-bottom: 0.4rem;
+}
+
+.admin-form__label span[aria-hidden],
+.admin-form__label .admin-required {
+  color: var(--admin-accent, #d53f34);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.admin-form__input,
+.admin-form__select,
+.admin-select {
+  width: 100%;
+  border: 1px solid var(--admin-border-strong, #cbd5e1);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--admin-text, #15202b);
+  background-color: #ffffff;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-form__select,
+.admin-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 14px 14px;
+  padding-right: 2.25rem;
+  cursor: pointer;
+}
+
+.admin-select--sm {
+  padding: 0.4rem 1.85rem 0.4rem 0.65rem;
+  font-size: 0.82rem;
+  background-position: right 0.5rem center;
+  background-size: 13px 13px;
+  border-radius: 0.4rem;
+}
+
+.admin-select--auto {
+  width: auto;
+  min-width: 160px;
+}
+
+.admin-form__input:hover,
+.admin-form__select:hover,
+.admin-select:hover {
+  border-color: #94a3b8;
+}
+
+.admin-form__input:focus,
+.admin-form__select:focus,
+.admin-select:focus {
+  outline: none;
+  border-color: var(--admin-accent, #d53f34);
+  box-shadow: 0 0 0 3px rgba(213, 63, 52, 0.15);
+}
+
+.admin-form__input:disabled,
+.admin-form__select:disabled,
+.admin-select:disabled {
+  opacity: 0.6;
+  background-color: #f8fafc;
+  cursor: not-allowed;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────────────── */
+
+.admin-badge--purple {
+  background: #ede9fe;
+  color: #6d28d9;
+  border: 1px solid #c4b5fd;
+}
+
+.admin-badge--blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.admin-badge--green {
+  background: #d1fae5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.admin-badge--yellow {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.admin-badge--red {
+  background: #fee2e2;
+  color: #9f1239;
+  border: 1px solid #fecaca;
+}
+
+.admin-badge--xs {
+  font-size: 0.68rem;
+  padding: 0.12rem 0.45rem;
+  font-weight: 600;
+}
+
+/* ── User Table & Rows ─────────────────────────────────────────────────────── */
+
+.admin-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-user-avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--admin-accent, #d53f34), #e05349);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 4px rgba(213, 63, 52, 0.2);
+}
+
+.admin-user-name {
+  font-weight: 600;
+  color: var(--admin-text, #15202b);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  line-height: 1.3;
+}
+
+.admin-user-email {
+  font-size: 0.8rem;
+  color: var(--admin-muted, #64748b);
+  margin-top: 0.15rem;
+}
+
+.admin-sites-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.admin-sites-none {
+  font-size: 0.8rem;
+  color: var(--admin-muted, #64748b);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* ── User Identity Card (Edit view) ────────────────────────────────────────── */
+
+.admin-user-identity {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding: 0.25rem 0;
+}
+
+.admin-user-identity__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 140px;
+}
+
+.admin-user-identity__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--admin-muted, #64748b);
+}
+
+.admin-user-identity__value {
+  font-weight: 600;
+  color: var(--admin-text, #15202b);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ── Account Management & Security Cards ───────────────────────────────────── */
+
+.admin-mgmt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-mgmt-card {
+  background: #ffffff;
+  border: 1px solid var(--admin-border, #e2e8f0);
+  border-radius: 0.65rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-mgmt-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--admin-border, #e2e8f0);
+}
+
+.admin-mgmt-card__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--admin-navy, #21293b);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.admin-mgmt-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.admin-password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: var(--admin-muted, #64748b);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0.25rem;
+  user-select: none;
+}
+
+.admin-password-toggle:hover {
+  color: var(--admin-navy, #21293b);
+}
+
+/* ── Danger Zone Card ──────────────────────────────────────────────────────── */
+
+.admin-danger-zone {
+  border: 1px solid #fecaca;
+  background: #fffafa;
+  border-radius: 0.65rem;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-danger-zone__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.admin-danger-zone__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--admin-danger, #be123c);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.admin-danger-zone__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid #fee2e2;
+  flex-wrap: wrap;
+}
+
+.admin-danger-zone__info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.admin-danger-zone__label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--admin-navy, #21293b);
+  margin-bottom: 0.2rem;
+}
+
+.admin-danger-zone__desc {
+  font-size: 0.8rem;
+  color: var(--admin-muted, #64748b);
+  line-height: 1.4;
+}
+
+/* ── Site Picker (Create & Assign) ─────────────────────────────────────────── */
+
+.admin-site-picker {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.admin-site-picker__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.admin-site-picker__count {
+  font-size: 0.78rem;
+  color: var(--admin-muted, #64748b);
+  font-weight: 500;
+}
+
+.admin-site-picker__panel {
+  border: 1px solid var(--admin-border, #e2e8f0);
+  border-radius: 0.65rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--admin-surface, #f8fafc);
+  transition: border-color 0.15s ease;
+}
+
+.admin-site-picker__panel:focus-within {
+  border-color: var(--admin-border-strong, #cbd5e1);
+}
+
+.admin-site-picker__master {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--admin-border, #e2e8f0);
+  margin-bottom: 0.85rem;
+}
+
+.admin-site-picker__master-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--admin-navy, #21293b);
+  user-select: none;
+}
+
+.admin-site-picker__master-label input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  accent-color: var(--admin-accent, #d53f34);
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.admin-site-picker__mode-pill {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.15s ease;
+}
+
+.admin-site-picker__mode-pill--all {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.admin-site-picker__mode-pill--partial {
+  background: var(--admin-border, #e2e8f0);
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.admin-site-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem;
+}
+
+.admin-site-picker__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.45rem;
+  border: 1px solid transparent;
+  background: #ffffff;
+  transition: all 0.12s ease;
+  color: var(--admin-text, #15202b);
+  user-select: none;
+}
+
+.admin-site-picker__item:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.admin-site-picker__item--checked {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.admin-site-picker__item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--admin-accent, #d53f34);
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.admin-site-picker__code {
+  font-weight: 700;
+  color: var(--admin-accent, #d53f34);
+  font-size: 0.8rem;
+  margin-left: 0.2rem;
+}
+
+/* ── Batch Preset Bar ──────────────────────────────────────────────────────── */
+
+.admin-batch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(to right, #f8fafc, #ffffff);
+  border: 1px dashed var(--admin-border-strong, #cbd5e1);
+  border-radius: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-batch-bar__info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.admin-batch-bar__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--admin-navy, #21293b);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.admin-batch-bar__subtitle {
+  font-size: 0.8rem;
+  color: var(--admin-muted, #64748b);
+  line-height: 1.45;
+}
+
+.admin-batch-bar__controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ── Permission Accordion (Per-site) ───────────────────────────────────────── */
+
+.admin-perm-accordion {
+  margin-bottom: 1rem;
+  border: 1px solid var(--admin-border, #e2e8f0);
+  border-radius: 0.65rem;
+  background: #ffffff;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-perm-accordion:hover {
+  border-color: var(--admin-border-strong, #cbd5e1);
+}
+
+.admin-perm-accordion summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.15rem;
+  user-select: none;
+  background: #fafbfc;
+  border-radius: 0.65rem;
+  transition: background 0.12s ease;
+}
+
+details[open].admin-perm-accordion summary {
+  border-bottom: 1px solid var(--admin-border, #e2e8f0);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.admin-perm-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-perm-accordion__title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--admin-navy, #21293b);
+}
+
+.admin-perm-accordion__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  color: var(--admin-muted, #64748b);
+  background: #f1f5f9;
+  transition: transform 0.2s ease, background 0.15s ease;
+  font-size: 0.75rem;
+}
+
+details[open] .admin-perm-accordion__chevron {
+  transform: rotate(180deg);
+  background: #e2e8f0;
+}
+
+.admin-perm-accordion__body {
+  padding: 1.15rem;
+}
+
+.admin-perm-accordion__preset-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1.25rem;
+  background: var(--admin-surface, #f8fafc);
+  border: 1px solid var(--admin-border, #e2e8f0);
+  border-radius: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ── Permission Groups & Checkboxes ────────────────────────────────────────── */
+
+.admin-perm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-perm-group {
+  background: #ffffff;
+  border: 1px solid var(--admin-border, #e2e8f0);
+  border-radius: 0.5rem;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-perm-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.admin-perm-group__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--admin-navy, #21293b);
+}
+
+.admin-perm-group__select-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--admin-muted, #64748b);
+  user-select: none;
+  transition: color 0.12s ease;
+}
+
+.admin-perm-group__select-all:hover {
+  color: var(--admin-navy, #21293b);
+}
+
+.admin-perm-group__select-all input[type="checkbox"] {
+  accent-color: var(--admin-accent, #d53f34);
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+}
+
+.admin-perm-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--admin-text, #15202b);
+  cursor: pointer;
+  padding: 0.3rem 0.25rem;
+  border-radius: 0.35rem;
+  user-select: none;
+  transition: background 0.1s ease;
+}
+
+.admin-perm-item:hover {
+  background: #f8fafc;
+}
+
+.admin-perm-item input[type="checkbox"] {
+  accent-color: var(--admin-accent, #d53f34);
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ── Permission Actions Bar ────────────────────────────────────────────────── */
+
+.admin-perm-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--admin-border, #e2e8f0);
+}
+
+.admin-perm-actions__left {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* ── Add Site Panel ────────────────────────────────────────────────────────── */
+
+.admin-add-site {
+  margin-top: 1.75rem;
+  border: 1px solid var(--admin-border, #e2e8f0);
+  background: #ffffff;
+  border-radius: 0.65rem;
+  padding: 1.25rem;
+}
+
+.admin-add-site__title {
+  margin: 0 0 0.3rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--admin-navy, #21293b);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-add-site__hint {
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
+  color: var(--admin-muted, #64748b);
+  line-height: 1.45;
+}
+
+.admin-add-site__row {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.admin-add-site__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ── Responsive Refinements ────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .admin-mgmt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-user-identity {
+    gap: 1.25rem;
+  }
+
+  .admin-perm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-batch-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-batch-bar__controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-batch-bar__controls select {
+    width: 100%;
+  }
+
+  .admin-add-site__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-add-site__field {
+    width: 100%;
+  }
+
+  .admin-perm-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-perm-actions__left {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-perm-actions button {
+    width: 100%;
+  }
+}

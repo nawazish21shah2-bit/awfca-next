@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getStaffSession } from "@/lib/cms/auth";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { AdminAccessDenied } from "@/components/admin/AdminAccessDenied";
 import { EmptyState } from "@/components/admin/AdminTable";
 import { SubmissionsList } from "@/components/admin/SubmissionsList";
 import type { FormSubmission } from "@/lib/cms/types";
@@ -12,6 +13,15 @@ export default async function SubmissionsPage({
   searchParams: Promise<{ site?: string; type?: string; status?: string }>;
 }) {
   const session = await getStaffSession();
+  if (!session || (!session.isSuperAdmin && !session.permissions?.includes("submissions.read"))) {
+    return (
+      <AdminAccessDenied
+        title="Access Restricted"
+        message="You do not have permission to view inquiries and submissions."
+      />
+    );
+  }
+
   const params = await searchParams;
   const siteId =
     params.site ??
