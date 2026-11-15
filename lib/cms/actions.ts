@@ -7,6 +7,7 @@ import { hasPermission } from "@/lib/cms/permissions";
 import { slugify } from "@/lib/cms/resolve";
 import type { FaqCategory, FaqItem } from "@/data/faqs";
 import type { ProgramItem } from "@/data/projects";
+import type { SubmissionStatus } from "@/lib/cms/types";
 
 type ReportItem = {
   id: string;
@@ -842,7 +843,7 @@ export async function softDeleteCounter(id: string, siteId: string | null) {
 export async function updateSubmission(input: {
   id: string;
   site_id: string;
-  status?: "new" | "in_progress" | "resolved" | "spam" | "archived";
+  status?: SubmissionStatus;
   internal_notes?: string;
   assigned_to?: string | null;
 }) {

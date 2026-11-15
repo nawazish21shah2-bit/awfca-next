@@ -37,7 +37,7 @@ export async function GET(request: Request) {
     .is("deleted_at", null)
     .order("created_at", { ascending: false });
   if (type === "contact" || type === "volunteer") query = query.eq("type", type);
-  if (status && ["new", "in_progress", "resolved", "spam", "archived"].includes(status)) {
+  if (status && ["new", "read", "in_progress", "resolved", "spam", "archived"].includes(status)) {
     query = query.eq("status", status);
   }
   const { data, error } = await query;

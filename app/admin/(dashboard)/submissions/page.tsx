@@ -90,11 +90,35 @@ export default async function SubmissionsPage({
         >
           New
         </Link>
+        <Link
+          href={`${base}&status=read`}
+          className={filterClass(params.status === "read")}
+        >
+          Read
+        </Link>
+        <Link
+          href={`${base}&status=in_progress`}
+          className={filterClass(params.status === "in_progress")}
+        >
+          In Progress
+        </Link>
+        <Link
+          href={`${base}&status=resolved`}
+          className={filterClass(params.status === "resolved")}
+        >
+          Resolved
+        </Link>
+        <Link
+          href={`${base}&status=archived`}
+          className={filterClass(params.status === "archived")}
+        >
+          Archived
+        </Link>
         <span className="admin-filters__spacer" />
         <a
           href={`/api/admin/submissions/export?site=${siteId}${
             params.type ? `&type=${params.type}` : ""
-          }`}
+          }${params.status ? `&status=${params.status}` : ""}`}
           className="admin-btn admin-btn--primary admin-btn--sm"
         >
           Export CSV

@@ -2,6 +2,7 @@ export type AppRole = "super_admin" | "site_editor";
 export type PublishStatus = "draft" | "published";
 export type SubmissionStatus =
   | "new"
+  | "read"
   | "in_progress"
   | "resolved"
   | "spam"

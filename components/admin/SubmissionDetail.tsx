@@ -57,7 +57,8 @@ export function SubmissionDetail({
         <label>
           Status
           <select name="status" defaultValue={submission.status}>
-            <option value="new">New</option>
+            <option value="new">New (Unread)</option>
+            <option value="read">Read</option>
             <option value="in_progress">In progress</option>
             <option value="resolved">Resolved</option>
             <option value="spam">Spam</option>

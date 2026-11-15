@@ -1,7 +1,18 @@
 import Link from "next/link";
 
 export function StatusBadge({ status }: { status: string }) {
-  return <span className={`admin-badge admin-badge--${status}`}>{status}</span>;
+  const label =
+    status === "in_progress"
+      ? "In Progress"
+      : status === "new"
+      ? "New"
+      : status.charAt(0).toUpperCase() + status.slice(1);
+  return (
+    <span className={`admin-badge admin-badge--${status}`}>
+      {status === "new" && <span className="admin-unread-dot" aria-hidden="true" />}
+      {label}
+    </span>
+  );
 }
 
 export function ScopeBadge({ siteId }: { siteId: string | null }) {

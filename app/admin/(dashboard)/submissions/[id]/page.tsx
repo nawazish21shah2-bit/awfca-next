@@ -45,6 +45,7 @@ export default async function SubmissionPage({
 
   const submission = data as FormSubmission;
   const fields = [
+    ["Status", submission.status === "new" ? "New (Unread)" : submission.status === "in_progress" ? "In Progress" : submission.status],
     ["Type", submission.type],
     ["Name", `${submission.first_name} ${submission.last_name}`],
     ["Email", submission.email],
