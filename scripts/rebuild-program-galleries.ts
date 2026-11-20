@@ -27,7 +27,6 @@ const SLUGS = [
   "ramadan-hamper",
   "eid-gift-hampers",
   "helping-hands-campaign",
-  "gaza-dignity-kits",
 ];
 
 const galleries: Record<string, string[]> = {};
@@ -36,10 +35,10 @@ for (const slug of SLUGS) {
   const dir = join(OUT_DIR, slug);
   galleries[slug] = existsSync(dir)
     ? readdirSync(dir)
-        .filter((name) => /\.(jpe?g|png|webp)$/i.test(name))
-        .sort()
-        .slice(0, MAX)
-        .map((name) => `/images/awfca/projects/${slug}/${name}`)
+      .filter((name) => /\.(jpe?g|png|webp)$/i.test(name))
+      .sort()
+      .slice(0, MAX)
+      .map((name) => `/images/awfca/projects/${slug}/${name}`)
     : [];
 }
 

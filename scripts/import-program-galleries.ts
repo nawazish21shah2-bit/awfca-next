@@ -127,10 +127,6 @@ const PROJECT_PAGES: { slug: string; urls: string[] }[] = [
       "https://awfca.ca/projects/helping-hands/",
     ],
   },
-  {
-    slug: "gaza-dignity-kits",
-    urls: ["https://awfca.ca/projects/gaza-dignity-kits-delivered/"],
-  },
 ];
 
 function fileNameFromUrl(url: string) {

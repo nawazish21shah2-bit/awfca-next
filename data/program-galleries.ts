@@ -211,12 +211,5 @@ export const programGalleries: Record<string, string[]> = {
     "/images/awfca/projects/helping-hands-campaign/11.jpg",
     "/images/awfca/projects/helping-hands-campaign/12.jpg",
     "/images/awfca/projects/helping-hands-campaign/13.jpg"
-  ],
-  "gaza-dignity-kits": [
-    "/images/awfca/projects/gaza-dignity-kits/03.jpg",
-    "/images/awfca/projects/gaza-dignity-kits/04.jpg",
-    "/images/awfca/projects/gaza-dignity-kits/05.jpg",
-    "/images/awfca/projects/gaza-dignity-kits/06.jpg",
-    "/images/awfca/projects/gaza-dignity-kits/07.jpg"
   ]
 };
