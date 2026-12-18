@@ -255,3 +255,42 @@ describe("Role and Permission Access Controls", () => {
     expect(hasPermission(adminSession, "posts.write", "site-pk")).toBe(true);
   });
 });
+
+describe("announcement settings helpers", () => {
+  it("falls back to default PK announcement when settings are empty", async () => {
+    const { normalizeAnnouncementSettings, DEFAULT_PK_ANNOUNCEMENT } = await import(
+      "../announcement"
+    );
+    expect(normalizeAnnouncementSettings({})).toEqual(DEFAULT_PK_ANNOUNCEMENT);
+    expect(normalizeAnnouncementSettings(null)).toEqual(DEFAULT_PK_ANNOUNCEMENT);
+  });
+
+  it("normalizes partial announcement settings safely", async () => {
+    const { normalizeAnnouncementSettings } = await import("../announcement");
+    const result = normalizeAnnouncementSettings({
+      announcement: {
+        enabled: false,
+        badge: " Ramadan 2026 ",
+        message: " Support Ramadan food packs ",
+        action_href: "/projects",
+        dismissible: false,
+      },
+    });
+    expect(result.enabled).toBe(false);
+    expect(result.badge).toBe("Ramadan 2026");
+    expect(result.message).toBe("Support Ramadan food packs");
+    expect(result.action_href).toBe("/projects");
+    expect(result.dismissible).toBe(false);
+  });
+
+  it("sanitizes valid hrefs and rejects unsafe schemes", async () => {
+    const { sanitizeAnnouncementHref } = await import("../announcement");
+    expect(sanitizeAnnouncementHref("/donate")).toBe("/donate");
+    expect(sanitizeAnnouncementHref("https://arrahmanwelfare.org/donate")).toBe(
+      "https://arrahmanwelfare.org/donate",
+    );
+    expect(sanitizeAnnouncementHref("")).toBe("/donate");
+    expect(() => sanitizeAnnouncementHref("javascript:alert(1)")).toThrow();
+    expect(() => sanitizeAnnouncementHref("//evil.com")).toThrow();
+  });
+});

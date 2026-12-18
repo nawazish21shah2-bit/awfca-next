@@ -292,6 +292,8 @@ export default async function RoleBasedDashboardPage({
       },
     ];
 
+    const pkSiteId = session.sites.find((s) => s.code === "pk")?.id ?? siteId;
+
     const adminActions = [
       {
         href: `/admin/posts/new?site=${siteId}`,
@@ -303,6 +305,11 @@ export default async function RoleBasedDashboardPage({
         href: `/admin/projects/new?site=${siteId}`,
         title: "New project",
         description: "Add a project with gallery photos",
+      },
+      {
+        href: `/admin/announcement?site=${pkSiteId}`,
+        title: "Announcement bar",
+        description: "Update the top banner on AWF Pakistan",
       },
       {
         href: `/admin/counters?site=${siteId}`,
@@ -568,6 +575,15 @@ export default async function RoleBasedDashboardPage({
       description: canWriteSubmissions
         ? "Review, update status, and respond to inquiries"
         : "Review contact & volunteer submissions",
+    });
+  }
+
+  if (canWritePosts || canWriteProjects || canWriteCounters) {
+    const pkSiteId = session.sites.find((s) => s.code === "pk")?.id ?? siteId;
+    quickActions.push({
+      href: `/admin/announcement?site=${pkSiteId}`,
+      title: "📢 Announcement Bar",
+      description: "Update the top banner on AWF Pakistan",
     });
   }
 

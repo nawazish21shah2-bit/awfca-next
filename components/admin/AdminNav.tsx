@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 type NavIcon =
   | "overview"
+  | "announcement"
   | "posts"
   | "programs"
   | "faqs"
@@ -65,6 +66,14 @@ function NavIconSvg({ name }: { name: NavIcon }) {
           <rect x="14" y="3" width="7" height="7" rx="1.5" />
           <rect x="3" y="14" width="7" height="7" rx="1.5" />
           <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      );
+    case "announcement":
+      return (
+        <svg {...common}>
+          <path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Z" />
+          <path d="M16 9a5 5 0 0 1 0 6" />
+          <path d="M19 6.5a8.5 8.5 0 0 1 0 11" />
         </svg>
       );
     case "posts":
@@ -187,6 +196,13 @@ export function AdminNav({
       return link;
     });
 
+  const showAnnouncement =
+    isSuperAdmin ||
+    permissions.includes("posts.write") ||
+    permissions.includes("programs.write") ||
+    permissions.includes("counters.write") ||
+    permissions.includes("users.manage");
+
   const showUsers = isSuperAdmin || permissions.includes("users.manage");
 
   return (
@@ -210,6 +226,25 @@ export function AdminNav({
           </Link>
         );
       })}
+
+      {showAnnouncement && (() => {
+        const href = siteParam
+          ? `/admin/announcement?site=${siteParam}`
+          : "/admin/announcement";
+        const active = pathname.startsWith("/admin/announcement");
+        return (
+          <Link
+            href={href}
+            className={active ? "admin-nav__link is-active" : "admin-nav__link"}
+            onClick={onNavigate}
+          >
+            <span className="admin-nav__icon">
+              <NavIconSvg name="announcement" />
+            </span>
+            <span className="admin-nav__label">Announcement Bar</span>
+          </Link>
+        );
+      })()}
 
       {showUsers && (() => {
         const href = siteParam ? `/admin/users?site=${siteParam}` : "/admin/users";

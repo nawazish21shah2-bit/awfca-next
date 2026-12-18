@@ -2,12 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/admin";
 import { getStaffSession, assertSiteAccess } from "@/lib/cms/auth";
 import { hasPermission } from "@/lib/cms/permissions";
+import { sanitizeAnnouncementHref } from "@/lib/cms/announcement";
 import { slugify } from "@/lib/cms/resolve";
 import type { FaqCategory, FaqItem } from "@/data/faqs";
 import type { ProgramItem } from "@/data/projects";
-import type { SubmissionStatus } from "@/lib/cms/types";
+import type { AnnouncementSettings, SubmissionStatus } from "@/lib/cms/types";
 
 type ReportItem = {
   id: string;
@@ -974,4 +976,112 @@ async function uploadMediaFile(
   if (error) throw new Error(error.message);
   await audit(userId, "upload", "media_assets", data.id, siteId);
   return data;
+}
+
+export async function saveSiteAnnouncement(input: {
+  site_id: string;
+  enabled: boolean;
+  badge: string;
+  badge_ur: string;
+  message: string;
+  message_ur: string;
+  action_label: string;
+  action_label_ur: string;
+  action_href: string;
+  dismissible: boolean;
+}): Promise<AnnouncementSettings> {
+  const session = await requireSession();
+  const siteId = input.site_id?.trim();
+  if (!siteId) {
+    throw new Error("Target site is required.");
+  }
+
+  const isSiteAdmin = session.memberships.some(
+    (m) => m.is_site_admin && m.site_id === siteId,
+  );
+  const canEditAnnouncement =
+    session.isSuperAdmin ||
+    isSiteAdmin ||
+    hasPermission(session, "posts.write", siteId) ||
+    hasPermission(session, "programs.write", siteId) ||
+    hasPermission(session, "counters.write", siteId);
+
+  if (!assertSiteAccess(session, siteId) || !canEditAnnouncement) {
+    throw new Error("Forbidden: missing permission to update announcement bar");
+  }
+
+  const badge = input.badge.trim();
+  const badgeUr = input.badge_ur.trim();
+  const message = input.message.trim();
+  const messageUr = input.message_ur.trim();
+  const actionLabel = input.action_label.trim();
+  const actionLabelUr = input.action_label_ur.trim();
+  const actionHref = sanitizeAnnouncementHref(input.action_href);
+
+  if (input.enabled && !message) {
+    throw new Error("Announcement message (English) is required when enabled.");
+  }
+  if (badge.length > 60 || badgeUr.length > 80) {
+    throw new Error("Badge text is too long (max 60 English / 80 Urdu chars).");
+  }
+  if (message.length > 300 || messageUr.length > 400) {
+    throw new Error("Message is too long (max 300 English / 400 Urdu chars).");
+  }
+  if (actionLabel.length > 60 || actionLabelUr.length > 80) {
+    throw new Error("Action label is too long (max 60 English / 80 Urdu chars).");
+  }
+
+  const service = createServiceClient();
+  const { data: siteRow, error: fetchError } = await service
+    .from("sites")
+    .select("id, settings")
+    .eq("id", siteId)
+    .single();
+
+  if (fetchError || !siteRow) {
+    throw new Error(fetchError?.message ?? "Target site not found.");
+  }
+
+  const existingSettings =
+    siteRow.settings && typeof siteRow.settings === "object"
+      ? (siteRow.settings as Record<string, unknown>)
+      : {};
+
+  const announcement: AnnouncementSettings = {
+    enabled: Boolean(input.enabled),
+    badge,
+    badge_ur: badgeUr,
+    message,
+    message_ur: messageUr,
+    action_label: actionLabel,
+    action_label_ur: actionLabelUr,
+    action_href: actionHref,
+    dismissible: Boolean(input.dismissible),
+    updated_at: new Date().toISOString(),
+  };
+
+  const nextSettings = {
+    ...existingSettings,
+    announcement,
+  };
+
+  const { error: updateError } = await service
+    .from("sites")
+    .update({ settings: nextSettings })
+    .eq("id", siteId);
+
+  if (updateError) {
+    throw new Error(updateError.message);
+  }
+
+  await audit(session.user.id, "update", "site_announcement", siteId, siteId, {
+    enabled: announcement.enabled,
+    badge: announcement.badge,
+    action_href: announcement.action_href,
+  });
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/announcement");
+
+  return announcement;
 }

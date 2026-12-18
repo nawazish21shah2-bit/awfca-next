@@ -10,6 +10,19 @@ export type SubmissionStatus =
 export type SubmissionType = "contact" | "volunteer";
 export type MediaKind = "image" | "pdf" | "other";
 
+export type AnnouncementSettings = {
+  enabled: boolean;
+  badge: string;
+  badge_ur: string;
+  message: string;
+  message_ur: string;
+  action_label: string;
+  action_label_ur: string;
+  action_href: string;
+  dismissible: boolean;
+  updated_at?: string;
+};
+
 export type Site = {
   id: string;
   code: string;
