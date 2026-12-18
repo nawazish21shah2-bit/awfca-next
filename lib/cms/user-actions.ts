@@ -41,9 +41,11 @@ async function audit(
   }
 }
 
+type ServiceSupabaseClient = ReturnType<typeof createServiceClient>;
+
 // Graceful helpers for role_permissions table if not present in schema
 async function safeRolePermissionsUpsert(
-  supabase: any,
+  supabase: ServiceSupabaseClient,
   rows: Array<{
     user_id: string;
     site_id: string | null;
@@ -65,7 +67,7 @@ async function safeRolePermissionsUpsert(
 }
 
 async function safeRolePermissionsDelete(
-  supabase: any,
+  supabase: ServiceSupabaseClient,
   filter: { user_id: string; site_id?: string | null },
 ) {
   try {
@@ -83,7 +85,7 @@ async function safeRolePermissionsDelete(
 }
 
 async function safeRolePermissionsInsert(
-  supabase: any,
+  supabase: ServiceSupabaseClient,
   rows: Array<{
     user_id: string;
     site_id: string | null;

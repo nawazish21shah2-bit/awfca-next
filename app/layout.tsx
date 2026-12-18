@@ -7,6 +7,7 @@ import { Preloader } from "@/components/effects/Preloader";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import "./globals.css";
 import "./styles/scroll-to-top.css";
 
@@ -136,6 +137,7 @@ export default async function RootLayout({
           ) : (
             <>
               <OrganizationSchema />
+              <MetaPixel />
               <a
                 href="#content"
                 className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[10001] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-primary"
