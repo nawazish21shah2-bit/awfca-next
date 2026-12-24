@@ -77,7 +77,7 @@ export async function ProgramDetail({ slug }: Props) {
 
           {/* ── Column 2: Content + Creative CTA ── */}
           <div className="project-detail__content">
-            <FadeInUp delay={60}>
+            <FadeInUp delay={60} className="project-detail__header-wrap">
               <div className="project-detail__header">
                 <div className="project-detail__eyebrow-row">
                   <p className="section-eyebrow project-detail__eyebrow">
@@ -109,7 +109,7 @@ export async function ProgramDetail({ slug }: Props) {
             </div>
 
             {/* Redesigned Glassmorphic/Accent CTA */}
-            <FadeInUp delay={160}>
+            <FadeInUp delay={160} className="project-detail__cta">
               <div className="project-cta-box">
                 <div className="project-cta-box__glow" aria-hidden="true" />
                 <div className="project-cta-box__inner">

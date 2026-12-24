@@ -32,7 +32,7 @@ const projectsMegaNav = programCategories.map((category) => ({
 }));
 
 function isProgramsItem(item: NavItem) {
-  return item.label === "Projects";
+  return item.href === "/projects";
 }
 
 function pathMatches(pathname: string, href: string) {
@@ -145,7 +145,7 @@ export function Header() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-0.5 xl:gap-1 lg:flex" aria-label="Main">
             {mainNav.map((item) => {
               const mega = isProgramsItem(item);
               const expanded = desktopOpen === item.label;
@@ -159,7 +159,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "site-header__link inline-flex items-center gap-1 px-3 py-2 text-sm font-medium transition",
+                      "site-header__link whitespace-nowrap inline-flex items-center gap-1 px-2 xl:px-3 py-2 text-sm font-medium transition",
                       pathMatches(pathname, item.href) ? "is-active" : "text-white/90 hover:text-white",
                     )}
                   >
@@ -212,11 +212,11 @@ export function Header() {
             })}
           </nav>
 
-          <div className="hidden lg:block">
+          <div className="hidden shrink-0 lg:block">
             <Button
               href="/donate"
               variant="primary"
-              className="site-header__donate"
+              className="site-header__donate whitespace-nowrap"
             >
               Donate Now
             </Button>

@@ -32,7 +32,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: "Projects",
+    label: "Our Projects",
     href: "/projects",
     children: [
       {
@@ -53,14 +53,14 @@ export const mainNav: NavItem[] = [
       },
     ],
   },
-  { label: "Blog", href: "/blog" },
+  { label: "News & Updates", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
 ];
 export const footerQuickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Blog & Updates", href: "/blog" },
+  { label: "Our Projects", href: "/projects" },
+  { label: "News & Updates", href: "/blog" },
   { label: "Donate", href: "/donate" },
   { label: "Reports", href: "/reports" },
 ];

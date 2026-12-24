@@ -901,8 +901,28 @@
   }
 
   .project-detail__layout {
-    grid-template-columns: 1fr;
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .project-detail__content {
+    display: contents;
+  }
+
+  .project-detail__header-wrap {
+    order: 1;
+  }
+
+  .project-detail__copy {
+    order: 2;
+  }
+
+  .project-detail__images-wrapper {
+    order: 3;
+  }
+
+  .project-detail__cta {
+    order: 4;
   }
 
   .project-detail__images {

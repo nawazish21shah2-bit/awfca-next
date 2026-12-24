@@ -10,8 +10,8 @@ import type { AnnouncementSettings } from "@/lib/cms/types";
 
 const QUICK_LINKS = [
   { label: "Donate Page", href: "/donate" },
-  { label: "Projects", href: "/projects" },
-  { label: "Field Stories", href: "/blog" },
+  { label: "Our Projects", href: "/projects" },
+  { label: "News & Updates", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
